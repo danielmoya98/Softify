@@ -1,0 +1,48 @@
+---
+// src/components/landing/LogoMarquee.astro
+
+const partners = [
+    { name: "AWS Cloud Partner", icon: "☁️" },
+    { name: "Google Cloud", icon: "🌐" },
+    { name: "Vercel Enterprise", icon: "▲" },
+    { name: "Stripe Partner", icon: "💳" },
+    { name: "Supabase", icon: "⚡" },
+    { name: "Docker Certified", icon: "🐳" },
+    { name: "OpenAI API", icon: "🤖" },
+    { name: "Astro Ecosystem", icon: "🚀" },
+];
+---
+
+<section class="relative py-10 overflow-hidden border-y border-white/10 bg-black/30 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 mb-4 text-center">
+        <span class="text-xs font-mono uppercase tracking-widest text-gray-500">
+            Stack Certificado • Infraestructura de Nivel Empresarial
+        </span>
+    </div>
+
+    <!-- Fade gradients on edges -->
+    <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none"></div>
+
+    <div class="flex gap-12 whitespace-nowrap animate-marquee hover:[animation-play-state:paused]">
+        {[...partners, ...partners, ...partners].map((partner) => (
+            <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-white/5 bg-white/[0.02] text-gray-400 hover:text-white hover:border-[#3CFF01]/40 hover:bg-[#3CFF01]/5 transition-all duration-300 group cursor-default">
+                <span class="text-xl group-hover:scale-125 transition-transform">{partner.icon}</span>
+                <span class="text-sm font-semibold tracking-wide font-mono group-hover:text-[#3CFF01] transition-colors">{partner.name}</span>
+            </div>
+        ))}
+    </div>
+</section>
+
+<style>
+    @keyframes marquee {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-33.333%); }
+    }
+
+    .animate-marquee {
+        display: flex;
+        width: max-content;
+        animation: marquee 30s linear infinite;
+    }
+</style>

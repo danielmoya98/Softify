@@ -1,0 +1,31 @@
+---
+const faqs = [
+    { q: "¿Qué metodologías de trabajo utilizan?", a: "Trabajamos bajo metodología Agile/Scrum con sprints de 2 semanas, entregando avances funcionales continuos." },
+    { q: "¿Hacen desarrollo de MVP para startups?", a: "Sí, nos especializamos en lanzar MVPs robustos en menos de 3 meses enfocados en escalabilidad futura." },
+    { q: "¿Ofrecen soporte post-lanzamiento?", a: "Absolutamente. Ofrecemos planes de mantenimiento, monitoreo de servidores y actualizaciones de seguridad." },
+];
+---
+
+<section class="relative py-24 max-w-4xl mx-auto px-6 overflow-hidden">
+    <!-- Giant Watermark Parallax -->
+    <div class="watermark-parallax absolute top-10 left-0 text-[12vw] font-black font-mono uppercase text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.035)] whitespace-nowrap pointer-events-none select-none z-0" data-direction="right">
+        QUESTIONS • KNOWLEDGE BASE • ANSWERS • QUESTIONS
+    </div>
+    <div class="relative z-10">
+        <h2 class="text-3xl md:text-5xl font-bold text-white mb-12 text-center">Preguntas Frecuentes</h2>
+
+    <div class="space-y-4">
+        {faqs.map((faq) => (
+                <details class="group glass-card-premium glass-noise open:border-[#3CFF01] transition-all duration-300">
+                    <summary class="flex justify-between items-center cursor-pointer p-6 font-semibold text-white group-hover:text-[#3CFF01] transition-colors">
+                        {faq.q}
+                        <span class="transition-transform group-open:rotate-180 text-[#3CFF01]">▼</span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 leading-relaxed border-t border-white/5 pt-4">
+                        {faq.a}
+                    </div>
+                </details>
+        ))}
+    </div>
+    </div>
+</section>

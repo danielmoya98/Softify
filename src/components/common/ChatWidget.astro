@@ -1,0 +1,156 @@
+---
+// src/components/common/ChatWidget.astro
+---
+
+<div id="chat-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-4 font-['Outfit',sans-serif]">
+
+    <div id="chat-window" class="hidden w-[360px] bg-[#050505]/95 backdrop-blur-xl border border-[#3CFF01]/30 rounded-2xl shadow-[0_0_50px_-10px_rgba(60,255,1,0.2)] flex-col overflow-hidden transition-all duration-300 origin-bottom-right transform translate-y-4 opacity-0 scale-95">
+
+        <div class="p-4 border-b border-[#3CFF01]/20 bg-[#3CFF01]/10 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="relative">
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#3CFF01]"></div>
+                    <div class="absolute inset-0 w-2.5 h-2.5 rounded-full bg-[#3CFF01] animate-ping opacity-75"></div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold text-sm">Softify Engineer</h4>
+                    <p class="text-[10px] text-[#3CFF01] uppercase tracking-wider font-mono">System Online</p>
+                </div>
+            </div>
+            <button id="close-chat" class="text-gray-400 hover:text-white transition-colors p-1 hover:bg-white/10 rounded-md">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+        </div>
+
+        <div class="p-5 overflow-y-auto bg-gradient-to-b from-black/50 to-transparent">
+
+            <div class="flex gap-3 mb-6 animate-fade-in-up">
+                <div class="w-8 h-8 rounded-full bg-[#3CFF01]/10 flex-shrink-0 flex items-center justify-center border border-[#3CFF01]/30 text-[10px] font-bold text-[#3CFF01]">AI</div>
+                <div class="bg-[#1a1a1a] border border-white/10 p-3 rounded-r-xl rounded-bl-xl text-sm text-gray-300 shadow-sm">
+                    <p>Hola. 👋 Selecciona una opción para conectarte con un ingeniero senior ahora mismo:</p>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-2 animate-fade-in-up" style="animation-delay: 100ms;">
+
+                <button onclick="sendQuickReply('Quiero cotizar un proyecto de software a medida.')"
+                        class="text-left px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#3CFF01] hover:bg-[#3CFF01]/10 hover:text-white transition-all group flex items-center justify-between">
+                    <span class="text-sm text-gray-300 group-hover:text-white">🚀 Cotizar Proyecto</span>
+                    <svg class="w-4 h-4 text-[#3CFF01] opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+                <button onclick="sendQuickReply('Me interesa una Auditoría Técnica de mi sistema actual.')"
+                        class="text-left px-4 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-[#3CFF01] hover:bg-[#3CFF01]/10 hover:text-white transition-all group flex items-center justify-between">
+                    <span class="text-sm text-gray-300 group-hover:text-white">🔍 Solicitar Auditoría</span>
+                    <svg class="w-4 h-4 text-[#3CFF01] opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+
+
+
+            </div>
+
+        </div>
+
+        <div class="p-4 border-t border-white/10 bg-black/60 backdrop-blur-md">
+            <form id="whatsapp-form" class="flex gap-2">
+                <input
+                        type="text"
+                        id="user-message"
+                        placeholder="O escribe algo específico..."
+                        class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-[#3CFF01] focus:bg-[#3CFF01]/5 transition-colors placeholder-gray-600"
+                        autocomplete="off"
+                />
+                <button type="submit" class="p-2.5 bg-[#3CFF01] text-black rounded-lg hover:bg-[#32d600] transition-all hover:scale-105 hover:shadow-[0_0_15px_rgba(60,255,1,0.4)] flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <button id="chat-toggle" class="group relative w-14 h-14 bg-[#3CFF01] rounded-full flex items-center justify-center shadow-[0_0_30px_rgba(60,255,1,0.3)] hover:shadow-[0_0_50px_rgba(60,255,1,0.6)] hover:scale-110 transition-all duration-300 z-50">
+        <svg id="icon-chat" class="w-7 h-7 text-black transition-transform duration-300 group-hover:rotate-12" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <svg id="icon-close" class="hidden w-7 h-7 text-black transition-transform duration-300 rotate-90" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+
+        <span class="absolute right-full mr-4 bg-[#050505] border border-[#3CFF01]/30 text-[#3CFF01] text-xs font-bold px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none shadow-xl">
+            Soporte 24/7
+        </span>
+    </button>
+
+</div>
+
+<script is:inline>
+    // --- CONFIGURACIÓN GLOBAL ---
+    const PHONE_NUMBER = "59161200869";
+
+    // --- FUNCIÓN GLOBAL PARA QUICK REPLIES ---
+    window.sendQuickReply = function(message) {
+        const fullMessage = `Hola Softify, ${message}`;
+        const whatsappUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(fullMessage)}`;
+        window.open(whatsappUrl, '_blank');
+    };
+
+    // --- LÓGICA DE UI ADAPTADA A VIEW TRANSITIONS ---
+    const initChatWidget = () => {
+        const toggleBtn = document.getElementById('chat-toggle');
+        const closeBtn = document.getElementById('close-chat');
+        const windowChat = document.getElementById('chat-window');
+        const iconChat = document.getElementById('icon-chat');
+        const iconClose = document.getElementById('icon-close');
+        const whatsappForm = document.getElementById('whatsapp-form');
+        const userMessageInput = document.getElementById('user-message');
+
+        if (!toggleBtn || !closeBtn || !windowChat) return;
+
+        function toggleChat() {
+            const isHidden = windowChat.classList.contains('hidden');
+            if (isHidden) {
+                windowChat.classList.remove('hidden');
+                setTimeout(() => {
+                    windowChat.classList.remove('translate-y-4', 'opacity-0', 'scale-95');
+                }, 10);
+                iconChat?.classList.add('hidden');
+                iconClose?.classList.remove('hidden');
+                iconClose?.classList.remove('rotate-90');
+            } else {
+                windowChat.classList.add('translate-y-4', 'opacity-0', 'scale-95');
+                setTimeout(() => {
+                    windowChat.classList.add('hidden');
+                }, 300);
+                iconChat?.classList.remove('hidden');
+                iconClose?.classList.add('hidden');
+                iconClose?.classList.add('rotate-90');
+            }
+        }
+
+        toggleBtn.onclick = toggleChat;
+        closeBtn.onclick = toggleChat;
+
+        if (whatsappForm) {
+            whatsappForm.onsubmit = (e) => {
+                e.preventDefault();
+                let message = userMessageInput?.value.trim();
+                if (!message) message = "Estoy interesado en sus servicios.";
+                window.sendQuickReply(message);
+                if (userMessageInput) userMessageInput.value = '';
+                toggleChat();
+            };
+        }
+    };
+
+    document.addEventListener('astro:page-load', initChatWidget);
+    if (document.readyState !== 'loading') {
+        initChatWidget();
+    } else {
+        document.addEventListener('DOMContentLoaded', initChatWidget);
+    }
+</script>
+
+<style>
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in-up {
+        animation: fade-in-up 0.4s ease-out forwards;
+    }
+</style>

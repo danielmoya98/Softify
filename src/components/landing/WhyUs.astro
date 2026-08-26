@@ -1,0 +1,92 @@
+---
+// src/components/landing/WhyUs.astro
+
+const comparisons = [
+    {
+        feature: "Tiempo de Primera Entrega",
+        softify: "2 Semanas (Sprints Ágiles)",
+        agency: "2 - 4 Meses de Burocracia",
+        freelancer: "Impredecible / Variable"
+    },
+    {
+        feature: "Arquitectura & Rendimiento",
+        softify: "Ultra-rápido en Astro / Cloud Native",
+        agency: "Plantillas pesadas / Deuda técnica",
+        freelancer: "Sin estándares de arquitectura"
+    },
+    {
+        feature: "Comunicación & Transparencia",
+        softify: "Slack/Discord directo con Ingenieros",
+        agency: "Ejecutivos de venta como intermediarios",
+        freelancer: "Respuestas irregulares"
+    },
+    {
+        feature: "Acceso al Código Fuente",
+        softify: "GitHub en tiempo real desde el día 1",
+        agency: "Entrega a ciegas al finalizar pago",
+        freelancer: "Repositorio personal sin traspaso"
+    },
+    {
+        feature: "Soporte Post-Lanzamiento",
+        softify: "Garantía de SLA 99.9% y Mantenimiento",
+        agency: "Costos extras elevados por hora",
+        freelancer: "Sin disponibilidad garantizada"
+    }
+];
+---
+
+<section id="porque-nosotros" class="relative py-28 px-6 max-w-7xl mx-auto overflow-hidden">
+    <!-- Giant Watermark Parallax -->
+    <div class="watermark-parallax absolute top-12 left-0 text-[12vw] font-black font-mono uppercase text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.035)] whitespace-nowrap pointer-events-none select-none z-0" data-direction="right">
+        WHY US • HIGH PERFORMANCE • ADVANTAGE • WHY US
+    </div>
+    <div class="relative z-10 text-center max-w-3xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#3CFF01]/20 bg-[#3CFF01]/5 text-[#3CFF01] text-xs font-mono mb-6 uppercase tracking-widest glass-card-premium">
+            <span class="w-2 h-2 rounded-full bg-[#3CFF01]"></span>
+            Diferencial Competitivo
+        </div>
+
+        <h2 class="text-4xl sm:text-5xl font-bold text-white mb-6 tracking-tight">
+            ¿Por qué <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-[#3CFF01]">Softify</span>?
+        </h2>
+        <p class="text-gray-400 text-lg leading-relaxed">
+            Compara cómo abordamos el desarrollo de software frente a los modelos tradicionales. Cero burocracia, máxima ingeniería.
+        </p>
+    </div>
+
+    <!-- Glass Comparison Table -->
+    <div class="glass-card-premium glass-noise overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[700px]">
+                <thead>
+                    <tr class="border-b border-white/10 bg-white/[0.02]">
+                        <th class="p-6 text-sm font-mono font-bold uppercase tracking-wider text-gray-400">Característica</th>
+                        <th class="p-6 text-sm font-mono font-bold uppercase tracking-wider text-red-400">Agencias Tradicionales</th>
+                        <th class="p-6 text-sm font-mono font-bold uppercase tracking-wider text-amber-400">Freelancers</th>
+                        <th class="p-6 text-base font-bold text-[#3CFF01] bg-[#3CFF01]/10 border-x border-[#3CFF01]/30">
+                            ⚡ Softify Engineering
+                        </th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                    {comparisons.map((row) => (
+                        <tr class="hover:bg-white/[0.02] transition-colors">
+                            <td class="p-6 font-semibold text-white text-base">
+                                {row.feature}
+                            </td>
+                            <td class="p-6 text-gray-400 text-sm">
+                                <span class="text-red-400 mr-2">✕</span> {row.agency}
+                            </td>
+                            <td class="p-6 text-gray-400 text-sm">
+                                <span class="text-amber-400 mr-2">⚠️</span> {row.freelancer}
+                            </td>
+                            <td class="p-6 text-white font-bold text-sm bg-[#3CFF01]/5 border-x border-[#3CFF01]/20">
+                                <span class="text-[#3CFF01] mr-2">✓</span> {row.softify}
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
