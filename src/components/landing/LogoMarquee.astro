@@ -1,48 +1,153 @@
 ---
-// src/components/landing/LogoMarquee.astro
-
 const partners = [
-    { name: "AWS Cloud Partner", icon: "☁️" },
-    { name: "Google Cloud", icon: "🌐" },
-    { name: "Vercel Enterprise", icon: "▲" },
-    { name: "Stripe Partner", icon: "💳" },
-    { name: "Supabase", icon: "⚡" },
-    { name: "Docker Certified", icon: "🐳" },
-    { name: "OpenAI API", icon: "🤖" },
-    { name: "Astro Ecosystem", icon: "🚀" },
+    { name: "React", icon: "/icons/react-svgrepo-com.svg" },
+    { name: "Vercel", icon: "/icons/vercel-icon-svgrepo-com.svg" },
+    { name: "WhatsApp API", icon: "/icons/wsp.svg" },
+    { name: "Supabase", icon: "/icons/supabase-logo-icon.svg" },
+    { name: "PostgreSQL", icon: "/icons/postgresql-logo-svgrepo-com.svg" },
+    { name: "OpenAI API", icon: "/icons/openai-svgrepo-com.svg" },
+    { name: "Astro", icon: "/icons/astro-svgrepo-com.svg" },
+    { name: "Neon", icon: "/icons/neon-logomark-light-color.svg" },
+    { name: "Gemini API", icon: "/icons/gemini.svg" },
+    { name: "Flutter", icon: "/icons/flutter-svgrepo-com.svg" },
+    { name: ".NET", icon: "/icons/dotnet-official.svg" },
+    { name: "Claude Code", icon: "/icons/claude-code.svg" },
+    { name: "Angular", icon: "/icons/angular-svgrepo-com.svg" },
+    { name: "Android", icon: "/icons/android.svg" },
 ];
 ---
 
-<section class="relative py-10 overflow-hidden border-y border-white/10 bg-black/30 backdrop-blur-xl">
-    <div class="max-w-7xl mx-auto px-6 mb-4 text-center">
-        <span class="text-xs font-mono uppercase tracking-widest text-gray-500">
-            Stack Certificado • Infraestructura de Nivel Empresarial
-        </span>
+<section
+    class="relative overflow-hidden border-y border-white/[0.06] bg-black/20 py-12"
+>
+    <!-- Glow central -->
+    <div
+        class="absolute left-1/2 top-1/2
+        -translate-x-1/2 -translate-y-1/2
+        w-[600px] h-[150px]
+        bg-[#3CFF01]/[0.03]
+        blur-[100px]
+        pointer-events-none"
+    >
     </div>
 
-    <!-- Fade gradients on edges -->
-    <div class="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-[#050505] to-transparent z-10 pointer-events-none"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-[#050505] to-transparent z-10 pointer-events-none"></div>
+    <!-- Fade izquierdo -->
+    <div
+        class="absolute inset-y-0 left-0 w-48 z-20
+        bg-gradient-to-r from-[#050505] to-transparent
+        pointer-events-none"
+    >
+    </div>
 
-    <div class="flex gap-12 whitespace-nowrap animate-marquee hover:[animation-play-state:paused]">
-        {[...partners, ...partners, ...partners].map((partner) => (
-            <div class="inline-flex items-center gap-3 px-6 py-3 rounded-full border border-white/5 bg-white/[0.02] text-gray-400 hover:text-white hover:border-[#3CFF01]/40 hover:bg-[#3CFF01]/5 transition-all duration-300 group cursor-default">
-                <span class="text-xl group-hover:scale-125 transition-transform">{partner.icon}</span>
-                <span class="text-sm font-semibold tracking-wide font-mono group-hover:text-[#3CFF01] transition-colors">{partner.name}</span>
+    <!-- Fade derecho -->
+    <div
+        class="absolute inset-y-0 right-0 w-48 z-20
+        bg-gradient-to-l from-[#050505] to-transparent
+        pointer-events-none"
+    >
+    </div>
+
+    <!-- CONTENEDOR -->
+    <div class="overflow-hidden">
+        <!-- TRACK -->
+        <div class="marquee-track">
+            <!-- GRUPO 1 -->
+            <div class="marquee-group">
+                {
+                    partners.map((partner) => (
+                        <div
+                            class="logo group relative flex items-center justify-center
+                        w-14 h-14 shrink-0 cursor-default"
+                            title={partner.name}
+                        >
+                            <div
+                                class="absolute inset-0 rounded-full
+                            bg-[#3CFF01]/0 blur-xl
+                            group-hover:bg-[#3CFF01]/20
+                            transition-all duration-500"
+                            />
+
+                            <img
+                                src={partner.icon}
+                                alt={partner.name}
+                                class="relative z-10
+                            w-9 h-9 object-contain
+                            opacity-35
+                            grayscale
+                            transition-all duration-500
+                            group-hover:opacity-100
+                            group-hover:grayscale-0
+                            group-hover:scale-125"
+                            />
+                        </div>
+                    ))
+                }
             </div>
-        ))}
+
+            <!-- GRUPO 2 — COPIA EXACTA -->
+            <div class="marquee-group" aria-hidden="true">
+                {
+                    partners.map((partner) => (
+                        <div
+                            class="logo group relative flex items-center justify-center
+                        w-14 h-14 shrink-0 cursor-default"
+                        >
+                            <div
+                                class="absolute inset-0 rounded-full
+                            bg-[#3CFF01]/0 blur-xl
+                            group-hover:bg-[#3CFF01]/20
+                            transition-all duration-500"
+                            />
+
+                            <img
+                                src={partner.icon}
+                                alt=""
+                                class="relative z-10
+                            w-9 h-9 object-contain
+                            opacity-35
+                            grayscale
+                            transition-all duration-500
+                            group-hover:opacity-100
+                            group-hover:grayscale-0
+                            group-hover:scale-125"
+                            />
+                        </div>
+                    ))
+                }
+            </div>
+        </div>
     </div>
 </section>
 
 <style>
-    @keyframes marquee {
-        0% { transform: translateX(0%); }
-        100% { transform: translateX(-33.333%); }
-    }
-
-    .animate-marquee {
+    .marquee-track {
         display: flex;
         width: max-content;
-        animation: marquee 30s linear infinite;
+        animation: infinite-scroll 35s linear infinite;
+        will-change: transform;
+    }
+
+    .marquee-group {
+        display: flex;
+        align-items: center;
+        gap: 5rem;
+        flex-shrink: 0;
+        padding-right: 5rem;
+    }
+
+    @keyframes infinite-scroll {
+        from {
+            transform: translateX(0);
+        }
+
+        to {
+            transform: translateX(-50%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+            animation-play-state: paused;
+        }
     }
 </style>
