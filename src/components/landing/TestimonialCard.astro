@@ -5,7 +5,8 @@ interface Props {
     item: {
         text: string;
         author: string;
-        handle: string;
+        role?: string;
+        handle?: string;
         avatar: string;
         icon: string;
     };
@@ -30,7 +31,7 @@ const { item } = Astro.props;
                 <h4 class="text-white font-bold text-sm leading-tight group-hover:text-[#3CFF01] transition-colors">
                     {item.author}
                 </h4>
-                <p class="text-xs text-gray-500 font-mono">{item.handle}</p>
+                <p class="text-xs text-gray-500 font-mono">{item.role || item.handle}</p>
             </div>
         </div>
 

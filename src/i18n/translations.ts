@@ -15,9 +15,9 @@ export const translations = {
     'hero.badge': { es: 'Agencia de Ingeniería de Software • Next-Gen Tech', en: 'Software Engineering Agency • Next-Gen Tech' },
     'hero.title1': { es: 'El Futuro del Software.', en: 'The Future of Software.' },
     'hero.title2': { es: 'Desarrollado Hoy.', en: 'Engineered Today.' },
-    'hero.subtitle': { es: 'En Softify potenciamos empresas globales con soluciones tecnológicas de próxima generación. Desde bots de IA y WhatsApp API hasta plataformas Web/Móvil a medida.', en: 'At Softify we power global enterprises with next-generation tech solutions. From AI bots & WhatsApp API to custom Web/Mobile platforms.' },
+    'hero.subtitle': { es: 'En Softify potenciamos empresas con soluciones tecnológicas de próxima generación. Desde arquitectura Cloud hasta Inteligencia Artificial, diseñamos tu éxito digital.', en: 'At Softify we power enterprises with next-generation tech solutions. From Cloud architecture to Artificial Intelligence, we design your digital success.' },
     'hero.ctaPrimary': { es: 'RESERVAR CONSULTORÍA', en: 'BOOK A CONSULTATION' },
-    'hero.ctaSecondary': { es: 'Explorar Portafolio', en: 'Explore Portfolio' },
+    'hero.ctaSecondary': { es: 'Ver Portafolio', en: 'View Portfolio' },
 
     // SERVICES
     'services.badge': { es: 'Soluciones de Alto Impacto', en: 'High Impact Solutions' },
@@ -40,25 +40,25 @@ export const translations = {
 
     // WHY US
     'whyus.badge': { es: 'Diferencial Competitivo', en: 'Competitive Advantage' },
-    'whyus.title1': { es: 'Por Qué Trabajar con', en: 'Why Work With' },
-    'whyus.subtitle': { es: 'Compara el enfoque de ingeniería de Softify frente a agencias tradicionales y freelancers.', en: 'Compare Softify\'s engineering approach against traditional agencies and freelancers.' },
+    'whyus.title1': { es: '¿Por qué', en: 'Why' },
+    'whyus.subtitle': { es: 'Compara cómo abordamos el desarrollo de software frente a los modelos tradicionales. Cero burocracia, máxima ingeniería.', en: 'Compare how we approach software development versus traditional models. Zero bureaucracy, maximum engineering.' },
     'whyus.thFeature': { es: 'Característica', en: 'Feature' },
-    'whyus.thSoftify': { es: 'Softify (Ingeniería)', en: 'Softify (Engineering)' },
+    'whyus.thSoftify': { es: '⚡ Softify Engineering', en: '⚡ Softify Engineering' },
     'whyus.thAgency': { es: 'Agencias Tradicionales', en: 'Traditional Agencies' },
     'whyus.thFreelancer': { es: 'Freelancers', en: 'Freelancers' },
 
     // PROCESS
-    'process.title1': { es: 'Protocolo de', en: 'Protocol of' },
-    'process.title2': { es: 'Ejecución', en: 'Execution' },
-    'process.subtitle': { es: 'De la idea al código en 4 fases sincronizadas.', en: 'From idea to code in 4 synchronized phases.' },
+    'process.title1': { es: 'De la idea.', en: 'From idea.' },
+    'process.title2': { es: 'Al producto.', en: 'To product.' },
+    'process.subtitle': { es: 'De la idea al código en 4 fases sincronizadas. Un proceso diseñado para acelerar decisiones y entregar software robusto.', en: 'From idea to code in 4 synchronized phases. A process designed to accelerate decisions and deliver robust software.' },
     'process.step1': { es: 'Descubrimiento', en: 'Discovery' },
-    'process.step1desc': { es: 'Auditoría técnica y definición de alcance.', en: 'Technical audit & scope definition.' },
+    'process.step1desc': { es: 'Entendemos tu negocio, objetivos y necesidades antes de escribir una sola línea de código.', en: 'We understand your business, goals and needs before writing a single line of code.' },
     'process.step2': { es: 'Diseño & UX', en: 'Design & UX' },
-    'process.step2desc': { es: 'Prototipado de alta fidelidad y arquitectura.', en: 'High-fidelity prototyping & architecture.' },
+    'process.step2desc': { es: 'Transformamos la idea en una experiencia clara, moderna y diseñada para convertir.', en: 'We transform the idea into a clear, modern experience designed to convert.' },
     'process.step3': { es: 'Desarrollo', en: 'Development' },
-    'process.step3desc': { es: 'Código limpio con Sprints quincenales.', en: 'Clean code delivered in bi-weekly Sprints.' },
+    'process.step3desc': { es: 'Construimos con arquitectura sólida, código mantenible y tecnología preparada para crecer.', en: 'We build with solid architecture, maintainable code and scalable technology.' },
     'process.step4': { es: 'Deploy', en: 'Deployment' },
-    'process.step4desc': { es: 'Lanzamiento a producción y monitoreo.', en: 'Production launch & live monitoring.' },
+    'process.step4desc': { es: 'Publicamos, monitorizamos y dejamos tu producto preparado para producción.', en: 'We launch, monitor and prepare your product for production.' },
 
     // PROJECTS
     'projects.badge': { es: 'Casos de Éxito', en: 'Featured Case Studies' },

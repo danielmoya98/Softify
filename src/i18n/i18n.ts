@@ -29,6 +29,10 @@ export const setLanguage = (lang: Language): void => {
     });
 
     // Update language toggle button indicators
+    document.querySelectorAll('.current-lang-indicator').forEach((indicator) => {
+        indicator.textContent = lang.toUpperCase();
+    });
+
     const label = document.getElementById('current-lang-label');
     if (label) {
         label.innerText = lang.toUpperCase();

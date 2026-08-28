@@ -46,25 +46,33 @@ const services = [
 
     <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16 gap-6 md:gap-12">
         <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl text-gray-300 text-xs font-mono mb-4 uppercase tracking-widest glass-card-premium">
+            <div data-i18n="services.badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-xl text-gray-300 text-xs font-mono mb-4 uppercase tracking-widest glass-card-premium">
                 <span class="w-2 h-2 rounded-full bg-[#3CFF01]"></span>
                 Soluciones de Alto Impacto
             </div>
 
             <h2 class="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-4 leading-tight">
-                Nuestros <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3CFF01] to-emerald-500">Servicios</span>
+                <span data-i18n="services.title1">Nuestros</span> <span data-i18n="services.title2" class="text-transparent bg-clip-text bg-gradient-to-r from-[#3CFF01] to-emerald-500">Servicios</span>
             </h2>
             <div class="h-1.5 w-24 bg-[#3CFF01] rounded-full"></div>
         </div>
 
-        <p class="text-gray-400 text-lg md:text-xl leading-relaxed max-w-lg text-left md:text-right">
+        <p data-i18n="services.subtitle" class="text-gray-400 text-lg md:text-xl leading-relaxed max-w-lg text-left md:text-right">
             Desarrollo enfocado en resultados comerciales inmediatos y automatización total.
         </p>
     </div>
 
     <div id="cards-container" class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
         {services.map((service) => (
-                <div data-open-contact-modal data-service-preset={service.title} class={`card-spotlight gsap-reveal glass-card-premium glass-noise group relative p-8 md:p-10 transition-all cursor-pointer ${service.gridClass}`} data-cursor-text="COTIZAR">
+                <div
+                    role="button"
+                    tabindex="0"
+                    aria-label={`Cotizar servicio: ${service.title}`}
+                    data-open-contact-modal
+                    data-service-preset={service.title}
+                    class={`card-spotlight gsap-reveal glass-card-premium glass-noise group relative p-8 md:p-10 transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3CFF01] ${service.gridClass}`}
+                    data-cursor-text="COTIZAR"
+                >
 
                     <div class="pointer-events-none absolute -inset-px opacity-0 transition duration-300 group-hover:opacity-100"
                          style="background: radial-gradient(400px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 50%);">

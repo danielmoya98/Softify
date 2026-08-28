@@ -47,8 +47,11 @@ import { projects } from '../../data/projects';
 
         {projects.map((project) => (
                 <div
+                        role="button"
+                        tabindex="0"
+                        aria-label={`Ver caso de estudio: ${project.title}`}
                         data-project-modal-trigger={project.id}
-                        class="project-card gsap-reveal relative flex-none w-[85vw] sm:w-[450px] md:w-[600px] h-[450px] md:h-[500px] snap-center group rounded-2xl overflow-hidden glass-card-premium glass-noise transition-all duration-500 block cursor-pointer"
+                        class="project-card gsap-reveal relative flex-none w-[85vw] sm:w-[450px] md:w-[600px] h-[450px] md:h-[500px] snap-center group rounded-2xl overflow-hidden glass-card-premium glass-noise transition-all duration-500 block cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3CFF01]"
                 >
                     <Image
                             src={project.image}
@@ -133,12 +136,15 @@ import { projects } from '../../data/projects';
     gsap.registerPlugin(ScrollTrigger);
 
     document.addEventListener('astro:page-load', () => {
+        const abortController = new AbortController();
+        const { signal } = abortController;
+
         const carousel = document.getElementById('carousel');
         const progressBar = document.getElementById('progressBar');
         const prevBtn = document.getElementById('prevBtn');
         const nextBtn = document.getElementById('nextBtn');
         const section = document.getElementById('portafolio');
-        const watermark = section?.querySelector('.parallax-text');
+        const watermark = section?.querySelector('.watermark-parallax');
 
         // GSAP Watermark Parallax
         if (section && watermark) {
@@ -166,32 +172,45 @@ import { projects } from '../../data/projects';
                 progressBar.style.width = `${progress}%`;
             };
 
-            carousel.addEventListener('scroll', updateProgress);
+            carousel.addEventListener('scroll', updateProgress, { signal });
             updateProgress();
-            window.addEventListener('resize', updateProgress);
+            window.addEventListener('resize', updateProgress, { signal });
 
             if (prevBtn && nextBtn) {
                 const scrollAmount = window.innerWidth < 768 ? 300 : 600;
 
                 prevBtn.addEventListener('click', () => {
                     carousel.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-                });
+                }, { signal });
 
                 nextBtn.addEventListener('click', () => {
                     carousel.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-                });
+                }, { signal });
             }
         }
 
-        // Modal triggers
+        // Modal triggers (click + keyboard)
         const modalTriggers = document.querySelectorAll('[data-project-modal-trigger]');
         modalTriggers.forEach((trigger) => {
-            trigger.addEventListener('click', () => {
+            const triggerModal = () => {
                 const id = trigger.getAttribute('data-project-modal-trigger');
                 if (id && typeof (window as any).openProjectModal === 'function') {
                     (window as any).openProjectModal(id);
                 }
-            });
+            };
+
+            trigger.addEventListener('click', triggerModal, { signal });
+            trigger.addEventListener('keydown', (e) => {
+                const keyEvent = e as KeyboardEvent;
+                if (keyEvent.key === 'Enter' || keyEvent.key === ' ') {
+                    keyEvent.preventDefault();
+                    triggerModal();
+                }
+            }, { signal });
         });
+
+        document.addEventListener('astro:before-swap', () => {
+            abortController.abort();
+        }, { once: true });
     });
 </script>

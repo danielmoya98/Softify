@@ -49,10 +49,31 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://softify.
 	<meta property="twitter:description" content={description} />
 	<meta property="twitter:image" content={new URL(image, Astro.url)} />
 
-	<!-- Google Fonts -->
-	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+	<!-- Preload Hero Poster for LCP -->
+	<link rel="preload" as="image" href="/poster.webp" fetchpriority="high" />
+
+	<!-- Structured Data (Schema.org / JSON-LD) -->
+	<script type="application/ld+json" is:inline>
+		{
+			"@context": "https://schema.org",
+			"@type": "ProfessionalService",
+			"name": "Softify",
+			"url": "https://softify.dev",
+			"logo": "https://softify.dev/favicon.svg",
+			"description": "Agencia de Ingeniería de Software de Alto Impacto: Bots de IA, WhatsApp API, Pasarelas de Pago QR, Cloud y Sistemas a Medida.",
+			"sameAs": [
+				"https://github.com/danielmoya98/Softify"
+			],
+			"knowsAbout": [
+				"Artificial Intelligence",
+				"WhatsApp Business API",
+				"Fintech & Payment Gateways",
+				"Astro Framework",
+				"Cloud Architecture",
+				"Mobile & Desktop Apps"
+			]
+		}
+	</script>
 
 	<ClientRouter />
 </head>
@@ -61,32 +82,16 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://softify.
 	<slot />
 
 	<script>
-		import Lenis from 'lenis';
 		import { gsap } from 'gsap';
 		import { ScrollTrigger } from 'gsap/ScrollTrigger';
+		import { getCurrentLanguage, setLanguage } from '../i18n/i18n';
 
 		gsap.registerPlugin(ScrollTrigger);
 
-		let lenis: Lenis | null = null;
-
 		document.addEventListener('astro:page-load', () => {
-			if (lenis) {
-				lenis.destroy();
-			}
-
-			lenis = new Lenis({
-				duration: 1.2,
-				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-				smoothWheel: true,
-			});
-
-			(window as any).lenis = lenis;
-
-			lenis.on('scroll', ScrollTrigger.update);
-
-			gsap.ticker.add((time) => {
-				lenis?.raf(time * 1000);
-			});
+			// Initialize / apply saved language
+			const currentLang = getCurrentLanguage();
+			setLanguage(currentLang);
 
 			// GSAP Parallax Text on headings
 			const headings = document.querySelectorAll('h2, .text-parallax');
@@ -128,29 +133,30 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://softify.
 					}
 				);
 			});
+
+			ScrollTrigger.refresh();
+
+			document.addEventListener('astro:before-swap', () => {
+				ScrollTrigger.getAll().forEach(t => t.kill());
+			}, { once: true });
 		});
 	</script>
 </body>
 </html>
 
 <style is:global>
-	/* Scroll suave nativo */
 	html {
 		scroll-behavior: smooth;
+		scroll-padding-top: 5rem;
 	}
-
-	/* Personalización de la barra de desplazamiento (Opcional, estilo Cyberpunk) */
+	/* Ocultar barra de desplazamiento nativa */
+	html, body {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
 	::-webkit-scrollbar {
-		width: 8px;
-	}
-	::-webkit-scrollbar-track {
-		background: #050505;
-	}
-	::-webkit-scrollbar-thumb {
-		background: #333;
-		border-radius: 4px;
-	}
-	::-webkit-scrollbar-thumb:hover {
-		background: #3CFF01;
+		display: none;
+		width: 0;
+		height: 0;
 	}
 </style>

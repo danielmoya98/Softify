@@ -17,9 +17,11 @@ const faqs = [
     <div class="space-y-4">
         {faqs.map((faq) => (
                 <details class="group glass-card-premium glass-noise open:border-[#3CFF01] transition-all duration-300">
-                    <summary class="flex justify-between items-center cursor-pointer p-6 font-semibold text-white group-hover:text-[#3CFF01] transition-colors">
-                        {faq.q}
-                        <span class="transition-transform group-open:rotate-180 text-[#3CFF01]">▼</span>
+                    <summary class="flex justify-between items-center cursor-pointer p-6 font-semibold text-white group-hover:text-[#3CFF01] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3CFF01] rounded-2xl">
+                        <span>{faq.q}</span>
+                        <svg aria-hidden="true" class="w-5 h-5 text-[#3CFF01] shrink-0 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                        </svg>
                     </summary>
                     <div class="px-6 pb-6 text-gray-400 leading-relaxed border-t border-white/5 pt-4">
                         {faq.a}

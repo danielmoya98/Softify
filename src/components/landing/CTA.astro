@@ -21,29 +21,28 @@ import SparkleButton from '../ui/SparkleButton.astro';
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3CFF01] opacity-75"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-[#3CFF01]"></span>
             </span>
-            Disponibilidad Limitada Q3/Q4
+            <span data-i18n="cta.badge">Disponibilidad Limitada Q3/Q4</span>
         </div>
 
         <h2 class="text-5xl md:text-8xl font-bold text-white mb-8 tracking-tight leading-none text-parallax">
-            ¿Listo para <br />
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#3CFF01] to-emerald-400 filter drop-shadow-[0_0_25px_rgba(60,255,1,0.3)]">
+            <span data-i18n="cta.title1">¿Listo para</span> <br />
+            <span data-i18n="cta.title2" class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#3CFF01] to-emerald-400 filter drop-shadow-[0_0_25px_rgba(60,255,1,0.3)]">
                 Escalar tu Visión?
             </span>
         </h2>
 
-        <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+        <p data-i18n="cta.subtitle" class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
             Agenda una sesión de consultoría técnica estratégica. <br class="hidden md:block"/>
             Sin vendedores. Solo ingenieros resolviendo problemas reales.
         </p>
 
         <div class="flex justify-center transform hover:scale-105 transition-transform duration-500">
-            <button data-open-contact-modal class="cursor-pointer border-none bg-transparent">
-                <SparkleButton
-                        text="RESERVAR CONSULTORÍA"
-                        class="!py-4 !px-9 !text-lg"
-                        data-i18n="cta.btn"
-                />
-            </button>
+            <SparkleButton
+                data-open-contact-modal
+                text="RESERVAR CONSULTORÍA"
+                class="!py-4 !px-9 !text-lg"
+                data-i18n="cta.btn"
+            />
         </div>
 
     </div>

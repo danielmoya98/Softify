@@ -1,6 +1,5 @@
 ---
 // src/components/landing/ProjectModal.astro
-import { projects } from '../../data/projects';
 ---
 
 <div id="project-modal-backdrop" data-lenis-prevent class="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-8 bg-black/85 backdrop-blur-2xl opacity-0 pointer-events-none transition-all duration-300">
@@ -24,7 +23,7 @@ import { projects } from '../../data/projects';
 
         <!-- Project Hero Image -->
         <div class="relative w-full h-[250px] md:h-[380px] rounded-2xl overflow-hidden mb-6 border border-white/10">
-            <img id="modal-image" src="" alt="Project Preview" class="w-full h-full object-cover"/>
+            <img id="modal-image" src="" alt="Project Preview" loading="lazy" decoding="async" class="w-full h-full object-cover"/>
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
         </div>
 
@@ -81,26 +80,30 @@ import { projects } from '../../data/projects';
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch;
         touch-action: pan-y;
-        scrollbar-width: thin;
-        scrollbar-color: rgba(60, 255, 1, 0.4) transparent;
+        scrollbar-width: none !important;
+        -ms-overflow-style: none !important;
     }
     #project-modal-card::-webkit-scrollbar {
-        width: 8px;
-    }
-    #project-modal-card::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    #project-modal-card::-webkit-scrollbar-thumb {
-        background: rgba(60, 255, 1, 0.4);
-        border-radius: 9999px;
-    }
-    #project-modal-card::-webkit-scrollbar-thumb:hover {
-        background: rgba(60, 255, 1, 0.8);
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
     }
 </style>
 
-<script is:inline define:vars={{ projects }}>
+<script>
+    import { projects } from '../../data/projects';
+
+    declare global {
+        interface Window {
+            openProjectModal?: (projectId: string) => void;
+            closeProjectModal?: () => void;
+        }
+    }
+
     document.addEventListener('astro:page-load', () => {
+        const abortController = new AbortController();
+        const { signal } = abortController;
+
         const backdrop = document.getElementById('project-modal-backdrop');
         const card = document.getElementById('project-modal-card');
         const closeBtn = document.getElementById('close-modal-btn');
@@ -109,25 +112,35 @@ import { projects } from '../../data/projects';
         if (!backdrop || !card) return;
 
         // Stop propagation of wheel and touch events so background Lenis scroll doesn't interfere
-        const stopScrollPropagation = (e) => {
+        const stopScrollPropagation = (e: Event) => {
             e.stopPropagation();
         };
 
-        card.addEventListener('wheel', stopScrollPropagation, { passive: true });
-        card.addEventListener('touchmove', stopScrollPropagation, { passive: true });
+        card.addEventListener('wheel', stopScrollPropagation, { passive: true, signal });
+        card.addEventListener('touchmove', stopScrollPropagation, { passive: true, signal });
 
-        window.openProjectModal = (projectId) => {
+        window.openProjectModal = (projectId: string) => {
             const project = projects.find(p => p.id === projectId);
             if (!project) return;
 
+            const setText = (id: string, text: string) => {
+                const el = document.getElementById(id);
+                if (el) el.innerText = text;
+            };
+
             // Populate elements
-            document.getElementById('modal-category').innerText = project.category;
-            document.getElementById('modal-year').innerText = `Año ${project.year}`;
-            document.getElementById('modal-title').innerText = project.title;
-            document.getElementById('modal-client').innerText = `Cliente: ${project.client}`;
-            document.getElementById('modal-image').src = project.image;
-            document.getElementById('modal-problem').innerText = project.problem;
-            document.getElementById('modal-solution').innerText = project.solution;
+            setText('modal-category', project.category);
+            setText('modal-year', `Año ${project.year}`);
+            setText('modal-title', project.title);
+            setText('modal-client', `Cliente: ${project.client}`);
+
+            const modalImage = document.getElementById('modal-image') as HTMLImageElement | null;
+            if (modalImage) {
+                modalImage.src = project.image;
+            }
+
+            setText('modal-problem', project.problem || '');
+            setText('modal-solution', project.solution || '');
 
             // Metrics Grid
             const metricsContainer = document.getElementById('modal-metrics-grid');
@@ -146,37 +159,38 @@ import { projects } from '../../data/projects';
 
             // Features
             const featuresContainer = document.getElementById('modal-features');
-            featuresContainer.innerHTML = project.features.map(f => `
-                <div class="p-4 rounded-xl border border-white/5 bg-white/[0.02]">
-                    <h5 class="text-white font-bold text-sm mb-1">${f.title}</h5>
-                    <p class="text-xs text-gray-400 leading-relaxed">${f.desc}</p>
-                </div>
-            `).join('');
+            if (featuresContainer && project.features) {
+                featuresContainer.innerHTML = project.features.map(f => `
+                    <div class="p-4 rounded-xl border border-white/5 bg-white/[0.02]">
+                        <h5 class="text-white font-bold text-sm mb-1">${f.title}</h5>
+                        <p class="text-xs text-gray-400 leading-relaxed">${f.desc}</p>
+                    </div>
+                `).join('');
+            }
 
             // Tags
             const tagsContainer = document.getElementById('modal-tags');
-            tagsContainer.innerHTML = project.tags.map(t => `
-                <span class="px-3 py-1 text-xs font-mono text-gray-400 border border-white/10 bg-white/5 rounded-md">${t}</span>
-            `).join('');
+            if (tagsContainer && project.tags) {
+                tagsContainer.innerHTML = project.tags.map(t => `
+                    <span class="px-3 py-1 text-xs font-mono text-gray-400 border border-white/10 bg-white/5 rounded-md">${t}</span>
+                `).join('');
+            }
 
             // Testimonial
             const testimonialContainer = document.getElementById('modal-testimonial-container');
-            if (project.testimonial) {
-                testimonialContainer.classList.remove('hidden');
-                document.getElementById('modal-testimonial-quote').innerText = `"${project.testimonial.quote}"`;
-                document.getElementById('modal-testimonial-author').innerText = project.testimonial.author;
-                document.getElementById('modal-testimonial-role').innerText = project.testimonial.role;
-            } else {
-                testimonialContainer.classList.add('hidden');
+            if (testimonialContainer) {
+                if (project.testimonial) {
+                    testimonialContainer.classList.remove('hidden');
+                    setText('modal-testimonial-quote', `"${project.testimonial.quote}"`);
+                    setText('modal-testimonial-author', project.testimonial.author);
+                    setText('modal-testimonial-role', project.testimonial.role);
+                } else {
+                    testimonialContainer.classList.add('hidden');
+                }
             }
 
             // Reset scroll position to top
             card.scrollTop = 0;
-
-            // Pause Lenis smooth scroll for background
-            if (window.lenis && typeof window.lenis.stop === 'function') {
-                window.lenis.stop();
-            }
 
             // Open animation
             backdrop.classList.remove('opacity-0', 'pointer-events-none');
@@ -184,6 +198,11 @@ import { projects } from '../../data/projects';
             card.classList.remove('scale-95');
             card.classList.add('scale-100');
             document.body.style.overflow = 'hidden';
+
+            // Focus close button for accessibility
+            setTimeout(() => {
+                closeBtn?.focus();
+            }, 50);
         };
 
         const closeModal = () => {
@@ -192,22 +211,23 @@ import { projects } from '../../data/projects';
             card.classList.remove('scale-100');
             card.classList.add('scale-95');
             document.body.style.overflow = '';
-
-            // Resume Lenis smooth scroll
-            if (window.lenis && typeof window.lenis.start === 'function') {
-                window.lenis.start();
-            }
         };
 
-        if (closeBtn) closeBtn.addEventListener('click', closeModal);
-        if (ctaBtn) ctaBtn.addEventListener('click', closeModal);
+        if (closeBtn) closeBtn.addEventListener('click', closeModal, { signal });
+        if (ctaBtn) ctaBtn.addEventListener('click', closeModal, { signal });
 
         backdrop.addEventListener('click', (e) => {
             if (e.target === backdrop) closeModal();
-        });
+        }, { signal });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeModal();
-        });
+            if (e.key === 'Escape' && backdrop.classList.contains('opacity-100')) {
+                closeModal();
+            }
+        }, { signal });
+
+        document.addEventListener('astro:before-swap', () => {
+            abortController.abort();
+        }, { once: true });
     });
 </script>
