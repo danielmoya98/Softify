@@ -10,8 +10,7 @@ const navLinks = [
 ---
 
 <header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
-    <div class="header-bg absolute inset-0 -z-10 border-b border-white/0 transition-colors duration-300"></div>
-    <nav class="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-5 md:px-8" aria-label="Principal">
+    <nav class="barra flex items-center justify-between" aria-label="Principal">
         <a href="/" class="group flex items-center gap-2.5" aria-label="Softify, inicio">
             <Logo class="logo h-[26px] w-auto md:h-[30px]" />
         </a>
@@ -25,7 +24,7 @@ const navLinks = [
         </ul>
 
         <div class="flex items-center gap-2">
-            <button type="button" data-open-contact-modal data-cta-location="nav" data-magnetic class="btn btn-lime btn-sm !hidden md:!inline-flex">
+            <button type="button" data-open-contact-modal data-cta-location="nav" class="btn btn-lime btn-sm !hidden md:!inline-flex">
                 Cotizar proyecto
             </button>
 
@@ -55,18 +54,22 @@ const navLinks = [
 <style>
     .site-header { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
     .site-header.is-hidden { transform: translateY(-100%); }
-    .site-header.is-scrolled .header-bg {
-        background: rgb(7 9 10 / 0.78);
-        backdrop-filter: blur(18px) saturate(160%);
-        -webkit-backdrop-filter: blur(18px) saturate(160%);
-        border-color: rgba(255, 255, 255, 0.08);
+    .site-header { padding: 14px clamp(12px, 3vw, 40px) 0; }
+    .barra {
+        --c: 14px;
+        position: relative; isolation: isolate; height: 64px; max-width: 1240px; margin-inline: auto; padding: 0 12px 0 22px; background: #2a3236;
+        clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    }
+    .barra::before {
+        content: ""; position: absolute; inset: 1.5px; z-index: -1; background: linear-gradient(100deg, #161b1e, #0c1012 60%, #161b1e);
+        clip-path: polygon(13.4px 0, 100% 0, 100% calc(100% - 13.4px), calc(100% - 13.4px) 100%, 0 100%, 0 13.4px);
     }
     /* El píxel de la marca señala la sección actual */
     .nav-link::before { content: ""; position: absolute; left: -16px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--color-lime); transform: scale(0) rotate(-90deg); transition: transform 0.5s var(--curva); }
     .nav-link:hover::before, .nav-link.activa::before { transform: none; }
     .nav-link.activa { color: var(--color-paper); }
 
-    :global(body.menu-open) .site-header .header-bg { background: transparent; backdrop-filter: none; border-color: transparent; }
+    :global(body.menu-open) .barra, :global(body.menu-open) .barra::before { background: var(--color-lime); }
     :global(body.menu-open) .site-header :global(.logo) { color: var(--color-ink); --color-lime: var(--color-ink); }
     :global(body.menu-open) #menu-toggle { background: var(--color-ink); }
     :global(body.menu-open) .menu-bar:first-child { transform: rotate(45deg); }
@@ -115,7 +118,6 @@ const navLinks = [
             menu.hidden = false;
             document.body.classList.add('menu-open');
             document.body.style.overflow = 'hidden';
-            window.softifyLenis?.stop();
             toggle.setAttribute('aria-expanded', 'true');
             toggle.setAttribute('aria-label', 'Cerrar menú');
             if (!prefersReducedMotion()) {
@@ -128,7 +130,6 @@ const navLinks = [
         const close = () => {
             document.body.classList.remove('menu-open');
             document.body.style.overflow = '';
-            window.softifyLenis?.start();
             toggle.setAttribute('aria-expanded', 'false');
             toggle.setAttribute('aria-label', 'Abrir menú');
             if (prefersReducedMotion()) { menu.hidden = true; return; }

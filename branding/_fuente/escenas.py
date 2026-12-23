@@ -101,8 +101,8 @@ def e_tarjetas():
     card(f,LIMAP,(.62,1.02,.2),(0,-7,14)) if 0 else None
     area((-3,3.5,3.2),(0,0,0),1.2,150,'#FFFFFF',3); area((3,2.5,2.2),(.3,0,0),1,60,'#E8F0FF'); area((0,-4,3.4),(0,0,0),3,130)
     cam((-.4,-4.3,3.75),(-.02,.02,.1),48,5,(0,-.1,.2))
-def e_laptop():
-    floor(PISO); e=empty((0,0,0),(0,0,-24)); rbox(3.2,2.2,.09,.12,METAL,.02,loc=(0,0,.06),par=e)
+def e_laptop(tex='landing-hero',giro=-24,web=False):
+    floor(PISO); e=empty((0,0,0),(0,0,giro)); rbox(3.2,2.2,.09,.12,METAL,.02,loc=(0,0,.06),par=e)
     kb=mat('kb','#050607',.5); ky=mat('ky','#121517',.45)
     rplane(2.86,1.08,.03,kb,loc=(0,.38,.1056),par=e); rplane(1.1,.68,.03,mat('tp','#2E3437',.3,.9),loc=(0,-.62,.1056),par=e)
     for r in range(6):
@@ -111,9 +111,11 @@ def e_laptop():
         else: L_=[(-1.41+w*i+w/2,w) for i in range(n_)]
         for x,ww in L_: rbox(ww-.024,.15,.016,.018,ky,.003,3,loc=(x,.84-r*.176,.112),par=e)
     h=empty((0,1.08,.1),(104-0,0,0),e)  # tapa
-    rbox(3.2,2.1,.05,.12,METAL,.012,loc=(0,1.05,-.03),par=h); rplane(3.15,2.05,.1,mat('bz','#000000',.15),loc=(0,1.05,-.0035),par=h); rplane(3.04,1.9,.05,imgmat('landing-hero',1.0,.2),loc=(0,1.06,-.0025),par=h)
+    rbox(3.2,2.1,.05,.12,METAL,.012,loc=(0,1.05,-.03),par=h); rplane(3.15,2.05,.1,mat('bz','#000000',.15),loc=(0,1.05,-.0035),par=h); rplane(3.04,1.9,.05,imgmat(tex,1.0,.2),loc=(0,1.06,-.0025),par=h)
     area((.3,.4,1.6),(-.2,-1,.1),1.6,14,VOLTIO); area((-4,2,3.5),(0,0,.6),1.5,170,'#DDE8FF',3); area((4,-1,3),(0,0,.4),1.5,110); area((-1.5,-4,3.5),(0,-.6,0),2.5,45,'#E8F0FF'); area((0,5,.5),(0,9,2),4,130,VOLTIO)
     rplane(40,20,.01,mat('pared','#0B0D0E',.7,bump=.1,scale=3),seg=1,loc=(0,9,5),rot=(90,0,0)); cam((-1.0,-6.5,2.55),(.0,.3,.86),46)
+    if web: cam((0,-6.6,2.0),(0,.35,1.02),50); area((-2.6,2.6,.9),(-1,6,1.6),1.4,150,VOLTIO); area((2.6,2.6,.9),(1,6,1.6),1.4,150,VOLTIO)
+def e_hero(): e_laptop('panel-web',-9,True)
 def e_telefonos():
     rplane(40,20,.01,mat('pared','#0D1011',.6,bump=.1,scale=3),seg=1,loc=(0,2.2,0),rot=(90,0,0))
     phone('movil-chat',loc=(-1.12,0,-.05),rot=(84,-12,22)); phone('movil-landing',loc=(.02,.25,.06),rot=(88,8,-6)); phone('movil-panel',loc=(1.16,0,-.1),rot=(86,14,-26))

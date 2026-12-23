@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
-@import "lenis/dist/lenis.css";
 
 /* ------------------------------------------------------------------
    Softify design tokens (branding/03-sistema-de-diseno)
@@ -45,7 +44,8 @@ html {
   font-family: var(--font-sans);
   background: var(--color-ink);
   color: var(--color-paper);
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 6rem;
+  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scrollbar-width: thin;
@@ -94,6 +94,21 @@ section:focus { outline: none; }
   content: ""; position: absolute; inset: 1.5px; z-index: -1; background: var(--f);
   clip-path: polygon(calc(var(--c) - .6px) 0, 100% 0, 100% calc(100% - var(--c) + .6px), calc(100% - var(--c) + .6px) 100%, 0 100%, 0 calc(var(--c) - .6px));
 }
+
+/* Luz de escena: dos haces que bajan de las esquinas y la rejilla de píxeles. Todo estático. */
+.haces {
+  position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(58rem 36rem at 50% var(--luz-y, 55%), rgb(204 255 0 / var(--luz, 0.24)), rgb(204 255 0 / 0.07) 48%, transparent 74%);
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 82%, transparent);
+}
+.haces::before, .haces::after {
+  content: ""; position: absolute; top: -16%; width: 34%; height: 105%;
+  background: linear-gradient(90deg, transparent, rgb(242 245 240 / 0.05) 34%, rgb(236 255 190 / 0.34) 50%, rgb(242 245 240 / 0.05) 62%, transparent);
+  -webkit-mask-image: linear-gradient(#000 20%, transparent 92%); mask-image: linear-gradient(#000 20%, transparent 92%);
+}
+.haces::before { left: 0; transform: rotate(-36deg); }
+.haces::after { right: 0; transform: rotate(36deg); }
+.pixeles { position: absolute; inset: 0; z-index: -2; background: url("../assets/img/pixeles.svg") 50% 0 / 900px; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 70%, transparent); pointer-events: none; }
 
 /* Marco: dos esquinas opuestas que encuadran lo importante */
 .marco { position: relative; }

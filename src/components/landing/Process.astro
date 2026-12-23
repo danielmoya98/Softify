@@ -1,60 +1,47 @@
 ---
-// 6. Proceso y garantías sobre la banda Voltio (la pinta la Escena, disuelta en píxeles por arriba y por abajo).
+// 4. Proceso: cuatro pasos junto a la propuesta impresa, y una cinta con lo que se puede conectar.
+import { Image } from 'astro:assets';
+import kit from '../../assets/img/kit.webp';
 const pasos = [
-    { t: 'Diagnóstico', d: 'Hablamos de tu negocio y del problema.', r: 'Plan, plazos y cotización' },
-    { t: 'Diseño', d: 'Pantallas que puedes tocar con tu equipo.', r: 'Un prototipo para aprobar' },
-    { t: 'Desarrollo', d: 'Construimos y te mostramos lo que ya funciona.', r: 'Avances cada 2 semanas' },
-    { t: 'Lanzamiento', d: 'Publicamos y capacitamos a tu equipo.', r: 'Sistema en marcha y soporte' },
+    { t: 'Diagnóstico', d: 'Hablamos de tu negocio y recibes plan, plazos y cotización.' },
+    { t: 'Diseño', d: 'Recibes un prototipo que puedes tocar y aprobar con tu equipo.' },
+    { t: 'Desarrollo', d: 'Ves avances funcionando cada 2 semanas.' },
+    { t: 'Lanzamiento', d: 'Publicamos el sistema, capacitamos a tu equipo y damos soporte.' },
 ];
+const c1 = ['Pedidos por WhatsApp', 'Cobro con QR', 'Reservas y agenda', 'Control de inventario', 'Facturación en línea', 'Recordatorios de pago'];
+const c2 = ['Catálogo de productos', 'Panel de ventas', 'Cierre de caja', 'Seguimiento de envíos', 'Reportes diarios', 'Varias sucursales'];
 ---
-<section id="proceso" data-escena="proceso" data-banda class="proc">
+<section id="proceso" class="proc">
     <div class="ancho">
-        <h2 class="display t-xl" data-titulo>Sabes qué recibes en cada paso</h2>
-        <ol>
-            <span class="via" aria-hidden="true"><i></i></span>
-            {pasos.map((p, i) => (
-                <li>
-                    <span class="num display" aria-hidden="true">{i + 1}</span>
-                    <h3>{p.t}</h3>
-                    <p>{p.d}</p>
-                    <p class="rec">{p.r}</p>
-                </li>
-            ))}
-        </ol>
-        <p class="gar titulo" data-texto>El código es tuyo desde el día 1. Si mañana quieres seguir con otro equipo, te lo llevas completo.</p>
+        <h2 class="display t-lg" data-titulo>Sabes qué recibes en cada paso</h2>
+        <div class="g">
+            <ol>{pasos.map((p, i) => <li class="panel" data-reveal><span class="display" aria-hidden="true">{i + 1}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>)}</ol>
+            <div class="foto" data-reveal>
+                <div class="im"><Image src={kit} alt="Cuaderno, propuesta técnica y credencial de Softify sobre una mesa" widths={[520, 820, 1100]} sizes="(max-width: 899px) 92vw, 620px" quality={76} /></div>
+                <p class="sello">El código es tuyo desde el día 1</p>
+            </div>
+        </div>
+    </div>
+    <div class="cintas" aria-label="Lo que podemos incluir en tu sistema">
+        {[c1, c2].map((c, i) => (
+            <div class:list={['cinta', { inv: i }]}>
+                <ul>{c.map((x) => <li>{x}</li>)}</ul><ul aria-hidden="true">{c.map((x) => <li>{x}</li>)}</ul><ul aria-hidden="true">{c.map((x) => <li>{x}</li>)}</ul>
+            </div>
+        ))}
     </div>
 </section>
-
 <style>
-    .proc { position: relative; color: var(--color-ink); padding: 72vh 0 76vh; scroll-margin-top: -58vh; overflow-x: clip; }
-    h2 { max-width: 15ch; }
-    ol { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: clamp(4rem, 10vh, 7rem); }
-    .via { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: rgb(7 9 10 / 0.18); } .via i { display: block; height: 100%; background: var(--color-ink); transform-origin: 0 50%; }
-    li { padding-top: 2.2rem; }
-    .num { display: block; font-size: clamp(4rem, 7vw, 7rem); line-height: 1; }
-    h3 { font-size: clamp(1.4rem, 1.9vw, 1.9rem); font-weight: 650; margin: 1.2rem 0 0.5rem; }
-    li p { font-size: 1.1rem; line-height: 1.45; } .rec { margin-top: 1.2rem; font-weight: 680; }
-    .gar { margin-top: clamp(6rem, 16vh, 11rem); font-size: clamp(2rem, 5vw, 5rem); max-width: 21ch; }
-    @media (max-width: 899px) {
-        .proc { padding: 58vh 0 62vh; scroll-margin-top: -46vh; }
-        ol { grid-template-columns: 1fr; gap: 2.6rem; padding-left: 2rem; } .via { right: auto; bottom: 0; width: 4px; height: auto; } .via i { transform-origin: 50% 0; }
-        li { padding-top: 0; } .num { font-size: 3.6rem; }
-    }
+    .proc { position: relative; padding: clamp(4rem, 10vh, 7rem) 0; overflow: clip; }
+    h2 { max-width: 16ch; }
+    .g { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(2.5rem, 6vh, 4rem); }
+    ol { display: grid; gap: 1rem; } ol li { --c: 18px; display: flex; gap: 1.6rem; align-items: center; padding: 1.3rem 1.6rem; }
+    ol span { font-size: 3.2rem; line-height: 1; color: var(--color-lime); min-width: 1.1em; } h3 { font-size: 1.35rem; font-weight: 640; } ol p { color: var(--color-niebla); margin-top: 0.25rem; line-height: 1.45; }
+    @media (min-width: 900px) { ol li:nth-child(even) { margin-left: 2.2rem; margin-right: -2.2rem; } }
+    .foto { position: relative; } .im { --c: 56px; overflow: hidden; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); } .im :global(img) { width: 100%; height: auto; display: block; }
+    .sello { position: absolute; left: -26px; bottom: -26px; max-width: 13.5rem; padding: 1.4rem 1.6rem; background: var(--color-lime); color: var(--color-ink); font-size: 1.45rem; line-height: 1.12; font-weight: 680; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+    .cintas { display: grid; gap: 0.8rem; margin-top: clamp(5rem, 12vh, 7.5rem); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+    .cinta { display: flex; width: max-content; animation: corre 46s linear infinite; } .inv { animation-direction: reverse; } .cintas:hover .cinta { animation-play-state: paused; }
+    .cinta ul { display: flex; } .cinta li { display: flex; align-items: center; gap: 0.8rem; margin-right: 0.8rem; padding: 0.8rem 1.3rem; background: var(--color-ink-3); font-weight: 540; white-space: nowrap; } .cinta li::before { content: ""; width: 9px; height: 9px; background: var(--color-lime); }
+    @keyframes corre { to { transform: translateX(-33.3333%); } }
+    @media (max-width: 899px) { .g { grid-template-columns: minmax(0, 1fr); } .sello { left: 0; font-size: 1.2rem; } .im { --c: 32px; } }
 </style>
-
-<script>
-    import { gsap, prefersReducedMotion } from '../../scripts/motion';
-    document.addEventListener('astro:page-load', () => {
-        const sec = document.getElementById('proceso');
-        if (!sec || prefersReducedMotion()) return;
-        const mm = gsap.matchMedia(sec);
-        mm.add({ m: '(max-width: 899px)', d: '(min-width: 900px)' }, (c) => {
-            const movil = c.conditions!.m;
-            gsap.fromTo('.via i', movil ? { scaleY: 0 } : { scaleX: 0 }, { scaleX: 1, scaleY: 1, ease: 'none', scrollTrigger: { trigger: 'ol', start: 'top 75%', end: movil ? 'bottom 60%' : 'top 25%', scrub: 0.5 } });
-            gsap.utils.toArray<HTMLElement>('li').forEach((li, i) => {
-                gsap.from(li.children, { y: 46, opacity: 0, duration: 0.9, stagger: 0.07, delay: movil ? 0 : i * 0.14, ease: 'expo.out', scrollTrigger: { trigger: movil ? li : 'ol', start: 'top 78%', once: true } });
-            });
-        });
-        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
-    });
-</script>

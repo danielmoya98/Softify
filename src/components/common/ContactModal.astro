@@ -25,7 +25,7 @@ const countries = [
 ];
 ---
 
-<div id="quote-backdrop" data-lenis-prevent class="quote-backdrop fixed inset-0 z-[10000] flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-6" hidden>
+<div id="quote-backdrop" class="quote-backdrop fixed inset-0 z-[10000] flex items-end justify-center bg-black/85 sm:items-center sm:p-6" hidden>
     <div
         id="quote-dialog"
         role="dialog"
@@ -311,7 +311,6 @@ const countries = [
             backdrop.hidden = false;
             requestAnimationFrame(() => backdrop.classList.add('is-open'));
             document.body.style.overflow = 'hidden';
-            window.softifyLenis?.stop();
             openedAt = trigger?.dataset.ctaLocation || '';
             track('quote_open', { location: openedAt, preset: match?.key || '' });
 
@@ -325,7 +324,6 @@ const countries = [
             if (current !== 'done') track('quote_abandon', { step: current });
             backdrop.classList.remove('is-open');
             document.body.style.overflow = '';
-            window.softifyLenis?.start();
             setTimeout(() => { backdrop.hidden = true; }, 250);
             lastTrigger?.focus();
         };

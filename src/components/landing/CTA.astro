@@ -1,25 +1,27 @@
 ---
-// 8. Cierre: el símbolo vuelve a armarse, encendido, encima del mensaje.
+// 7. Cierre: el símbolo iluminado detrás del mensaje.
+import { Image } from 'astro:assets';
 import { siteConfig } from '../../config/site';
+import simbolo from '../../assets/img/simbolo.webp';
 ---
-<section id="contacto" data-escena="cierre" class="cierre">
+<section id="contacto" class="cierre">
+    <div class="im" aria-hidden="true"><Image src={simbolo} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 899px) 170vw, 70vw" quality={76} /></div>
     <div class="ancho">
-        <div class="hueco" data-ancla aria-hidden="true"></div>
         <h2 class="display" data-titulo>Esta noche alguien te va a escribir</h2>
-        <p class="titulo" data-reveal>Que tu negocio le conteste.</p>
+        <p class="sub titulo" data-reveal>Que tu negocio le conteste.</p>
         <div class="bts" data-reveal>
-            <button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="final-cta" data-magnetic>Cotizar mi proyecto</button>
-            <a class="btn" href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct" data-magnetic>Escribir por WhatsApp</a>
+            <button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="final-cta">Cotizar mi proyecto</button>
+            <a class="btn" href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct">Escribir por WhatsApp</a>
         </div>
         <p class="nota" data-reveal>Cotiza en un minuto. Te responde un ingeniero.</p>
     </div>
 </section>
 <style>
-    .cierre { position: relative; min-height: 112svh; display: grid; align-items: end; text-align: center; padding: 16vh 0 14vh; overflow-x: clip; }
-    .hueco { height: 50vh; }
-    h2 { font-size: clamp(2.3rem, 6.6vw, 6.8rem); max-width: 15ch; margin-inline: auto; }
-    .titulo { font-size: clamp(1.5rem, 2.8vw, 2.7rem); color: var(--color-lime); margin-top: 1.4rem; }
-    .bts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2.4rem; } .nota { margin-top: 1.4rem; color: var(--color-niebla); }
-    @media (max-width: 899px) { .hueco { height: 42vh; } }
+    .cierre { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: min(92svh, 860px); padding: 6rem 0; }
+    .im { position: absolute; z-index: -1; right: -6%; top: 0; bottom: 0; width: 70%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 22%, #000 74%, transparent); mask-image: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 22%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+    .im :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    h2 { font-size: clamp(2.2rem, 5.3vw, 5.4rem); max-width: 11ch; } .sub { font-size: clamp(1.4rem, 2.4vw, 2.3rem); color: var(--color-lime); margin-top: 1.3rem; }
+    .bts { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; } .nota { margin-top: 1.3rem; color: var(--color-niebla); }
+    @media (max-width: 899px) { .cierre { align-items: end; padding: 58vw 0 4rem; min-height: 0; } .im { width: 150%; right: -25%; bottom: auto; height: 84vw; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 60%, transparent); } }
     @media (max-width: 420px) { .bts .btn { flex: 1 1 100%; } }
 </style>

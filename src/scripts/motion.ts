@@ -9,17 +9,13 @@
 //   data-speed="0.2"→ parallax vertical (positivo = más lento que el scroll)
 //   data-tilt       → inclinación 3D siguiendo el mouse (solo con puntero fino)
 //   data-magnetic   → botón que sigue levemente al cursor
+// El scroll es el nativo del navegador: responde al instante y no gasta JS.
 // Con "reducir movimiento" no se anima nada y todo queda visible.
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
-
-declare global {
-    interface Window { softifyLenis?: Lenis }
-}
 
 export const prefersReducedMotion = () =>
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,44 +23,7 @@ export const prefersReducedMotion = () =>
 export const hasFinePointer = () =>
     window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-let lenisStarted = false;
-
-function startLenis() {
-    if (lenisStarted || prefersReducedMotion()) return;
-    lenisStarted = true;
-
-    const lenis = new Lenis({
-        lerp: 0.09,
-        prevent: (node) => !!node.closest?.('[data-lenis-prevent]'),
-    });
-    window.softifyLenis = lenis;
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-
-    // Enlaces a secciones: los maneja solo Lenis. preventDefault en captura evita que el router
-    // de Astro haga además el salto nativo, que cancelaría el desplazamiento suave.
-    document.addEventListener('click', (e) => {
-        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-        const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href*="#"]');
-        if (!a || !a.hash || a.target === '_blank' || a.origin !== location.origin || a.pathname !== location.pathname) return;
-        const destino = document.getElementById(decodeURIComponent(a.hash.slice(1)));
-        if (!destino) return;
-        e.preventDefault();
-        history.replaceState(history.state, '', a.hash);
-        // Con el menú móvil abierto se espera a que se cierre: lenis.start() cancela lo que esté en curso
-        const ir = () => lenis.scrollTo(destino, {
-            offset: destino.id === 'inicio' ? 0 : -72, force: true, duration: 1.8,
-            easing: (t) => (t < 0.5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2),
-            onComplete: () => { destino.tabIndex = -1; destino.focus({ preventScroll: true }); },
-        });
-        if (document.body.classList.contains('menu-open')) setTimeout(ir, 60); else ir();
-    }, { capture: true });
-}
-
 export function initMotion(scope: ParentNode = document) {
-    startLenis();
-
     if (prefersReducedMotion()) {
         document.documentElement.classList.add('reduce-motion');
         return () => {};
@@ -90,7 +49,7 @@ export function initMotion(scope: ParentNode = document) {
             SplitText.create(el, {
                 type: 'lines', mask: 'lines', autoSplit: true, linesClass: 'st-linea',
                 onSplit: (self) => gsap.from(self.lines, {
-                    yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: 0.09,
+                    yPercent: 105, duration: 0.8, ease: 'power3.out', stagger: 0.07,
                     scrollTrigger: { trigger: el, start: 'top 86%', once: true },
                 }),
             });
@@ -102,7 +61,7 @@ export function initMotion(scope: ParentNode = document) {
                 type: 'words', autoSplit: true,
                 onSplit: (self) => gsap.fromTo(self.words, { opacity: 0.18 }, {
                     opacity: 1, stagger: 0.1, ease: 'none',
-                    scrollTrigger: { trigger: el, start: 'top 82%', end: 'top 38%', scrub: 0.6 },
+                    scrollTrigger: { trigger: el, start: 'top 85%', end: 'top 45%', scrub: true },
                 }),
             });
         });
@@ -112,7 +71,7 @@ export function initMotion(scope: ParentNode = document) {
             const fin = Number(el.dataset.count);
             const o = { v: 0 };
             const pinta = () => { el.textContent = Math.round(o.v).toLocaleString('de-DE'); };
-            gsap.to(o, { v: fin, duration: 1.8, ease: 'power3.out', onUpdate: pinta, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+            gsap.to(o, { v: fin, duration: 1.1, ease: 'power3.out', onUpdate: pinta, scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
         });
 
         // Bloques
@@ -121,11 +80,11 @@ export function initMotion(scope: ParentNode = document) {
             once: true,
             onEnter: (batch) =>
                 gsap.from(batch, {
-                    y: 48,
+                    y: 28,
                     opacity: 0,
-                    duration: 1,
-                    ease: 'expo.out',
-                    stagger: 0.09,
+                    duration: 0.65,
+                    ease: 'power3.out',
+                    stagger: 0.07,
                     clearProps: 'transform,opacity',
                 }),
         });

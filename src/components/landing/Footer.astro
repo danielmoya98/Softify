@@ -18,18 +18,9 @@ import Logo from '../ui/Logo.astro';
     <p class="ancho fin">© {new Date().getFullYear()} {siteConfig.name}</p>
 </footer>
 <style>
-    .pie { position: relative; z-index: 1; padding: 6rem 0 2rem; background: linear-gradient(transparent, var(--color-ink) 40%); overflow: hidden; }
+    .pie { position: relative; z-index: 1; padding: 3.5rem 0 2rem; background: linear-gradient(transparent, var(--color-ink) 40%); overflow: hidden; }
     .g { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; } .lead { max-width: 18rem; }
     a { display: inline-block; padding: 0.45rem 0; color: var(--color-niebla); transition: color 0.2s; } a:hover { color: var(--color-lime); }
-    .gig { margin-top: 5rem; color: var(--color-ink-3); } .gig :global([data-letra]) { will-change: transform; } .fin { margin-top: 2rem; color: var(--color-muted); font-size: 0.95rem; }
+    .gig { margin-top: 3rem; color: var(--color-ink-3); } .fin { margin-top: 2rem; color: var(--color-muted); font-size: 0.95rem; }
     @media (max-width: 899px) { .g { grid-template-columns: 1fr; gap: 1.6rem; } .pie { padding-bottom: 7rem; } }
 </style>
-<script>
-    import { gsap, prefersReducedMotion } from '../../scripts/motion';
-    document.addEventListener('astro:page-load', () => {
-        const g = document.querySelector('.pie .gig');
-        if (!g || prefersReducedMotion()) return;
-        const ctx = gsap.context(() => gsap.from(g.querySelectorAll('[data-letra]'), { y: 130, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: g, start: 'top bottom', end: 'bottom bottom', scrub: 0.6 } }));
-        document.addEventListener('astro:before-swap', () => ctx.revert(), { once: true });
-    });
-</script>
