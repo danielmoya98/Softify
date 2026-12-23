@@ -1,0 +1,11 @@
+/* Tailwind v4: pegar después de @import "tailwindcss" */
+@theme {
+  --color-vacio:#07090A; --color-casco:#101416; --color-blindaje:#1B2124; --color-acero:#343D41;
+  --color-titanio:#8E9A9B; --color-senal:#F2F5F0;
+  --color-voltio:#CCFF00; --color-voltio-claro:#E2FF70; --color-voltio-hondo:#8FB300;
+  --color-ion:#6B7CFF; --color-ok:#3DDC97; --color-aviso:#FFB020; --color-error:#FF5C4D;
+  --font-display:"Softify Display","Archivo Variable",sans-serif;
+  --font-sans:"Archivo Variable",system-ui,sans-serif;
+  --font-mono:"Cascadia Mono",Consolas,monospace;
+  --ease-softify:cubic-bezier(.2,.9,.1,1);
+}

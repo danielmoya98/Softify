@@ -1,0 +1,39 @@
+@import "tokens.css";
+@font-face{font-family:"Softify Display";src:url(../04-tipografia/SoftifyDisplay-Regular.woff) format("woff"),url(../04-tipografia/SoftifyDisplay-Regular.ttf)}
+@font-face{font-family:"Archivo Softify";src:url(../04-tipografia/Archivo-Variable-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:"Cascadia Softify";src:url(../04-tipografia/CascadiaMono-Variable.ttf);font-weight:200 700}
+*{box-sizing:border-box;margin:0}
+body{background:var(--fondo);color:var(--texto);font:400 var(--t-md)/1.5 var(--f-texto);-webkit-font-smoothing:antialiased}
+img,svg{display:block}
+.display{font:400 var(--t-3xl)/1.06 var(--f-display);text-transform:uppercase}
+.titulo{font:560 var(--t-2xl)/1.08 var(--f-texto);font-stretch:108%;letter-spacing:-.025em}
+.mono{font:400 var(--t-xs)/1.5 var(--f-mono);letter-spacing:.02em}
+.v{color:var(--voltio)} .t2{color:var(--texto-2)}
+/* Botón: chaflán en dos esquinas opuestas, como los marcos del símbolo */
+.btn{--c:12px;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 24px;border:0;font:640 1rem/1 var(--f-texto);cursor:pointer;color:var(--texto);background:var(--blindaje);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));transition:background var(--d-rapido)}
+.btn:hover{background:var(--acero)}
+.btn::after{content:"";width:8px;height:8px;background:currentColor;transition:transform var(--d-medio) var(--curva)}
+.btn:hover::after{transform:translateX(5px)}
+.btn-1{background:var(--voltio);color:var(--vacio)} .btn-1:hover{background:var(--voltio-claro)}
+.btn-2{background:var(--senal);color:var(--vacio)} .btn-2:hover{background:#fff}
+.btn-sm{--c:8px;height:40px;padding:0 16px;font-size:.875rem}
+.btn[disabled]{background:var(--casco);color:var(--acero);cursor:not-allowed}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--ion)}
+/* Superficie con chaflán y borde */
+.panel{--c:var(--c-lg);--b:var(--borde);--f:var(--casco);position:relative;padding:var(--e8);background:var(--b);clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));isolation:isolate}
+.panel::before{content:"";position:absolute;inset:1.5px;z-index:-1;background:var(--f);clip-path:polygon(calc(var(--c) - .6px) 0,100% 0,100% calc(100% - var(--c) + .6px),calc(100% - var(--c) + .6px) 100%,0 100%,0 calc(var(--c) - .6px))}
+/* Marco: el recurso gráfico principal. Dos esquinas opuestas abrazan un contenido */
+.marco{position:relative;padding:var(--e6)}
+.marco::before,.marco::after{content:"";position:absolute;width:44px;height:44px;background:currentColor;clip-path:polygon(0 14px,14px 0,100% 0,calc(100% - 6px) 6px,17px 6px,6px 17px,6px calc(100% - 6px),0 100%)}
+.marco::before{left:0;top:0}.marco::after{right:0;bottom:0;transform:rotate(180deg)}
+.chip{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 12px;background:var(--blindaje);font:400 .8125rem/1 var(--f-mono);color:var(--texto)}
+.chip::before{content:"";width:8px;height:8px;background:var(--p,var(--voltio))}
+.campo{display:grid;gap:8px;font-size:.875rem;color:var(--texto-2)}
+.campo input,.campo select{height:52px;padding:0 16px;border:1.5px solid var(--borde-fuerte);background:var(--vacio);color:var(--texto);font:400 1rem var(--f-texto);border-radius:0}
+.campo input::placeholder{color:var(--titanio)}
+.campo input:focus{outline:0;border-color:var(--voltio)}
+.campo.mal input{border-color:var(--error)} .campo.mal small{color:var(--error)}
+.toggle{width:52px;height:28px;background:var(--acero);display:inline-block;position:relative;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.toggle::after{content:"";position:absolute;left:7px;top:7px;width:14px;height:14px;background:var(--titanio)}
+.toggle.on{background:var(--voltio)}.toggle.on::after{left:31px;background:var(--vacio)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
