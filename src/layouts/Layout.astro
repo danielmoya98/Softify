@@ -3,6 +3,8 @@
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import ContactModal from '../components/common/ContactModal.astro';
+import { siteConfig } from '../config/site';
+import fuenteDisplay from '../assets/fonts/softify-display.woff?url';
 
 interface Props {
 	title?: string;
@@ -11,152 +13,99 @@ interface Props {
 }
 
 const {
-	title = "Softify | Agencia de Desarrollo de Software de Alto Impacto",
-	description = "Agencia de desarrollo de software premium. Soluciones tecnológicas de próxima generación: Cloud, IA, Apps Web/Móviles y Arquitecturas de alta escala.",
-	image = "/poster.webp"
+	title = 'Softify | Software que no duerme: bots de IA y cobros QR en Bolivia',
+	description = 'Bots de IA que atienden por WhatsApp, cobros QR y sistemas a medida para negocios en Bolivia. El código es tuyo desde el día 1.',
+	image = '/og.jpg'
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://softify.dev');
+const canonicalURL = new URL(Astro.url.pathname, Astro.site || siteConfig.url);
+
+const orgSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'ProfessionalService',
+	name: 'Softify',
+	url: siteConfig.url,
+	logo: `${siteConfig.url}/favicon.svg`,
+	image: new URL(image, Astro.site || siteConfig.url).href,
+	description,
+	telephone: siteConfig.contact.formattedPhone,
+	email: siteConfig.contact.email,
+	areaServed: { '@type': 'Country', name: 'Bolivia' },
+	address: { '@type': 'PostalAddress', addressCountry: 'BO' },
+	currenciesAccepted: 'BOB, USD',
+	paymentAccepted: 'QR, transferencia bancaria',
+	sameAs: [siteConfig.social.github],
+	knowsAbout: ['Bots de IA para WhatsApp', 'WhatsApp Business API', 'Cobros QR', 'Facturación electrónica SIAT', 'Sistemas POS', 'Desarrollo web'],
+};
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang="es-BO">
 <head>
 	<meta charset="UTF-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<meta name="theme-color" content="#07090a" />
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-	<meta name="generator" content="Astro v7" />
+	<link rel="icon" sizes="32x32" href="/favicon.ico" />
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+	<link rel="preload" as="font" type="font/woff" href={fuenteDisplay} crossorigin />
+	<meta name="generator" content={Astro.generator} />
 
-	<!-- Canonical URL -->
 	<link rel="canonical" href={canonicalURL} />
+	<link rel="alternate" hreflang="es-BO" href={canonicalURL} />
 
-	<!-- Primary Meta Tags -->
 	<title>{title}</title>
-	<meta name="title" content={title} />
 	<meta name="description" content={description} />
+	<meta name="geo.region" content="BO" />
 
-	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website" />
-	<meta property="og:url" content={Astro.url} />
+	<meta property="og:locale" content="es_BO" />
+	<meta property="og:site_name" content="Softify" />
+	<meta property="og:url" content={canonicalURL} />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:image" content={new URL(image, Astro.url)} />
 
-	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image" />
-	<meta property="twitter:url" content={Astro.url} />
-	<meta property="twitter:title" content={title} />
-	<meta property="twitter:description" content={description} />
-	<meta property="twitter:image" content={new URL(image, Astro.url)} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={new URL(image, Astro.url)} />
 
-	<!-- Preload Hero Poster for LCP -->
-	<link rel="preload" as="image" href="/poster.webp" fetchpriority="high" />
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 
-	<!-- Structured Data (Schema.org / JSON-LD) -->
-	<script type="application/ld+json" is:inline>
-		{
-			"@context": "https://schema.org",
-			"@type": "ProfessionalService",
-			"name": "Softify",
-			"url": "https://softify.dev",
-			"logo": "https://softify.dev/favicon.svg",
-			"description": "Agencia de Ingeniería de Software de Alto Impacto: Bots de IA, WhatsApp API, Pasarelas de Pago QR, Cloud y Sistemas a Medida.",
-			"sameAs": [
-				"https://github.com/danielmoya98/Softify"
-			],
-			"knowsAbout": [
-				"Artificial Intelligence",
-				"WhatsApp Business API",
-				"Fintech & Payment Gateways",
-				"Astro Framework",
-				"Cloud Architecture",
-				"Mobile & Desktop Apps"
-			]
+	<!-- Marca la página antes del primer pintado para que las entradas animadas no parpadeen. -->
+	<script is:inline>
+		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			document.documentElement.classList.add('js-motion');
+			// Red de seguridad: si el JS no llega (red lenta o error), mostrar todo igual.
+			setTimeout(() => document.documentElement.classList.remove('js-motion'), 3500);
 		}
 	</script>
 
 	<ClientRouter />
 </head>
-<body class="bg-[#050505] text-white font-['Outfit',sans-serif] selection:bg-[#3CFF01] selection:text-black">
+<body class="bg-ink text-white antialiased">
 	<ContactModal />
 	<slot />
 
 	<script>
-		import { gsap } from 'gsap';
-		import { ScrollTrigger } from 'gsap/ScrollTrigger';
-		import { getCurrentLanguage, setLanguage } from '../i18n/i18n';
+		import { initMotion } from '../scripts/motion';
 
-		gsap.registerPlugin(ScrollTrigger);
+		let cleanup: (() => void) | undefined;
 
 		document.addEventListener('astro:page-load', () => {
-			// Initialize / apply saved language
-			const currentLang = getCurrentLanguage();
-			setLanguage(currentLang);
-
-			// GSAP Parallax Text on headings
-			const headings = document.querySelectorAll('h2, .text-parallax');
-			headings.forEach((heading) => {
-				gsap.fromTo(
-					heading,
-					{ y: 25 },
-					{
-						y: -25,
-						ease: 'none',
-						scrollTrigger: {
-							trigger: heading,
-							start: 'top bottom',
-							end: 'bottom top',
-							scrub: 1,
-						}
-					}
-				);
-			});
-
-			// Giant Watermark Parallax Scrubbing across all sections
-			const watermarks = document.querySelectorAll('.watermark-parallax');
-			watermarks.forEach((wm) => {
-				const isRight = wm.getAttribute('data-direction') === 'right';
-				const xAmount = isRight ? 200 : -200;
-
-				gsap.fromTo(
-					wm,
-					{ x: isRight ? -100 : 100 },
-					{
-						x: xAmount,
-						ease: 'none',
-						scrollTrigger: {
-							trigger: wm.parentElement || wm,
-							start: 'top bottom',
-							end: 'bottom top',
-							scrub: 0.8,
-						}
-					}
-				);
-			});
-
-			ScrollTrigger.refresh();
-
-			document.addEventListener('astro:before-swap', () => {
-				ScrollTrigger.getAll().forEach(t => t.kill());
-			}, { once: true });
+			cleanup?.();
+			cleanup = initMotion();
+		});
+		document.addEventListener('astro:before-swap', () => {
+			cleanup?.();
+			cleanup = undefined;
 		});
 	</script>
 </body>
 </html>
 
 <style is:global>
-	html {
-		scroll-behavior: smooth;
-		scroll-padding-top: 5rem;
-	}
-	/* Ocultar barra de desplazamiento nativa */
-	html, body {
-		scrollbar-width: none;
-		-ms-overflow-style: none;
-	}
-	::-webkit-scrollbar {
-		display: none;
-		width: 0;
-		height: 0;
-	}
+	/* Elementos de la entrada del hero: ocultos hasta que GSAP los presenta. */
+	.js-motion [data-intro] { visibility: hidden; }
 </style>

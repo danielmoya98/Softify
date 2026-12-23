@@ -1,0 +1,91 @@
+---
+// 5. Biblioverso, el caso real. La laptop se abre con el scroll (CSS 3D). Debajo, las demos, etiquetadas como tales.
+import { projects } from '../../data/projects';
+import DeviceScreen from '../ui/DeviceScreen.astro';
+const caso = projects.find((p) => !p.isExample)!;
+const demos = projects.filter((p) => p.isExample);
+const num = (v: string) => (/^[\d.]+$/.test(v) ? Number(v.replace(/\./g, '')) : null);
+---
+<section id="proyectos" data-escena="proyecto" class="proy">
+    <div class="ancho cab">
+        <h2 class="titulo t-xl" data-titulo>De las planillas a un solo panel</h2>
+        <p class="lead" data-reveal>{caso.title} administra una biblioteca completa: catálogo, préstamos, reservas y avisos de devolución.</p>
+    </div>
+
+    <div class="rig-p">
+        <div class="rig" aria-hidden="true">
+            <div class="tapa"><div class="pant ds-layer is-active"><DeviceScreen project={caso} size="desktop" /></div></div>
+            <div class="base"><span></span></div>
+        </div>
+    </div>
+
+    <div class="ancho">
+        <dl class="cifras">
+            {caso.metricsGrid.map((m) => <div><dd class="display" data-count={num(m.value) ?? undefined}>{m.value}</dd><dt>{m.label}</dt></div>)}
+        </dl>
+        <div class="ad">
+            <p data-texto><b>Antes:</b> no se sabía qué libro estaba disponible ni quién debía devolverlo. <b>Ahora:</b> todo se ve en una pantalla y los avisos salen solos.</p>
+            <a class="btn" href={`/project/${caso.id}`} data-reveal>Ver el caso completo</a>
+        </div>
+
+        <h3 class="titulo sub" data-reveal>Demos que puedes explorar</h3>
+        <ul class="demos">
+            {demos.map((d) => (
+                <li data-reveal>
+                    <a href={`/project/${d.id}`} data-tilt="5">
+                        <span class="mini" aria-hidden="true"><DeviceScreen project={d} size="tablet" /></span>
+                        <span class="pie"><b>{d.title}</b><em>Demo</em></span>
+                        <span class="cat">{d.category}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .proy { position: relative; padding: clamp(6rem, 14vh, 10rem) 0 clamp(5rem, 12vh, 9rem); overflow-x: clip; }
+    .cab { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem 5rem; align-items: end; }
+    .rig-p { perspective: 1900px; perspective-origin: 50% 20%; padding: clamp(4rem, 12vh, 8rem) 0 clamp(7rem, 17vw, 17rem); }
+    .rig { position: relative; width: min(74vw, 1060px); margin: auto; transform-style: preserve-3d; transform: rotateX(-14deg); }
+    .tapa { position: relative; aspect-ratio: 16 / 10; padding: 1.2%; background: #0c0f11; border: 1.5px solid var(--color-acero); transform-origin: 50% 100%; backface-visibility: visible; box-shadow: 0 0 140px -20px rgb(204 255 0 / 0.28); }
+    .pant { position: relative; width: 100%; height: 100%; overflow: hidden; }
+    .base { position: absolute; left: 0; right: 0; top: 100%; height: 62%; transform-origin: 50% 0; transform: rotateX(90deg); background: linear-gradient(#0d1012, #262e32); border: 1.5px solid var(--color-acero); }
+    .base::before { content: ""; position: absolute; left: 6%; right: 6%; top: 7%; height: 50%; background: repeating-linear-gradient(90deg, #07090a 0 1px, transparent 1px 7.1%), repeating-linear-gradient(#07090a 0 2px, transparent 2px 20%), #1b2124; }
+    .base span { position: absolute; left: 34%; right: 34%; bottom: 7%; height: 28%; border: 1.5px solid var(--color-acero); }
+    .cifras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .cifras dd { font-size: clamp(2.2rem, 6.2vw, 6rem); color: var(--color-lime); font-variant-numeric: tabular-nums; } .cifras dt { margin-top: 0.5rem; color: var(--color-niebla); font-size: 1.1rem; }
+    .cifras div { display: flex; flex-direction: column; }
+    .ad { display: grid; grid-template-columns: 1fr auto; gap: 3rem; align-items: end; margin-top: clamp(4rem, 9vh, 7rem); }
+    .ad p { font-size: clamp(1.6rem, 3vw, 2.9rem); line-height: 1.22; letter-spacing: -0.02em; font-weight: 500; max-width: 24ch; max-width: 34ch; }
+    .ad b { font-weight: 700; }
+    .sub { margin: clamp(5rem, 12vh, 8rem) 0 2rem; font-size: clamp(1.5rem, 2.2vw, 2.1rem); }
+    .demos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+    .demos a { display: block; will-change: transform; }
+    .mini { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; filter: saturate(0.35) brightness(0.72); transition: filter 0.6s; } .demos a:hover .mini, .demos a:focus-visible .mini { filter: none; }
+    .pie { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; font-size: 1.2rem; } .pie b { font-weight: 620; } .pie em { font: 400 0.85rem var(--font-mono); border: 1.5px solid var(--color-acero); padding: 0.2rem 0.6rem; }
+    .cat { color: var(--color-muted); }
+    @media (max-width: 899px) {
+        .cab, .ad { grid-template-columns: minmax(0, 1fr); } .ad a { justify-self: start; }
+        .rig { width: 84vw; } .rig-p { padding: 3.5rem 0 8rem; perspective: 900px; }
+        .cifras { grid-template-columns: 1fr; gap: 1.6rem; } .cifras dd { font-size: 3.4rem; } .cifras dt { margin-top: 0.1rem; }
+        .demos { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; }
+    }
+</style>
+
+<script>
+    import { gsap, prefersReducedMotion } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const sec = document.getElementById('proyectos');
+        if (!sec || prefersReducedMotion()) return;
+        const pant = sec.querySelector('.pant')!;
+        pant.classList.remove('is-active');
+        const ctx = gsap.context(() => {
+            gsap.timeline({ scrollTrigger: { trigger: '.rig-p', start: 'top 88%', end: 'center 52%', scrub: 0.7, onUpdate: (s) => pant.classList.toggle('is-active', s.progress > 0.55) } })
+                .fromTo('.rig', { rotationX: -34, rotationY: -24, scale: 0.78 }, { rotationX: -14, rotationY: 0, scale: 1, ease: 'power2.out' }, 0)
+                .fromTo('.tapa', { rotationX: -88 }, { rotationX: 6, ease: 'power2.inOut' }, 0);
+            gsap.to('.rig', { rotationY: 9, y: -40, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.rig-p', start: 'center 45%', end: 'bottom top', scrub: 0.7 } });
+        }, sec);
+        document.addEventListener('astro:before-swap', () => ctx.revert(), { once: true });
+    });
+</script>

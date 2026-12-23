@@ -1,62 +1,25 @@
 ---
-// src/components/landing/CTA.astro
-import SparkleButton from '../ui/SparkleButton.astro';
+// 8. Cierre: el símbolo vuelve a armarse, encendido, encima del mensaje.
+import { siteConfig } from '../../config/site';
 ---
-
-<section id="contacto" class="relative py-32 flex flex-col items-center justify-center text-center overflow-hidden min-h-[70vh] bg-[#050505] border-t border-white/5">
-
-    <!-- Giant Watermark Parallax -->
-    <div class="watermark-parallax absolute top-10 left-0 text-[14vw] font-black font-mono uppercase text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.035)] whitespace-nowrap pointer-events-none select-none z-0" data-direction="left">
-        START PROJECT • SCALE YOUR VISION • SOFTIFY • START PROJECT
-    </div>
-
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_10%,transparent_100%)] z-0"></div>
-
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#3CFF01]/10 rounded-full blur-[140px] -z-10 animate-pulse-slow pointer-events-none"></div>
-
-    <div class="relative z-10 px-6 max-w-5xl mx-auto">
-
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-[#3CFF01]/30 bg-[#3CFF01]/10 text-[#3CFF01] text-xs font-mono mb-8 uppercase tracking-widest shadow-[0_0_15px_rgba(60,255,1,0.2)]">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3CFF01] opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#3CFF01]"></span>
-            </span>
-            <span data-i18n="cta.badge">Disponibilidad Limitada Q3/Q4</span>
+<section id="contacto" data-escena="cierre" class="cierre">
+    <div class="ancho">
+        <div class="hueco" data-ancla aria-hidden="true"></div>
+        <h2 class="display" data-titulo>Esta noche alguien te va a escribir</h2>
+        <p class="titulo" data-reveal>Que tu negocio le conteste.</p>
+        <div class="bts" data-reveal>
+            <button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="final-cta" data-magnetic>Cotizar mi proyecto</button>
+            <a class="btn" href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct" data-magnetic>Escribir por WhatsApp</a>
         </div>
-
-        <h2 class="text-5xl md:text-8xl font-bold text-white mb-8 tracking-tight leading-none text-parallax">
-            <span data-i18n="cta.title1">¿Listo para</span> <br />
-            <span data-i18n="cta.title2" class="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#3CFF01] to-emerald-400 filter drop-shadow-[0_0_25px_rgba(60,255,1,0.3)]">
-                Escalar tu Visión?
-            </span>
-        </h2>
-
-        <p data-i18n="cta.subtitle" class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
-            Agenda una sesión de consultoría técnica estratégica. <br class="hidden md:block"/>
-            Sin vendedores. Solo ingenieros resolviendo problemas reales.
-        </p>
-
-        <div class="flex justify-center transform hover:scale-105 transition-transform duration-500">
-            <SparkleButton
-                data-open-contact-modal
-                text="RESERVAR CONSULTORÍA"
-                class="!py-4 !px-9 !text-lg"
-                data-i18n="cta.btn"
-            />
-        </div>
-
+        <p class="nota" data-reveal>Cotiza en un minuto. Te responde un ingeniero.</p>
     </div>
-
-    <div class="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#3CFF01]/50 to-transparent shadow-[0_0_20px_#3CFF01]"></div>
 </section>
-
 <style>
-    .animate-pulse-slow {
-        animation: pulse-glow 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-
-    @keyframes pulse-glow {
-        0%, 100% { opacity: 0.3; transform: translate(-50%, -50%) scale(1); }
-        50% { opacity: 0.6; transform: translate(-50%, -50%) scale(1.2); }
-    }
+    .cierre { position: relative; min-height: 112svh; display: grid; align-items: end; text-align: center; padding: 16vh 0 14vh; overflow-x: clip; }
+    .hueco { height: 50vh; }
+    h2 { font-size: clamp(2.3rem, 6.6vw, 6.8rem); max-width: 15ch; margin-inline: auto; }
+    .titulo { font-size: clamp(1.5rem, 2.8vw, 2.7rem); color: var(--color-lime); margin-top: 1.4rem; }
+    .bts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; margin-top: 2.4rem; } .nota { margin-top: 1.4rem; color: var(--color-niebla); }
+    @media (max-width: 899px) { .hueco { height: 42vh; } }
+    @media (max-width: 420px) { .bts .btn { flex: 1 1 100%; } }
 </style>

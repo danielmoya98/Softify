@@ -1,0 +1,23 @@
+---
+// Logo de marca. Geometría exportada de branding/_fuente/geometria.py.
+interface Props { variante?: 'horizontal' | 'simbolo' | 'palabra'; class?: string; mono?: boolean }
+const { variante = 'horizontal', class: c, mono = false } = Astro.props;
+const box = { horizontal: '0 0 802 140', simbolo: '0 0 140 140', palabra: '170 20 632 100' }[variante];
+const n = mono ? 'currentColor' : 'var(--color-lime)';
+---
+<svg viewBox={box} class={c} role="img" aria-label="Softify" fill="currentColor">
+    {variante !== 'palabra' && <>
+        <path d="M0 32.67L32.67 0L140 0L107.33 32.67L42 32.67L32.67 42L32.67 84L0 51.33Z" data-logo-a />
+        <path d="M140 107.33L107.33 140L0 140L32.67 107.33L98 107.33L107.33 98L107.33 56L140 88.67Z" data-logo-b />
+        <path d="M51.33 51.33H88.67V88.67H51.33Z" fill={n} data-logo-n />
+    </>}
+    {variante !== 'simbolo' && <>
+        <path d="M170 38L188 20L262 20L242 40L196 40L190 46L190 60L244 60L262 78L262 102L244 120L170 120L190 100L236 100L242 94L242 80L188 80L170 62Z" data-letra />
+        <path d="M295 20L351 20L369 38L369 102L351 120L295 120L277 102L277 38ZM297 46L297 94L303 100L343 100L349 94L349 46L343 40L303 40Z" data-letra />
+        <path d="M384 38L402 20L468 20L448 40L410 40L404 46L404 60L460 60L440 80L404 80L404 120L384 120Z" data-letra />
+        <path d="M479 20L567 20L547 40L533 40L533 120L513 120L513 40L479 40Z" data-letra />
+        <g data-letra><path d="M577 54H597V120H577Z" /><path d="M577 20H597V40H577Z" fill={n} /></g>
+        <path d="M613 38L631 20L697 20L677 40L639 40L633 46L633 60L689 60L669 80L633 80L633 120L613 120Z" data-letra />
+        <path d="M710 20L730 20L730 54L736 60L782 60L782 20L802 20L802 102L784 120L710 120L730 100L776 100L782 94L782 80L728 80L710 62Z" data-letra />
+    </>}
+</svg>

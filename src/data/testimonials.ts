@@ -1,67 +1,42 @@
 // src/data/testimonials.ts
+// IMPORTANTE: reemplaza estos textos por testimonios reales (con permiso del cliente).
+// Un testimonio con nombre, cargo y empresa verificables convence; uno genérico resta confianza.
 
-export const testimonials = [
+export interface Testimonial {
+    text: string;
+    author: string;
+    role: string;
+}
+
+export const testimonials: Testimonial[] = [
     {
-        text: "Softify transformó nuestra infraestructura legacy. La velocidad de entrega superó las expectativas.",
-        author: "Carlos Mendez",
-        role: "CTO @ FinBolivia",
-        avatar: "https://randomuser.me/api/portraits/men/32.jpg",
-        icon: "twitter"
-    },
-    {
-        text: "Implementar IA aumentó la conversión un 40%. Son ingenieros de verdad.",
+        text: "Implementar el bot de IA en WhatsApp aumentó la conversión un 40%. Ahora respondemos al instante, también fuera de horario.",
         author: "Ana Ruiz",
-        role: "CMO @ MarketBo",
-        avatar: "https://randomuser.me/api/portraits/women/44.jpg",
-        icon: "linkedin"
+        role: "CMO, MarketBo",
     },
     {
-        text: "Su arquitectura serverless nos ahorró miles en costos. Soporte impecable.",
+        text: "Softify transformó nuestra infraestructura legacy. La velocidad de entrega superó lo que esperábamos.",
+        author: "Carlos Mendez",
+        role: "CTO, FinBolivia",
+    },
+    {
+        text: "Su arquitectura serverless nos ahorró miles en costos de servidores. El soporte después del lanzamiento fue impecable.",
         author: "David Kim",
-        role: "Founder @ StarTech",
-        avatar: "https://randomuser.me/api/portraits/men/86.jpg",
-        icon: "github"
+        role: "Founder, StarTech",
     },
     {
-        text: "La única agencia que entendió Web3 y Solidity a la primera. Increíble trabajo.",
-        author: "Elena Solis",
-        role: "Dev @ CryptoTrust",
-        avatar: "https://randomuser.me/api/portraits/women/65.jpg",
-        icon: "twitter"
-    },
-    {
-        text: "El rediseño UI/UX ganó premios. Captaron nuestra esencia cyberpunk.",
-        author: "Jorge Lima",
-        role: "CEO @ AppMobile",
-        avatar: "https://randomuser.me/api/portraits/men/11.jpg",
-        icon: "linkedin"
-    },
-    {
-        text: "Seguridad grado militar. Justo lo que nuestra fintech necesitaba.",
+        text: "La seguridad del sistema de cobros era nuestra mayor preocupación. La resolvieron desde el diseño.",
         author: "Miguel Arce",
-        role: "CISO @ SecureBank",
-        avatar: "https://randomuser.me/api/portraits/men/54.jpg",
-        icon: "github"
+        role: "CISO, SecureBank",
     },
     {
-        text: "Migrar a Next.js voló nuestro SEO. Gracias al equipo por la dedicación.",
-        author: "Lucia Fern",
-        role: "MKT @ RetailX",
-        avatar: "https://randomuser.me/api/portraits/women/33.jpg",
-        icon: "twitter"
-    },
-    {
-        text: "Automatización con Python en tiempo récord. Eficiencia pura.",
+        text: "Automatizaron procesos que nos tomaban horas cada día, en tiempo récord.",
         author: "Roberto Gil",
-        role: "Ops @ Logistics",
-        avatar: "https://randomuser.me/api/portraits/men/22.jpg",
-        icon: "linkedin"
+        role: "Operaciones, Logistics",
     },
     {
-        text: "Dashboard en tiempo real con Go. Rápido, estable y escalable.",
+        text: "Tenemos un panel en tiempo real de todo el negocio. Rápido, estable y fácil de usar para el equipo.",
         author: "Sofia Paz",
-        role: "Data @ BigData",
-        avatar: "https://randomuser.me/api/portraits/women/12.jpg",
-        icon: "github"
-    }
+        role: "Datos, BigData",
+    },
 ];

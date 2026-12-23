@@ -1,354 +1,60 @@
 ---
-// src/components/landing/Process.astro
-
-const steps = [
-    {
-        num: "01",
-        title: "Descubrimiento",
-        desc: "Entendemos tu negocio, objetivos y necesidades antes de escribir una sola línea de código.",
-        tag: "ANÁLISIS",
-    },
-    {
-        num: "02",
-        title: "Diseño & UX",
-        desc: "Transformamos la idea en una experiencia clara, moderna y diseñada para convertir.",
-        tag: "ESTRATEGIA",
-    },
-    {
-        num: "03",
-        title: "Desarrollo",
-        desc: "Construimos con arquitectura sólida, código mantenible y tecnología preparada para crecer.",
-        tag: "BUILD",
-    },
-    {
-        num: "04",
-        title: "Deploy",
-        desc: "Publicamos, monitorizamos y dejamos tu producto preparado para producción.",
-        tag: "LAUNCH",
-    },
+// 6. Proceso y garantías sobre la banda Voltio (la pinta la Escena, disuelta en píxeles por arriba y por abajo).
+const pasos = [
+    { t: 'Diagnóstico', d: 'Hablamos de tu negocio y del problema.', r: 'Plan, plazos y cotización' },
+    { t: 'Diseño', d: 'Pantallas que puedes tocar con tu equipo.', r: 'Un prototipo para aprobar' },
+    { t: 'Desarrollo', d: 'Construimos y te mostramos lo que ya funciona.', r: 'Avances cada 2 semanas' },
+    { t: 'Lanzamiento', d: 'Publicamos y capacitamos a tu equipo.', r: 'Sistema en marcha y soporte' },
 ];
 ---
-
-<section class="relative overflow-hidden py-32 px-6">
-
-    <!-- Ambient background -->
-    <div
-        class="absolute top-1/2 left-1/2
-        -translate-x-1/2 -translate-y-1/2
-        w-[700px] h-[300px]
-        bg-[#3CFF01]/[0.025]
-        blur-[140px]
-        pointer-events-none"
-    ></div>
-
-    <!-- Giant background number -->
-    <div
-        class="absolute -top-16 right-[-5%]
-        text-[18rem] font-black font-mono
-        text-transparent
-        [-webkit-text-stroke:1px_rgba(255,255,255,0.025)]
-        select-none pointer-events-none"
-    >
-        04
+<section id="proceso" data-escena="proceso" data-banda class="proc">
+    <div class="ancho">
+        <h2 class="display t-xl" data-titulo>Sabes qué recibes en cada paso</h2>
+        <ol>
+            <span class="via" aria-hidden="true"><i></i></span>
+            {pasos.map((p, i) => (
+                <li>
+                    <span class="num display" aria-hidden="true">{i + 1}</span>
+                    <h3>{p.t}</h3>
+                    <p>{p.d}</p>
+                    <p class="rec">{p.r}</p>
+                </li>
+            ))}
+        </ol>
+        <p class="gar titulo" data-texto>El código es tuyo desde el día 1. Si mañana quieres seguir con otro equipo, te lo llevas completo.</p>
     </div>
-
-    <div class="max-w-7xl mx-auto relative z-10">
-
-        <!-- Header -->
-        <div class="max-w-3xl mb-24">
-
-            <div class="flex items-center gap-3 mb-6">
-                <span class="w-8 h-px bg-[#3CFF01]"></span>
-
-                <span
-                    data-i18n="process.subtitle"
-                    class="text-xs font-mono tracking-[0.3em]
-                    uppercase text-[#3CFF01]"
-                >
-                    Protocolo de Ejecución
-                </span>
-            </div>
-
-            <h2
-                class="text-4xl md:text-6xl lg:text-7xl
-                font-bold tracking-tight text-white leading-[0.95]"
-            >
-                <span data-i18n="process.title1">De la idea.</span>
-                <br />
-
-                <span
-                    data-i18n="process.title2"
-                    class="text-transparent bg-clip-text
-                    bg-gradient-to-r from-[#3CFF01] to-emerald-400"
-                >
-                    Al producto.
-                </span>
-            </h2>
-
-            <p
-                data-i18n="process.subtitle"
-                class="mt-8 max-w-xl text-base md:text-lg
-                text-gray-400 leading-relaxed"
-            >
-                De la idea al código en 4 fases sincronizadas. Un proceso diseñado para acelerar decisiones y entregar software robusto.
-            </p>
-
-        </div>
-
-
-        <!-- Timeline -->
-        <div class="relative">
-
-            <!-- Base line -->
-            <div
-                class="hidden md:block absolute
-                top-[43px] left-[8%] right-[8%]
-                h-px bg-white/[0.08]"
-            ></div>
-
-            <!-- Animated line -->
-            <div
-                class="hidden md:block absolute
-                top-[43px] left-[8%]
-                w-[20%] h-px
-                bg-gradient-to-r
-                from-transparent
-                via-[#3CFF01]
-                to-transparent
-                process-beam"
-            ></div>
-
-
-            <div class="grid md:grid-cols-4 gap-6 md:gap-8">
-
-                {steps.map((step, index) => (
-
-                    <article class="process-card group relative">
-
-                        <!-- Node -->
-                        <div class="relative z-10 flex items-center mb-10">
-
-                            <div
-                                class="relative w-[86px] h-[86px]
-                                rounded-full
-                                bg-[#050505]
-                                border border-white/[0.10]
-                                flex items-center justify-center
-                                transition-all duration-500
-                                group-hover:border-[#3CFF01]/60
-                                group-hover:shadow-[0_0_40px_rgba(60,255,1,0.12)]"
-                            >
-
-                                <!-- inner ring -->
-                                <div
-                                    class="absolute inset-2
-                                    rounded-full
-                                    border border-white/[0.05]
-                                    group-hover:border-[#3CFF01]/20
-                                    transition-colors duration-500"
-                                ></div>
-
-                                <span
-                                    class="relative font-mono
-                                    text-2xl font-bold
-                                    text-gray-600
-                                    group-hover:text-[#3CFF01]
-                                    transition-all duration-300"
-                                >
-                                    {step.num}
-                                </span>
-
-                            </div>
-
-                            <!-- Connector -->
-                            {index < steps.length - 1 && (
-                                <div
-                                    class="md:hidden absolute
-                                    left-[43px] top-[86px]
-                                    w-px h-[80px]
-                                    bg-gradient-to-b
-                                    from-white/10 to-transparent"
-                                ></div>
-                            )}
-
-                        </div>
-
-
-                        <!-- Content -->
-                        <div
-                            class="relative
-                            border-t border-white/[0.08]
-                            pt-6
-                            transition-all duration-500
-                            group-hover:border-[#3CFF01]/30"
-                        >
-
-                            <!-- Step tag -->
-                            <div
-                                class="flex items-center justify-between
-                                mb-5"
-                            >
-
-                                <span
-                                    class="font-mono text-[10px]
-                                    tracking-[0.25em]
-                                    text-gray-600
-                                    group-hover:text-[#3CFF01]/70
-                                    transition-colors"
-                                >
-                                    {step.tag}
-                                </span>
-
-                                <span
-                                    class="text-[10px] font-mono
-                                    text-gray-700"
-                                >
-                                    / {step.num}
-                                </span>
-
-                            </div>
-
-
-                            <h3
-                                class="text-xl md:text-2xl
-                                font-semibold text-white
-                                mb-4
-                                group-hover:text-[#3CFF01]
-                                transition-colors duration-300"
-                            >
-                                {step.title}
-                            </h3>
-
-
-                            <p
-                                class="text-sm text-gray-500
-                                leading-7
-                                group-hover:text-gray-400
-                                transition-colors duration-300"
-                            >
-                                {step.desc}
-                            </p>
-
-
-                            <!-- Bottom accent -->
-                            <div
-                                class="mt-8 h-px w-0
-                                bg-[#3CFF01]
-                                group-hover:w-full
-                                transition-all duration-700"
-                            ></div>
-
-                        </div>
-
-                    </article>
-
-                ))}
-
-            </div>
-
-        </div>
-
-
-        <!-- Bottom status -->
-        <div
-            class="mt-24 pt-8
-            border-t border-white/[0.06]
-            flex flex-col md:flex-row
-            items-start md:items-center
-            justify-between gap-4"
-        >
-
-            <div class="flex items-center gap-3">
-
-                <span
-                    class="relative flex h-2 w-2"
-                >
-                    <span
-                        class="absolute inline-flex
-                        h-full w-full rounded-full
-                        bg-[#3CFF01] opacity-75
-                        animate-ping"
-                    ></span>
-
-                    <span
-                        class="relative inline-flex
-                        rounded-full h-2 w-2
-                        bg-[#3CFF01]"
-                    ></span>
-                </span>
-
-                <span
-                    class="text-xs font-mono
-                    tracking-widest uppercase
-                    text-gray-600"
-                >
-                    Sistema operativo
-                </span>
-
-            </div>
-
-            <span
-                class="text-xs font-mono
-                tracking-widest text-gray-700"
-            >
-                IDEA → DESIGN → BUILD → LAUNCH
-            </span>
-
-        </div>
-
-    </div>
-
 </section>
 
-
 <style>
-    @keyframes process-beam {
-        0% {
-            left: 0%;
-            opacity: 0;
-        }
-
-        10% {
-            opacity: 1;
-        }
-
-        50% {
-            opacity: 1;
-        }
-
-        90% {
-            opacity: 1;
-        }
-
-        100% {
-            left: 90%;
-            opacity: 0;
-        }
-    }
-
-    .process-beam {
-        animation: process-beam 4s
-            cubic-bezier(0.4, 0, 0.2, 1)
-            infinite;
-        filter: blur(0.5px);
-    }
-
-    .process-card {
-        transform: translateY(0);
-        transition: transform 500ms ease;
-    }
-
-    .process-card:hover {
-        transform: translateY(-6px);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .process-beam {
-            animation: none;
-        }
-
-        .process-card {
-            transition: none;
-        }
+    .proc { position: relative; color: var(--color-ink); padding: 72vh 0 76vh; scroll-margin-top: -58vh; overflow-x: clip; }
+    h2 { max-width: 15ch; }
+    ol { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; margin-top: clamp(4rem, 10vh, 7rem); }
+    .via { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: rgb(7 9 10 / 0.18); } .via i { display: block; height: 100%; background: var(--color-ink); transform-origin: 0 50%; }
+    li { padding-top: 2.2rem; }
+    .num { display: block; font-size: clamp(4rem, 7vw, 7rem); line-height: 1; }
+    h3 { font-size: clamp(1.4rem, 1.9vw, 1.9rem); font-weight: 650; margin: 1.2rem 0 0.5rem; }
+    li p { font-size: 1.1rem; line-height: 1.45; } .rec { margin-top: 1.2rem; font-weight: 680; }
+    .gar { margin-top: clamp(6rem, 16vh, 11rem); font-size: clamp(2rem, 5vw, 5rem); max-width: 21ch; }
+    @media (max-width: 899px) {
+        .proc { padding: 58vh 0 62vh; scroll-margin-top: -46vh; }
+        ol { grid-template-columns: 1fr; gap: 2.6rem; padding-left: 2rem; } .via { right: auto; bottom: 0; width: 4px; height: auto; } .via i { transform-origin: 50% 0; }
+        li { padding-top: 0; } .num { font-size: 3.6rem; }
     }
 </style>
+
+<script>
+    import { gsap, prefersReducedMotion } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const sec = document.getElementById('proceso');
+        if (!sec || prefersReducedMotion()) return;
+        const mm = gsap.matchMedia(sec);
+        mm.add({ m: '(max-width: 899px)', d: '(min-width: 900px)' }, (c) => {
+            const movil = c.conditions!.m;
+            gsap.fromTo('.via i', movil ? { scaleY: 0 } : { scaleX: 0 }, { scaleX: 1, scaleY: 1, ease: 'none', scrollTrigger: { trigger: 'ol', start: 'top 75%', end: movil ? 'bottom 60%' : 'top 25%', scrub: 0.5 } });
+            gsap.utils.toArray<HTMLElement>('li').forEach((li, i) => {
+                gsap.from(li.children, { y: 46, opacity: 0, duration: 0.9, stagger: 0.07, delay: movil ? 0 : i * 0.14, ease: 'expo.out', scrollTrigger: { trigger: movil ? li : 'ol', start: 'top 78%', once: true } });
+            });
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

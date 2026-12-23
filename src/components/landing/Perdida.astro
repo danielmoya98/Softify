@@ -1,0 +1,73 @@
+---
+// 2. Lo que se pierde: escena fija (sticky). El scroll mueve el reloj y el símbolo se apaga.
+const horas = [
+    { h: '21:40', t: '¿Tienen torta para mañana?', r: 'Nadie responde.' },
+    { h: '22:15', t: 'Listo, ahí te va el comprobante.', r: 'Nadie lo revisa.' },
+    { h: '08:30', t: 'Hola, disculpa la demora. ¿Sigues interesado?', r: 'Ya compraron en otro lado.', mio: true },
+];
+---
+<section id="perdida" data-escena="perdida" class="perdida">
+    <div class="fija">
+        <div class="ancho">
+            <h2 class="titulo t-lg" data-titulo>Mientras no miras el celular</h2>
+            <p class="reloj display" aria-hidden="true">21:40</p>
+            <ol>
+                {horas.map((x) => (
+                    <li>
+                        <time class="sr">{x.h}</time>
+                        <p class:list={['msg', { mio: x.mio }]}>{x.t}</p>
+                        <p class="res titulo">{x.r}</p>
+                    </li>
+                ))}
+            </ol>
+        </div>
+    </div>
+</section>
+
+<style>
+    .perdida { position: relative; height: 340vh; }
+    .fija { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: clip; }
+    h2 { color: var(--color-muted); }
+    .reloj { font-size: clamp(5.4rem, 21vw, 21rem); line-height: 1; margin: 1.5rem 0 1rem -0.04em; font-variant-numeric: tabular-nums; }
+    ol { position: relative; height: 11.5rem; }
+    li { position: absolute; inset: 0; }
+    .msg { display: inline-block; padding: 0.95rem 1.2rem; background: var(--color-ink-3); font-size: clamp(1rem, 1.3vw, 1.2rem); }
+    .msg.mio { background: var(--color-acero); }
+    .res { margin-top: 1.1rem; font-size: clamp(1.8rem, 3.6vw, 3.4rem); }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    /* Sin animación: lista completa con sus horas */
+    :global(.reduce-motion) .perdida { height: auto; }
+    :global(.reduce-motion) .fija { position: static; height: auto; padding: 8rem 0; }
+    :global(.reduce-motion) .reloj { display: none; }
+    :global(.reduce-motion) ol { height: auto; display: grid; gap: 3rem; margin-top: 3rem; }
+    :global(.reduce-motion) li { position: static; }
+    :global(.reduce-motion) .sr { position: static; width: auto; height: auto; clip-path: none; display: block; margin-bottom: 0.8rem; font: 400 2.4rem var(--font-display); }
+</style>
+
+<script>
+    import { gsap, prefersReducedMotion } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const sec = document.getElementById('perdida');
+        if (!sec || prefersReducedMotion()) return;
+        const reloj = sec.querySelector<HTMLElement>('.reloj')!;
+        const li = Array.from(sec.querySelectorAll<HTMLElement>('li'));
+        const min = { v: 21 * 60 + 40 };
+        const pinta = () => { const m = Math.round(min.v) % 1440; reloj.textContent = `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+        const ctx = gsap.context(() => {
+            gsap.set(li, { autoAlpha: 0, y: 50 });
+            const tl = gsap.timeline({ defaults: { ease: 'power2.out' }, scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: 0.6 } });
+            const entra = (i: number, t: number) => {
+                tl.to(li[i], { autoAlpha: 1, y: 0, duration: 0.5 }, t)
+                  .fromTo(li[i].querySelector('.res'), { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5 }, t + 0.45);
+            };
+            const sale = (i: number, t: number) => tl.to(li[i], { autoAlpha: 0, y: -50, duration: 0.4, ease: 'power2.in' }, t);
+            entra(0, 0); sale(0, 1.6);
+            tl.to(min, { v: 22 * 60 + 15, duration: 0.8, ease: 'power1.inOut', onUpdate: pinta }, 1.5);
+            entra(1, 2.1); sale(1, 3.7);
+            tl.to(min, { v: 32 * 60 + 30, duration: 1.2, ease: 'power2.inOut', onUpdate: pinta }, 3.6);
+            entra(2, 4.5);
+            tl.to(reloj, { color: '#8e9a9b', duration: 0.5 }, 5).to({}, { duration: 0.8 });
+        }, sec);
+        document.addEventListener('astro:before-swap', () => ctx.revert(), { once: true });
+    });
+</script>

@@ -9,15 +9,20 @@ export const translations = {
     'nav.porque': { es: 'Por qué Nosotros', en: 'Why Us' },
     'nav.portafolio': { es: 'Portafolio', en: 'Portfolio' },
     'nav.contacto': { es: 'Contacto', en: 'Contact' },
-    'nav.cta': { es: 'Iniciar Proyecto', en: 'Start Project' },
+    'nav.cta': { es: 'Cotizar proyecto', en: 'Get a quote' },
 
     // HERO
-    'hero.badge': { es: 'Agencia de Ingeniería de Software • Next-Gen Tech', en: 'Software Engineering Agency • Next-Gen Tech' },
-    'hero.title1': { es: 'El Futuro del Software.', en: 'The Future of Software.' },
-    'hero.title2': { es: 'Desarrollado Hoy.', en: 'Engineered Today.' },
-    'hero.subtitle': { es: 'En Softify potenciamos empresas con soluciones tecnológicas de próxima generación. Desde arquitectura Cloud hasta Inteligencia Artificial, diseñamos tu éxito digital.', en: 'At Softify we power enterprises with next-generation tech solutions. From Cloud architecture to Artificial Intelligence, we design your digital success.' },
-    'hero.ctaPrimary': { es: 'RESERVAR CONSULTORÍA', en: 'BOOK A CONSULTATION' },
-    'hero.ctaSecondary': { es: 'Ver Portafolio', en: 'View Portfolio' },
+    'hero.title1': { es: 'Tu negocio atiende y cobra por WhatsApp,', en: 'Your business answers and gets paid on WhatsApp,' },
+    'hero.title2': { es: 'incluso a medianoche.', en: 'even at midnight.' },
+    'hero.subtitle': { es: 'Creamos bots de IA, cobros QR y sistemas a medida para que cada mensaje de un cliente termine en una venta, sin que tengas que estar pendiente del celular.', en: 'We build AI bots, QR payments and custom systems so every customer message ends in a sale, without you watching your phone.' },
+    'hero.ctaPrimary': { es: 'Cotizar mi proyecto', en: 'Get a quote' },
+    'hero.ctaSecondary': { es: 'Ver proyectos entregados', en: 'See delivered projects' },
+    'hero.proof1': { es: 'Primera entrega en 2 semanas', en: 'First delivery in 2 weeks' },
+    'hero.proof2': { es: 'El código es tuyo desde el día 1', en: 'You own the code from day 1' },
+    'hero.proof3': { es: 'Soporte después del lanzamiento', en: 'Support after launch' },
+
+    // STICKY MOBILE CTA
+    'sticky.cta': { es: 'Cotizar mi proyecto', en: 'Get a quote' },
 
     // SERVICES
     'services.badge': { es: 'Soluciones de Alto Impacto', en: 'High Impact Solutions' },
@@ -72,19 +77,19 @@ export const translations = {
     'modal.cta': { es: 'Quiero un proyecto similar', en: 'I want a similar project' },
 
     // TESTIMONIALS
-    'testimonials.title1': { es: 'Opiniones de', en: 'Client' },
-    'testimonials.title2': { es: 'Nuestros Clientes', en: 'Testimonials' },
-    'testimonials.subtitle': { es: 'Lo que dicen líderes tecnológicos sobre construir el futuro con Softify.', en: 'What tech leaders say about building the future with Softify.' },
+    'testimonials.title': { es: 'Lo que dicen nuestros clientes', en: 'What our clients say' },
+    'testimonials.subtitle': { es: 'Negocios que ya venden y operan con software hecho por Softify.', en: 'Businesses already selling and operating with software built by Softify.' },
 
     // FAQ
-    'faq.title': { es: 'Preguntas Frecuentes', en: 'Frequently Asked Questions' },
+    'faq.title': { es: 'Preguntas frecuentes', en: 'Frequently asked questions' },
 
     // CTA SECTION
-    'cta.badge': { es: 'Disponibilidad Limitada Q3/Q4', en: 'Limited Availability Q3/Q4' },
-    'cta.title1': { es: '¿Listo para', en: 'Ready to' },
-    'cta.title2': { es: 'Escalar tu Visión?', en: 'Scale Your Vision?' },
-    'cta.subtitle': { es: 'Agenda una sesión de consultoría técnica estratégica. Sin vendedores. Solo ingenieros resolviendo problemas reales.', en: 'Schedule a strategic technical consultation. No sales reps. Just senior engineers solving real business problems.' },
-    'cta.btn': { es: 'RESERVAR CONSULTORÍA', en: 'BOOK A CONSULTATION' },
+    'cta.badge': { es: 'Agenda abierta para nuevos proyectos', en: 'Now booking new projects' },
+    'cta.title1': { es: 'Tu próximo cliente puede escribirte esta noche.', en: 'Your next customer might message you tonight.' },
+    'cta.title2': { es: 'Que alguien le conteste.', en: 'Make sure someone answers.' },
+    'cta.subtitle': { es: 'Cotiza en menos de un minuto. Sin vendedores de por medio: te responde un ingeniero.', en: 'Get a quote in under a minute. No sales reps in between: an engineer replies.' },
+    'cta.whatsapp': { es: 'O escríbenos directo por WhatsApp', en: 'Or message us on WhatsApp' },
+    'cta.btn': { es: 'Cotizar mi proyecto', en: 'Get a quote' },
 
     // CHAT WIDGET
     'chat.tooltip': { es: '¿En qué podemos ayudarte?', en: 'How can we help you?' },

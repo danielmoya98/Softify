@@ -1,0 +1,61 @@
+---
+// src/components/landing/MarqueeBand.astro
+// Dos cintas cruzadas (lima y negra) con los servicios. La velocidad sube con el scroll.
+const items = ['Bots de IA', 'Cobros QR', 'Facturación en línea', 'Sistemas POS', 'Webs que venden', 'Apps móviles'];
+const row = [...items, ...items];
+---
+
+<section aria-label="Servicios" class="relative z-10 -my-6 overflow-hidden py-14 md:py-20">
+    <div class="marquee-band absolute inset-x-[-5%] top-1/2 -translate-y-1/2 rotate-[3deg] bg-ink py-4 text-white/40 md:py-5" aria-hidden="true">
+        <div class="marquee-track" data-direction="-1">
+            {[0, 1].map(() => (
+                <div class="marquee-group">
+                    {row.map((t) => <span class="display-condensed text-3xl md:text-5xl">{t}<i class="sep">✦</i></span>)}
+                </div>
+            ))}
+        </div>
+    </div>
+    <div class="marquee-band relative -rotate-[2deg] bg-lime py-4 text-ink md:py-5">
+        <div class="marquee-track" data-direction="1">
+            {[0, 1].map((i) => (
+                <div class="marquee-group" aria-hidden={i === 1 ? 'true' : undefined}>
+                    {row.map((t) => <span class="display-condensed text-3xl md:text-5xl">{t}<i class="sep">✦</i></span>)}
+                </div>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .marquee-band { width: 110%; margin-left: -5%; }
+    .marquee-track { display: flex; width: max-content; }
+    .marquee-group { display: flex; flex-shrink: 0; align-items: center; }
+    .marquee-group span { display: inline-flex; align-items: center; white-space: nowrap; }
+    .sep { font-style: normal; margin: 0 1.6rem; font-size: 0.6em; }
+</style>
+
+<script>
+    import { gsap, ScrollTrigger, prefersReducedMotion } from '../../scripts/motion';
+
+    document.addEventListener('astro:page-load', () => {
+        if (prefersReducedMotion()) return;
+        const tracks = document.querySelectorAll<HTMLElement>('.marquee-track');
+        const tweens = Array.from(tracks).map((track) => {
+            const dir = Number(track.dataset.direction || 1);
+            const tween = gsap.fromTo(track,
+                { xPercent: dir > 0 ? -50 : 0 },
+                { xPercent: dir > 0 ? 0 : -50, duration: 38, ease: 'none', repeat: -1 });
+            return tween;
+        });
+
+        // El scroll acelera las cintas y luego vuelven a su ritmo.
+        const st = ScrollTrigger.create({
+            onUpdate: (self) => {
+                const boost = 1 + Math.min(Math.abs(self.getVelocity()) / 400, 6);
+                tweens.forEach((t) => gsap.to(t, { timeScale: boost, duration: 0.2, overwrite: true, onComplete: () => { gsap.to(t, { timeScale: 1, duration: 1.2 }); } }));
+            },
+        });
+
+        document.addEventListener('astro:before-swap', () => { st.kill(); tweens.forEach((t) => t.kill()); }, { once: true });
+    });
+</script>

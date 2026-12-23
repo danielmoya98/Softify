@@ -1,0 +1,152 @@
+---
+// src/components/ui/ChatDemo.astro
+// Celular con una conversación de WhatsApp atendida por un bot de IA. Se reproduce en bucle
+// solo mientras está en pantalla. Con "reducir movimiento" se muestra la conversación completa.
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+
+<figure class:list={['chat-demo relative', className]} aria-label="Ejemplo: un bot de IA toma un pedido por WhatsApp, cobra con QR y lo agenda.">
+    <div class="phone-frame">
+        <div class="phone-screen">
+            <div class="flex items-center gap-2.5 bg-[#151515] px-4 pb-3 pt-7">
+                <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#f2c6a0] text-[11px] font-bold text-[#5a2e12]">PD</div>
+                <div class="min-w-0 flex-1 leading-tight">
+                    <p class="text-[13px] font-semibold text-white">Pastelería Dulce</p>
+                    <p class="text-[11px] text-lime">Bot de IA · en línea</p>
+                </div>
+                <span class="text-[11px] tabular-nums text-white/40">23:47</span>
+            </div>
+
+            <div class="chat-thread flex flex-1 flex-col justify-end gap-2 overflow-hidden px-3 pb-4 pt-3 text-[12.5px] leading-snug">
+                <div class="cd-msg in">Hola, ¿tienen torta de chocolate para mañana? Es para 15 personas</div>
+                <div class="cd-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="cd-msg out">¡Hola! Sí, la grande para 15 personas cuesta Bs 180. ¿La recoges o te la enviamos?</div>
+                <div class="cd-msg in">Envío a domicilio, porfa</div>
+                <div class="cd-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="cd-msg out">Listo: mañana entre 10:00 y 12:00. Total Bs 200. Paga con este QR:</div>
+                <div class="cd-msg out cd-qr">
+                    <svg viewBox="0 0 21 21" class="h-14 w-14 shrink-0 rounded bg-white p-1" aria-hidden="true" shape-rendering="crispEdges">
+                        <path fill="#0a0a0a" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h1v1H8zm2 0h2v1h-2zm-1 2h2v1H9zm3 0h1v2h-1zM8 4h1v2H8zm2 1h2v1h-2zM9 8h2v1H9zm3 0h2v2h-2zM8 10h1v2H8zm2 1h1v1h-1zM0 8h2v1H0zm3 0h3v1H3zM1 10h2v2H1zm3 1h2v1H4zm11-3h2v1h-2zm3 0h3v2h-3zm-2 3h3v1h-3zm4 1h1v2h-1zM8 14h2v1H8zm3 0h1v3h-1zm-3 2h2v2H8zm2 3h3v2h-3zm4-5h2v2h-2zm3 0h1v1h-1zm2 1h1v3h-1zm-5 3h2v1h-2zm3 0h1v2h-1zm1 3h2v1h-2zm-5-1h2v2h-2z"/>
+                    </svg>
+                    <div>
+                        <p class="font-bold">Pagar Bs 200</p>
+                        <p class="mt-0.5 text-[11px] opacity-70">Desde cualquier banco</p>
+                    </div>
+                </div>
+                <div class="cd-msg system">Pago recibido · Bs 200</div>
+                <div class="cd-typing" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="cd-msg out">¡Gracias! Pedido #1042 agendado para mañana 🎂</div>
+            </div>
+        </div>
+    </div>
+    <figcaption class="sr-only">
+        Un cliente pide una torta a las 23:47. El bot responde con el precio, toma la dirección, envía un QR de pago, confirma el pago y agenda la entrega.
+    </figcaption>
+</figure>
+
+<style>
+    .phone-frame {
+        position: relative;
+        aspect-ratio: 9 / 19;
+        width: 100%;
+        border-radius: 2.6rem;
+        padding: 0.55rem;
+        background: linear-gradient(145deg, #2b2b2b, #0d0d0d 40%, #222);
+        box-shadow:
+            inset 0 0 0 1.5px rgba(255, 255, 255, 0.12),
+            0 50px 100px -30px rgba(0, 0, 0, 0.9);
+    }
+    .phone-frame::before {
+        content: '';
+        position: absolute;
+        top: 1.05rem;
+        left: 50%;
+        z-index: 2;
+        width: 28%;
+        height: 1.15rem;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: #000;
+    }
+    .phone-screen {
+        display: flex;
+        height: 100%;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 2.1rem;
+        background: #0c0c0c;
+    }
+    .cd-msg {
+        max-width: 84%;
+        padding: 0.5rem 0.7rem;
+        border-radius: 1rem;
+    }
+    .cd-msg.in { align-self: flex-start; background: #1f1f1f; color: #ececec; border-bottom-left-radius: 0.3rem; }
+    .cd-msg.out { align-self: flex-end; background: var(--color-lime); color: var(--color-ink); border-bottom-right-radius: 0.3rem; }
+    .cd-msg.cd-qr { display: flex; align-items: center; gap: 0.6rem; }
+    .cd-msg.system {
+        align-self: center;
+        max-width: none;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(215, 255, 58, 0.14);
+        color: var(--color-lime);
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .cd-typing {
+        display: none;
+        align-self: flex-end;
+        gap: 3px;
+        padding: 0.65rem 0.75rem;
+        border-radius: 1rem;
+        border-bottom-right-radius: 0.3rem;
+        background: var(--color-lime);
+    }
+    .cd-typing span {
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: rgba(10, 10, 10, 0.55);
+        animation: cd-typing 1s infinite ease-in-out;
+    }
+    .cd-typing span:nth-child(2) { animation-delay: 0.15s; }
+    .cd-typing span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes cd-typing {
+        0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+        30% { transform: translateY(-3px); opacity: 1; }
+    }
+    :global(.js-motion) .chat-demo .cd-msg { opacity: 0; }
+</style>
+
+<script>
+    import { gsap, prefersReducedMotion } from '../../scripts/motion';
+
+    document.addEventListener('astro:page-load', () => {
+        if (prefersReducedMotion()) return;
+
+        document.querySelectorAll<HTMLElement>('.chat-demo').forEach((demo) => {
+            const steps = Array.from(demo.querySelectorAll<HTMLElement>('.cd-msg, .cd-typing'));
+            const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.4 });
+
+            tl.set(steps, { display: 'none', opacity: 0 });
+            tl.to({}, { duration: 0.5 });
+            steps.forEach((el) => {
+                if (el.classList.contains('cd-typing')) {
+                    tl.set(el, { display: 'flex' }).to(el, { opacity: 1, duration: 0.2 }).to({}, { duration: 0.9 }).set(el, { display: 'none', opacity: 0 });
+                } else {
+                    tl.set(el, { display: el.classList.contains('cd-qr') ? 'flex' : 'block' })
+                      .fromTo(el, { opacity: 0, y: 12, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: 'back.out(1.6)' })
+                      .to({}, { duration: el.classList.contains('in') ? 0.9 : 0.6 });
+                }
+            });
+            tl.to({}, { duration: 3.5 }).to(steps, { opacity: 0, duration: 0.35 });
+
+            const io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? tl.play() : tl.pause()), { threshold: 0.2 });
+            io.observe(demo);
+
+            document.addEventListener('astro:before-swap', () => { io.disconnect(); tl.kill(); }, { once: true });
+        });
+    });
+</script>

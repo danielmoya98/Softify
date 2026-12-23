@@ -1,268 +1,454 @@
 ---
 // src/components/common/ContactModal.astro
-import { siteConfig } from '../../config/site';
+// Cotizador de 3 pasos. Se abre con cualquier elemento [data-open-contact-modal]
+// (opcional: data-service-preset="whatsapp" para preseleccionar un servicio).
+// Al enviar: registra el lead (dataLayer + webhook opcional) y abre WhatsApp con el resumen.
+import { quoteServices } from '../../config/site';
+
+const stages = [
+    { value: 'Recién empezando', label: 'Recién empezando', hint: 'Idea o negocio nuevo' },
+    { value: 'Negocio en marcha (1–20 personas)', label: 'Negocio en marcha', hint: 'Entre 1 y 20 personas' },
+    { value: 'Empresa (más de 20 personas)', label: 'Empresa', hint: 'Más de 20 personas' },
+];
+
+const timelines = ['Lo antes posible', 'En 1 a 3 meses', 'Estoy explorando'];
+
+const countries = [
+    { code: '+591', label: 'BO +591' },
+    { code: '+54', label: 'AR +54' },
+    { code: '+51', label: 'PE +51' },
+    { code: '+56', label: 'CL +56' },
+    { code: '+57', label: 'CO +57' },
+    { code: '+52', label: 'MX +52' },
+    { code: '+34', label: 'ES +34' },
+    { code: '+1', label: 'US +1' },
+];
 ---
 
-<!-- Heavy Blur Backdrop -->
-<div id="contact-modal-backdrop" data-lenis-prevent class="fixed inset-0 z-[10000] flex items-center justify-center p-4 md:p-6 bg-black/80 backdrop-blur-3xl opacity-0 pointer-events-none transition-all duration-300">
-    
-    <!-- Crystalline Glass Modal Container -->
-    <div id="contact-modal-card" data-lenis-prevent class="glass-modal-container no-scrollbar relative w-full max-w-md max-h-[95dvh] overflow-y-auto rounded-[32px] p-6 md:p-8 shadow-[0_30px_90px_rgba(0,0,0,0.95)] text-white transform scale-95 transition-all duration-300">
-
-        <!-- Specular Glass Border & Subsurface Glow -->
-        <div class="absolute inset-0 bg-gradient-to-br from-white/15 via-white/[0.02] to-white/5 pointer-events-none rounded-[32px]"></div>
-        <div class="absolute -top-24 -left-24 w-48 h-48 bg-[#3CFF01]/20 rounded-full blur-3xl pointer-events-none"></div>
-
-        <!-- Close Button -->
-        <button id="close-contact-modal-btn" aria-label="Cerrar ventana emergente" class="absolute top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full border border-white/20 bg-white/10 backdrop-blur-md flex items-center justify-center text-gray-300 hover:text-white hover:border-[#3CFF01] hover:bg-[#3CFF01]/20 transition-all z-20 cursor-pointer">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-
-        <div class="relative z-10">
-
-            <!-- Badge Header -->
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#3CFF01]/40 bg-[#3CFF01]/10 text-[#3CFF01] text-[11px] font-mono font-bold mb-3 uppercase tracking-widest backdrop-blur-md shadow-[0_0_15px_rgba(60,255,1,0.2)]">
-                <span class="w-2 h-2 rounded-full bg-[#3CFF01] animate-pulse"></span>
-                Cotización Directa por WhatsApp
-            </div>
-
-            <h3 class="text-2xl md:text-3xl font-extrabold text-white mb-1 tracking-tight">
-                Iniciar Proyecto <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#3CFF01]">Softify</span>
-            </h3>
-            <p class="text-gray-300 text-xs md:text-sm mb-6 leading-relaxed">
-                Conéctate directamente con nuestro equipo de ingeniería.
-            </p>
-
-            <!-- Ultra-Concise Glass Form -->
-            <form id="contact-modal-form" class="space-y-4">
-
-                <!-- Name / Company -->
-                <div>
-                    <label for="modal-form-name" class="block text-[11px] font-mono font-bold uppercase text-gray-300 mb-1.5">
-                        Nombre / Empresa *
-                    </label>
-                    <input
-                        type="text"
-                        id="modal-form-name"
-                        required
-                        placeholder="Ej. Carlos Mendoza"
-                        class="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#3CFF01] focus:bg-black/50 backdrop-blur-md transition-all placeholder-gray-400"
-                    />
-                </div>
-
-                <!-- WhatsApp Phone Number with Country Code -->
-                <div>
-                    <label for="modal-form-phone" class="block text-[11px] font-mono font-bold uppercase text-gray-300 mb-1.5">
-                        Número de WhatsApp *
-                    </label>
-                    <div class="flex gap-2">
-                        <div class="relative w-[125px] shrink-0">
-                            <select
-                                id="modal-form-country"
-                                aria-label="Código de país"
-                                class="w-full appearance-none bg-[#0a0a0a] border border-white/20 rounded-xl pl-3 pr-7 py-2.5 text-xs text-white focus:outline-none focus:border-[#3CFF01] transition-colors font-mono cursor-pointer"
-                            >
-                                <option value="+591" selected>🇧🇴 +591</option>
-                                <option value="+54">🇦🇷 +54</option>
-                                <option value="+51">🇵🇪 +51</option>
-                                <option value="+56">🇨🇱 +56</option>
-                                <option value="+57">🇨🇴 +57</option>
-                                <option value="+52">🇲🇽 +52</option>
-                                <option value="+34">🇪🇸 +34</option>
-                                <option value="+1">🇺🇸 +1</option>
-                                <option value="+">🌐 + Otro</option>
-                            </select>
-                            <div class="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 flex items-center">
-                                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </div>
-                        </div>
-                        <input
-                            type="tel"
-                            id="modal-form-phone"
-                            inputmode="tel"
-                            required
-                            placeholder="61234567"
-                            class="flex-1 min-w-0 bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#3CFF01] focus:bg-black/50 backdrop-blur-md transition-all placeholder-gray-400 font-mono tracking-wide"
-                        />
-                    </div>
-                </div>
-
-                <!-- Service Selection -->
-                <div>
-                    <label for="modal-form-service" class="block text-[11px] font-mono font-bold uppercase text-gray-300 mb-1.5">
-                        ¿Qué necesitas construir? *
-                    </label>
-                    <div class="relative w-full">
-                        <select
-                            id="modal-form-service"
-                            class="w-full appearance-none bg-[#0a0a0a] border border-white/20 rounded-xl pl-4 pr-10 py-2.5 text-sm text-white focus:outline-none focus:border-[#3CFF01] transition-colors cursor-pointer"
-                        >
-                            <option value="Bots de IA & WhatsApp API">🤖 Bots de IA & WhatsApp API</option>
-                            <option value="Pasarelas de Pago & Cobros QR">💳 Pasarelas de Pago & Cobros QR</option>
-                            <option value="Plataforma Web, Landing o SaaS">🚀 Plataforma Web, Landing o SaaS</option>
-                            <option value="Sistema Móvil / Escritorio POS-ERP">💻 Sistema Móvil / Escritorio POS-ERP</option>
-                            <option value="Consultoría Técnica A Medida">⚡ Consultoría Técnica A Medida</option>
-                        </select>
-                        <div class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 flex items-center">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="pt-3">
-                    <button type="submit" class="w-full py-3.5 px-6 text-sm font-extrabold text-black bg-[#3CFF01] rounded-xl hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(60,255,1,0.5)] hover:shadow-[0_0_40px_rgba(255,255,255,0.6)] cursor-pointer flex items-center justify-center gap-2 uppercase tracking-wider">
-                        <span>SOLICITAR COTIZACIÓN POR WHATSAPP</span>
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-                    </button>
-                </div>
-
-            </form>
-
+<div id="quote-backdrop" data-lenis-prevent class="quote-backdrop fixed inset-0 z-[10000] flex items-end justify-center bg-black/75 backdrop-blur-sm sm:items-center sm:p-6" hidden>
+    <div
+        id="quote-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="quote-title"
+        class="quote-dialog relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden border border-acero bg-ink-2 text-white shadow-[0_40px_120px_-20px_rgba(0,0,0,0.95)]"
+    >
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-7">
+            <p id="quote-progress-label" class="text-sm text-muted">Paso 1 de 3</p>
+            <button id="quote-close" type="button" aria-label="Cerrar cotizador" class="-mr-2 flex h-10 w-10 items-center justify-center text-muted transition-colors hover:bg-white/10 hover:text-white cursor-pointer">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <div class="mx-6 mt-3 h-1 overflow-hidden bg-white/10 sm:mx-8" aria-hidden="true">
+            <div id="quote-progress-bar" class="h-full w-1/3 bg-lime transition-[width] duration-500 ease-out"></div>
         </div>
 
+        <form id="quote-form" novalidate class="flex min-h-0 flex-1 flex-col">
+            <div class="min-h-0 flex-1 overflow-y-auto px-6 pb-4 pt-6 sm:px-8">
+
+                <!-- Step 1: service -->
+                <fieldset class="quote-step" data-step="1">
+                    <legend id="quote-title" class="display text-[1.6rem]">¿Qué quieres resolver?</legend>
+                    <p class="mt-2 text-sm text-muted">Elige lo más parecido. Lo afinamos juntos después.</p>
+                    <div class="mt-6 grid gap-2.5">
+                        {quoteServices.map((s) => (
+                            <label class="quote-option">
+                                <input type="radio" name="service" value={s.key} class="sr-only" />
+                                <span class="block font-semibold text-white">{s.label}</span>
+                                <span class="mt-0.5 block text-sm text-muted">{s.hint}</span>
+                            </label>
+                        ))}
+                    </div>
+                </fieldset>
+
+                <!-- Step 2: stage + timeline -->
+                <fieldset class="quote-step" data-step="2" hidden>
+                    <legend class="display text-[1.6rem]">Cuéntanos de tu negocio</legend>
+
+                    <p class="mt-6 text-sm font-medium text-niebla">¿En qué punto está?</p>
+                    <div class="mt-3 grid gap-2.5 sm:grid-cols-3">
+                        {stages.map((s) => (
+                            <label class="quote-option">
+                                <input type="radio" name="stage" value={s.value} class="sr-only" />
+                                <span class="block font-semibold text-white">{s.label}</span>
+                                <span class="mt-0.5 block text-sm text-muted">{s.hint}</span>
+                            </label>
+                        ))}
+                    </div>
+
+                    <p class="mt-7 text-sm font-medium text-niebla">¿Para cuándo lo necesitas?</p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        {timelines.map((t) => (
+                            <label class="quote-chip">
+                                <input type="radio" name="timeline" value={t} class="sr-only" />
+                                <span>{t}</span>
+                            </label>
+                        ))}
+                    </div>
+                </fieldset>
+
+                <!-- Step 3: contact -->
+                <fieldset class="quote-step" data-step="3" hidden>
+                    <legend class="display text-[1.6rem]">¿A dónde te escribimos?</legend>
+
+                    <div id="quote-estimate" class="mt-5 border border-lime/25 bg-lime/[0.06] p-4" hidden>
+                        <p class="text-sm text-niebla">Proyectos como el tuyo suelen costar</p>
+                        <p id="quote-estimate-value" class="mt-1 text-2xl font-bold text-white tabular-nums"></p>
+                        <p class="mt-1 text-xs text-muted">Rango orientativo. El precio final depende del alcance.</p>
+                    </div>
+
+                    <p id="quote-no-estimate" class="mt-2 text-sm text-muted">
+                        Te respondemos por WhatsApp con preguntas concretas y una cotización.
+                    </p>
+
+                    <div class="mt-6 space-y-5">
+                        <div>
+                            <label for="quote-name" class="mb-1.5 block text-sm font-medium text-niebla">Tu nombre o el de tu empresa</label>
+                            <input id="quote-name" name="name" type="text" autocomplete="name" required class="quote-input" placeholder="Carlos Mendoza" />
+                        </div>
+
+                        <div>
+                            <label for="quote-phone" class="mb-1.5 block text-sm font-medium text-niebla">Tu WhatsApp</label>
+                            <div class="flex gap-2">
+                                <select id="quote-country" name="country" aria-label="Código de país" class="quote-input w-[7.5rem] shrink-0 cursor-pointer tabular-nums">
+                                    {countries.map((c) => <option value={c.code}>{c.label}</option>)}
+                                </select>
+                                <input id="quote-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required class="quote-input min-w-0 flex-1 tabular-nums" placeholder="71234567" aria-describedby="quote-phone-error" />
+                            </div>
+                            <p id="quote-phone-error" class="mt-1.5 text-sm text-red-400" hidden>Escribe tu número sin el código de país, solo dígitos (entre 6 y 15).</p>
+                        </div>
+
+                        <div>
+                            <label for="quote-details" class="mb-1.5 block text-sm font-medium text-niebla">En una línea, ¿qué necesitas? <span class="text-muted">(opcional)</span></label>
+                            <textarea id="quote-details" name="details" rows="2" class="quote-input resize-none" placeholder="Ej. que el bot tome pedidos y cobre con QR"></textarea>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <!-- Done -->
+                <div class="quote-step" data-step="done" hidden>
+                    <div class="flex h-12 w-12 items-center justify-center bg-lime text-black">
+                        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                    </div>
+                    <h3 class="mt-5 text-2xl font-bold tracking-tight">Abrimos WhatsApp con tu solicitud</h3>
+                    <p class="mt-2 text-muted">Envía el mensaje que preparamos y un ingeniero te responde por ahí.</p>
+                    <a id="quote-wa-fallback" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block text-sm font-semibold text-lime underline underline-offset-4">
+                        Si no se abrió, toca aquí
+                    </a>
+                </div>
+            </div>
+
+            <!-- Footer actions -->
+            <div id="quote-actions" class="flex items-center justify-between gap-3 border-t border-white/[0.07] px-6 py-4 sm:px-8">
+                <button id="quote-back" type="button" class="px-3 py-3 text-sm font-semibold text-niebla transition-colors hover:text-white cursor-pointer" hidden>Atrás</button>
+                <span></span>
+                <button id="quote-next" type="button" class="bg-lime px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-lime-claro disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/40 cursor-pointer" disabled>Continuar</button>
+                <button id="quote-submit" type="submit" class="flex items-center gap-2 bg-lime px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-lime-claro cursor-pointer" hidden>
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+                    Enviar y abrir WhatsApp
+                </button>
+            </div>
+        </form>
     </div>
 </div>
 
 <style>
-    .glass-modal-container {
-        background: linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.12) 0%,
-            rgba(15, 20, 16, 0.4) 50%,
-            rgba(5, 5, 5, 0.65) 100%
-        );
-        backdrop-filter: blur(40px) saturate(220%);
-        -webkit-backdrop-filter: blur(40px) saturate(220%);
-        border: 1px solid rgba(255, 255, 255, 0.22);
-        border-top: 1px solid rgba(255, 255, 255, 0.45);
-        border-left: 1px solid rgba(255, 255, 255, 0.3);
-        box-shadow:
-            inset 0 2px 2px 0 rgba(255, 255, 255, 0.4),
-            0 30px 80px rgba(0, 0, 0, 0.95),
-            0 0 40px rgba(60, 255, 1, 0.15);
+    .quote-backdrop {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+    }
+    .quote-backdrop.is-open { opacity: 1; }
+    .quote-dialog {
+        transform: translateY(24px);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .quote-backdrop.is-open .quote-dialog { transform: translateY(0); }
+
+    .quote-option {
+        display: block;
+        cursor: pointer;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.03);
+        padding: 0.9rem 1.1rem;
+        transition: border-color 0.15s, background-color 0.15s;
+    }
+    .quote-option:hover { border-color: rgba(255, 255, 255, 0.25); }
+    .quote-option:has(input:checked) {
+        border-color: var(--color-lime);
+        background: rgba(204, 255, 0, 0.07);
+    }
+    .quote-option:has(input:focus-visible),
+    .quote-chip:has(input:focus-visible) {
+        outline: 2px solid var(--color-lime);
+        outline-offset: 2px;
     }
 
-    #contact-modal-card::-webkit-scrollbar {
-        display: none !important;
-        width: 0 !important;
-        height: 0 !important;
+    .quote-chip {
+        cursor: pointer;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 0.55rem 1rem;
+        font-size: 0.875rem;
+        color: #d1d5db;
+        transition: border-color 0.15s, background-color 0.15s, color 0.15s;
     }
-    #contact-modal-card {
-        -ms-overflow-style: none !important;
-        scrollbar-width: none !important;
+    .quote-chip:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .quote-chip:has(input:checked) {
+        border-color: var(--color-lime);
+        background: rgba(204, 255, 0, 0.1);
+        color: #fff;
     }
+
+    .quote-input {
+        width: 100%;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+        background: var(--color-ink);
+        padding: 0.75rem 0.9rem;
+        font-size: 1rem; /* 16px avoids iOS zoom on focus */
+        color: #fff;
+        transition: border-color 0.15s;
+    }
+    .quote-input::placeholder { color: var(--color-muted); }
+    .quote-input:focus { outline: none; border-color: var(--color-lime); }
+    .quote-input[aria-invalid="true"] { border-color: #f87171; }
 </style>
 
-<script is:inline define:vars={{ phoneNumber: siteConfig.contact.phone }}>
+<script>
+    import { siteConfig, quoteServices } from '../../config/site';
+
+    type Step = '1' | '2' | '3' | 'done';
+
+    const track = (event: string, data: Record<string, unknown> = {}) => {
+        const w = window as any;
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({ event, ...data });
+        if (typeof w.gtag === 'function') w.gtag('event', event, data);
+    };
+
     document.addEventListener('astro:page-load', () => {
-        const abortController = new AbortController();
-        const { signal } = abortController;
+        const backdrop = document.getElementById('quote-backdrop');
+        const form = document.getElementById('quote-form') as HTMLFormElement | null;
+        if (!backdrop || !form) return;
 
-        const backdrop = document.getElementById('contact-modal-backdrop');
-        const card = document.getElementById('contact-modal-card');
-        const closeBtn = document.getElementById('close-contact-modal-btn');
-        const form = document.getElementById('contact-modal-form');
+        const controller = new AbortController();
+        const { signal } = controller;
 
-        if (!backdrop || !card) return;
+        const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+        const steps = Array.from(form.querySelectorAll<HTMLElement>('.quote-step'));
+        const backBtn = $<HTMLButtonElement>('quote-back');
+        const nextBtn = $<HTMLButtonElement>('quote-next');
+        const submitBtn = $<HTMLButtonElement>('quote-submit');
+        const actions = $('quote-actions');
+        const progressLabel = $('quote-progress-label');
+        const progressBar = $('quote-progress-bar');
+        const phoneInput = $<HTMLInputElement>('quote-phone');
+        const phoneError = $('quote-phone-error');
 
-        const stopScrollPropagation = (e) => {
-            e.stopPropagation();
+        let current: Step = '1';
+        let lastTrigger: HTMLElement | null = null;
+        let openedAt = '';
+
+        const value = (name: string) =>
+            (form.elements.namedItem(name) as RadioNodeList | HTMLInputElement | null)?.value?.trim() ?? '';
+
+        const stepIsComplete = (step: Step) => {
+            if (step === '1') return !!value('service');
+            if (step === '2') return !!value('stage') && !!value('timeline');
+            return true;
         };
 
-        card.addEventListener('wheel', stopScrollPropagation, { passive: true, signal });
-        card.addEventListener('touchmove', stopScrollPropagation, { passive: true, signal });
+        const renderEstimate = () => {
+            const service = quoteServices.find((s) => s.key === value('service'));
+            const box = $('quote-estimate');
+            const noBox = $('quote-no-estimate');
+            const range = service?.priceRange;
+            if (range) {
+                const fmt = (n: number) => n.toLocaleString('es');
+                $('quote-estimate-value').textContent = `${range.currency} ${fmt(range.from)} – ${fmt(range.to)}`;
+                box.hidden = false;
+                noBox.hidden = true;
+            } else {
+                box.hidden = true;
+                noBox.hidden = false;
+            }
+        };
 
-        window.openContactModal = (servicePreset) => {
-            if (servicePreset) {
-                const serviceSelect = document.getElementById('modal-form-service');
-                if (serviceSelect) {
-                    for (let i = 0; i < serviceSelect.options.length; i++) {
-                        if (serviceSelect.options[i].value.toLowerCase().includes(servicePreset.toLowerCase())) {
-                            serviceSelect.selectedIndex = i;
-                            break;
-                        }
-                    }
-                }
+        const show = (step: Step) => {
+            current = step;
+            steps.forEach((el) => { el.hidden = el.dataset.step !== step; });
+
+            const n = step === 'done' ? 3 : Number(step);
+            progressLabel.textContent = step === 'done' ? 'Solicitud lista' : `Paso ${n} de 3`;
+            progressBar.style.width = `${(n / 3) * 100}%`;
+
+            actions.hidden = step === 'done';
+            backBtn.hidden = step === '1';
+            nextBtn.hidden = step === '3';
+            submitBtn.hidden = step !== '3';
+            nextBtn.disabled = !stepIsComplete(step);
+
+            if (step === '3') {
+                renderEstimate();
+                setTimeout(() => $<HTMLInputElement>('quote-name').focus(), 50);
+            }
+            if (step !== '1') track('quote_step', { step });
+        };
+
+        const open = (preset = '', trigger: HTMLElement | null = null) => {
+            lastTrigger = trigger;
+            form.reset();
+            phoneError.hidden = true;
+            phoneInput.removeAttribute('aria-invalid');
+
+            const p = preset.toLowerCase();
+            const match = p ? quoteServices.find((s) => s.match.some((m) => p.includes(m))) : undefined;
+            if (match) {
+                const radio = form.querySelector<HTMLInputElement>(`input[name="service"][value="${match.key}"]`);
+                if (radio) radio.checked = true;
             }
 
-            backdrop.classList.remove('opacity-0', 'pointer-events-none');
-            backdrop.classList.add('opacity-100', 'pointer-events-auto');
-            card.classList.remove('scale-95');
-            card.classList.add('scale-100');
+            show(match ? '2' : '1');
+            backdrop.hidden = false;
+            requestAnimationFrame(() => backdrop.classList.add('is-open'));
             document.body.style.overflow = 'hidden';
+            window.softifyLenis?.stop();
+            openedAt = trigger?.dataset.ctaLocation || '';
+            track('quote_open', { location: openedAt, preset: match?.key || '' });
 
-            // Focus first input for a11y
             setTimeout(() => {
-                document.getElementById('modal-form-name')?.focus();
-            }, 50);
+                form.querySelector<HTMLElement>(`.quote-step[data-step="${current}"] input`)?.focus();
+            }, 60);
         };
 
-        window.closeContactModal = () => {
-            backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-            backdrop.classList.add('opacity-0', 'pointer-events-none');
-            card.classList.remove('scale-100');
-            card.classList.add('scale-95');
+        const close = () => {
+            if (backdrop.hidden) return;
+            if (current !== 'done') track('quote_abandon', { step: current });
+            backdrop.classList.remove('is-open');
             document.body.style.overflow = '';
+            window.softifyLenis?.start();
+            setTimeout(() => { backdrop.hidden = true; }, 250);
+            lastTrigger?.focus();
         };
 
-        if (closeBtn) closeBtn.addEventListener('click', window.closeContactModal, { signal });
+        (window as any).openContactModal = (preset?: string) => open(preset || '');
+        (window as any).closeContactModal = close;
 
-        backdrop.addEventListener('click', (e) => {
-            if (e.target === backdrop) window.closeContactModal();
+        // Auto-advance after choosing a service, enable "Continuar" otherwise.
+        form.addEventListener('change', (e) => {
+            const target = e.target as HTMLInputElement;
+            nextBtn.disabled = !stepIsComplete(current);
+            if (current === '1' && target.name === 'service') setTimeout(() => show('2'), 180);
         }, { signal });
+
+        nextBtn.addEventListener('click', () => {
+            if (!stepIsComplete(current)) return;
+            show(current === '1' ? '2' : '3');
+            form.querySelector<HTMLElement>(`.quote-step[data-step="${current}"] input`)?.focus();
+        }, { signal });
+
+        backBtn.addEventListener('click', () => show(current === '3' ? '2' : '1'), { signal });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = value('name');
+            const digits = value('phone').replace(/\D/g, '');
+
+            const nameInput = $<HTMLInputElement>('quote-name');
+            if (!name) {
+                nameInput.setAttribute('aria-invalid', 'true');
+                nameInput.focus();
+                return;
+            }
+            nameInput.removeAttribute('aria-invalid');
+
+            if (digits.length < 6 || digits.length > 15) {
+                phoneInput.setAttribute('aria-invalid', 'true');
+                phoneError.hidden = false;
+                phoneInput.focus();
+                return;
+            }
+            phoneInput.removeAttribute('aria-invalid');
+            phoneError.hidden = true;
+
+            const service = quoteServices.find((s) => s.key === value('service'));
+            const lead = {
+                name,
+                phone: `${value('country')} ${digits}`,
+                service: service?.label || '',
+                stage: value('stage'),
+                timeline: value('timeline'),
+                details: value('details'),
+                source: openedAt,
+                page: location.pathname,
+                createdAt: new Date().toISOString(),
+            };
+
+            track('generate_lead', { service: service?.key, stage: lead.stage, timeline: lead.timeline, location: openedAt });
+
+            if (siteConfig.leadWebhook) {
+                // text/plain avoids a CORS preflight; keepalive lets it finish while WhatsApp opens.
+                fetch(siteConfig.leadWebhook, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    keepalive: true,
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    body: JSON.stringify(lead),
+                }).catch(() => {});
+            }
+
+            const lines = [
+                'Hola Softify, quiero cotizar un proyecto:',
+                '',
+                `*Nombre:* ${lead.name}`,
+                `*WhatsApp:* ${lead.phone}`,
+                `*Servicio:* ${lead.service}`,
+                `*Etapa:* ${lead.stage}`,
+                `*Plazo:* ${lead.timeline}`,
+            ];
+            if (lead.details) lines.push(`*Detalle:* ${lead.details}`);
+            const waUrl = `https://wa.me/${siteConfig.contact.phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+
+            $<HTMLAnchorElement>('quote-wa-fallback').href = waUrl;
+            show('done');
+            window.open(waUrl, '_blank', 'noopener');
+        }, { signal });
+
+        $('quote-close').addEventListener('click', close, { signal });
+        backdrop.addEventListener('click', (e) => { if (e.target === backdrop) close(); }, { signal });
 
         window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && backdrop.classList.contains('opacity-100')) {
-                window.closeContactModal();
+            if (backdrop.hidden) return;
+            if (e.key === 'Escape') close();
+            // Keep focus inside the dialog.
+            if (e.key === 'Tab') {
+                const focusables = Array.from(backdrop.querySelectorAll<HTMLElement>(
+                    'button:not([hidden]):not([disabled]), input, select, textarea, a[href]'
+                )).filter((el) => el.offsetParent !== null);
+                if (!focusables.length) return;
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
             }
         }, { signal });
 
-        if (form) {
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('modal-form-name')?.value.trim() || '';
-                const country = document.getElementById('modal-form-country')?.value || '+591';
-                const phone = document.getElementById('modal-form-phone')?.value.trim() || '';
-                const fullPhone = `${country} ${phone}`.trim();
-                const service = document.getElementById('modal-form-service')?.value || '';
+        // One delegated listener covers every trigger, including ones added later.
+        document.addEventListener('click', (e) => {
+            const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-open-contact-modal]');
+            if (!trigger) return;
+            e.preventDefault();
+            open(trigger.dataset.servicePreset || '', trigger);
+        }, { signal });
 
-                const fullMessage = `Hola Softify, quiero cotizar un proyecto:\n\n👤 *Nombre:* ${name}\n📱 *WhatsApp:* ${fullPhone}\n🛠️ *Servicio:* ${service}`;
+        // Non-button triggers (e.g. service cards with role="button") need Enter/Space.
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-open-contact-modal]');
+            if (!trigger || trigger.tagName === 'BUTTON' || trigger.tagName === 'A') return;
+            e.preventDefault();
+            open(trigger.dataset.servicePreset || '', trigger);
+        }, { signal });
 
-                const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(fullMessage)}`;
-                window.open(whatsappUrl, '_blank');
-                window.closeContactModal();
-                form.reset();
-            }, { signal });
-        }
-
-        const bindTriggers = () => {
-            const triggers = document.querySelectorAll('[data-open-contact-modal]');
-            triggers.forEach((trigger) => {
-                trigger.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    const servicePreset = trigger.getAttribute('data-service-preset') || '';
-                    window.openContactModal(servicePreset);
-                }, { signal });
-
-                trigger.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        const servicePreset = trigger.getAttribute('data-service-preset') || '';
-                        window.openContactModal(servicePreset);
-                    }
-                }, { signal });
-            });
-        };
-
-        bindTriggers();
-
-        document.addEventListener('astro:before-swap', () => {
-            abortController.abort();
-        }, { once: true });
+        document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
     });
 </script>

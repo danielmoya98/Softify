@@ -1,0 +1,357 @@
+---
+// src/components/landing/Showcase.astro
+// Vitrina de proyectos con mockups 3D (laptop, tablet y celular).
+// Escritorio: sección fijada; el scroll abre la laptop y va cambiando de proyecto.
+// Móvil: un bloque por proyecto, sin fijar (más liviano para celulares y datos móviles).
+import { projects } from '../../data/projects';
+import DeviceScreen from '../ui/DeviceScreen.astro';
+
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+<section id="proyectos" class="showcase relative bg-ink text-white">
+
+    <!-- ===================== ESCRITORIO (fijado) ===================== -->
+    <div class="sc-pin relative hidden h-screen overflow-hidden lg:block" data-showcase style={`--accent:${projects[0].accent}`}>
+        <div class="sc-glow pointer-events-none absolute right-[-10%] top-1/2 h-[900px] w-[900px] -translate-y-1/2 rounded-full opacity-25 blur-[160px]" style="background: var(--accent)"></div>
+
+        <div class="relative mx-auto grid h-full max-w-[1400px] grid-cols-12 items-center gap-8 px-8 pt-16">
+
+            <!-- Información -->
+            <div class="col-span-5 flex h-full flex-col justify-center">
+                <h2 class="display mb-12 text-[clamp(2.2rem,3.6vw,3.6rem)]">
+                    Proyectos <span class="mark">entregados</span>
+                </h2>
+
+                <div class="sc-info-stack relative min-h-[360px]">
+                    {projects.map((p, i) => (
+                        <article class="sc-info absolute inset-0" data-i={i} aria-hidden={i === 0 ? undefined : 'true'} style={i === 0 ? '' : 'opacity:0;visibility:hidden'}>
+                            <p class="flex items-center gap-3 text-sm font-semibold text-white/60">
+                                <span class="tabular-nums" style={`color:${p.accent}`}>{pad(i)} / {pad(projects.length - 1)}</span>
+                                <span>{p.category}</span>
+                            </p>
+                            <h3 class="display mt-4 text-[clamp(2.6rem,4vw,4.2rem)]">{p.title}</h3>
+                            <p class="mt-5 max-w-md text-lg leading-relaxed text-white/70">{p.description}</p>
+                            <dl class="mt-8 grid max-w-md grid-cols-3 gap-5 border-t border-white/15 pt-6">
+                                {p.metricsGrid.map((m) => (
+                                    <div>
+                                        <dt class="sr-only">{m.label}</dt>
+                                        <dd class="text-2xl font-extrabold tracking-tight" style={`font-stretch:110%`}>{m.value}</dd>
+                                        <dd class="mt-1 text-xs leading-snug text-white/55">{m.label}</dd>
+                                    </div>
+                                ))}
+                            </dl>
+                            <a href={`/project/${p.id}`} class="mt-9 inline-flex items-center gap-2 font-semibold underline decoration-white/30 underline-offset-[6px] transition-colors hover:decoration-[var(--accent)]" tabindex={i === 0 ? undefined : -1}>
+                                Ver el caso completo
+                            </a>
+                        </article>
+                    ))}
+                </div>
+
+                <!-- Índice -->
+                <ol class="mt-14 flex gap-2" aria-label="Proyectos">
+                    {projects.map((p, i) => (
+                        <li class="flex-1">
+                            <button type="button" class="sc-tab group w-full cursor-pointer text-left" data-goto={i}>
+                                <span class="block h-[3px] overflow-hidden rounded-full bg-white/15"><span class="sc-tab-fill block h-full origin-left scale-x-0 rounded-full" style={`background:${p.accent}`}></span></span>
+                                <span class="mt-2 block truncate text-xs font-semibold text-white/50 transition-colors group-hover:text-white">{p.title}</span>
+                            </button>
+                        </li>
+                    ))}
+                </ol>
+            </div>
+
+            <!-- Escenario 3D -->
+            <div class="col-span-7 h-full">
+                <div class="sc-stage relative h-full" aria-hidden="true">
+                    <div class="sc-rig absolute left-1/2 top-1/2 w-[88%] -translate-x-1/2 -translate-y-[46%]">
+
+                        <!-- Tablet -->
+                        <div class="dev-tablet absolute -left-[9%] top-[2%] w-[38%]">
+                            <div class="tablet-frame">
+                                <div class="tablet-screen">
+                                    {projects.map((p, i) => <div class:list={['ds-layer', { 'is-active': i === 0 }]} data-i={i}><DeviceScreen project={p} size="tablet" /></div>)}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Laptop -->
+                        <div class="dev-laptop relative z-10 mx-auto w-[82%]">
+                            <div class="laptop-lid">
+                                <div class="laptop-screen">
+                                    {projects.map((p, i) => <div class:list={['ds-layer', { 'is-active': i === 0 }]} data-i={i}><DeviceScreen project={p} size="desktop" /></div>)}
+                                </div>
+                            </div>
+                            <div class="laptop-base"><span></span></div>
+                        </div>
+
+                        <!-- Celular -->
+                        <div class="dev-phone absolute -right-[4%] bottom-[-8%] z-20 w-[19%]">
+                            <div class="phone-frame">
+                                <div class="phone-screen">
+                                    {projects.map((p, i) => <div class:list={['ds-layer', { 'is-active': i === 0 }]} data-i={i}><DeviceScreen project={p} size="mobile" /></div>)}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================== MÓVIL / TABLET ===================== -->
+    <div class="py-24 lg:hidden">
+        <div class="px-5 md:px-8">
+            <h2 class="display text-[clamp(2.6rem,11vw,4.5rem)]" data-lines>
+                <span class="line"><span>Proyectos</span></span>
+                <span class="line"><span><span class="mark">entregados</span></span></span>
+            </h2>
+        </div>
+
+        <div class="mt-16 space-y-28">
+            {projects.map((p, i) => (
+                <article class="sc-m" style={`--accent:${p.accent}`}>
+                    <div class="sc-m-stage relative mx-auto aspect-[4/3.2] w-full max-w-[640px] overflow-hidden px-5" aria-hidden="true">
+                        <div class="absolute inset-x-0 top-[10%] mx-auto h-[70%] w-[80%] rounded-full opacity-30 blur-[70px]" style="background:var(--accent)"></div>
+                        <div class="sc-m-rig absolute left-1/2 top-[48%] w-[86%] -translate-x-1/2 -translate-y-1/2">
+                            <div class="dev-tablet absolute -left-[6%] top-[-4%] w-[36%]">
+                                <div class="tablet-frame"><div class="tablet-screen"><div class="ds-layer is-active"><DeviceScreen project={p} size="tablet" /></div></div></div>
+                            </div>
+                            <div class="dev-laptop relative z-10 mx-auto w-[82%]">
+                                <div class="laptop-lid"><div class="laptop-screen"><div class="ds-layer is-active"><DeviceScreen project={p} size="desktop" /></div></div></div>
+                                <div class="laptop-base"><span></span></div>
+                            </div>
+                            <div class="dev-phone absolute -right-[2%] bottom-[-14%] z-20 w-[22%]">
+                                <div class="phone-frame"><div class="phone-screen"><div class="ds-layer is-active"><DeviceScreen project={p} size="mobile" /></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 px-5 md:px-8" data-reveal>
+                        <p class="flex items-center gap-3 text-sm font-semibold text-white/60">
+                            <span style={`color:${p.accent}`}>{pad(i)}</span><span>{p.category}</span>
+                        </p>
+                        <h3 class="display mt-3 text-[clamp(2.4rem,10vw,3.6rem)]">{p.title}</h3>
+                        <p class="mt-4 max-w-xl text-lg leading-relaxed text-white/70">{p.description}</p>
+                        <dl class="mt-7 grid grid-cols-3 gap-4 border-t border-white/15 pt-5">
+                            {p.metricsGrid.map((m) => (
+                                <div>
+                                    <dt class="sr-only">{m.label}</dt>
+                                    <dd class="text-xl font-extrabold">{m.value}</dd>
+                                    <dd class="mt-1 text-xs leading-snug text-white/55">{m.label}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                        <a href={`/project/${p.id}`} class="mt-7 inline-block font-semibold underline decoration-white/30 underline-offset-[6px]">Ver el caso completo</a>
+                    </div>
+                </article>
+            ))}
+        </div>
+    </div>
+</section>
+
+<style>
+    .sc-stage, .sc-m-stage { perspective: 2200px; }
+    .sc-rig, .sc-m-rig { transform-style: preserve-3d; }
+
+    .ds-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.6s ease; }
+    .ds-layer.is-active { opacity: 1; }
+
+    /* Laptop */
+    .laptop-lid {
+        position: relative;
+        aspect-ratio: 16 / 10.4;
+        padding: 2.1% 2.1% 3%;
+        border-radius: 1.1rem 1.1rem 0.35rem 0.35rem;
+        background: linear-gradient(180deg, #2a2a2a, #121212);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 50px 120px -40px rgba(0, 0, 0, 0.95);
+        transform-origin: 50% 100%;
+        transform-style: preserve-3d;
+    }
+    .laptop-screen { position: relative; height: 100%; overflow: hidden; border-radius: 0.3rem; background: #000; }
+    .laptop-base {
+        position: relative;
+        width: 116%;
+        margin-left: -8%;
+        height: 0;
+        padding-bottom: 3.6%;
+        border-radius: 0 0 1.4rem 1.4rem;
+        background: linear-gradient(180deg, #d9d9d4 0%, #9d9d98 55%, #6c6c68 100%);
+        box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.9);
+    }
+    .laptop-base span {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        width: 16%;
+        height: 38%;
+        transform: translateX(-50%);
+        border-radius: 0 0 0.6rem 0.6rem;
+        background: #8a8a85;
+    }
+
+    /* Tablet */
+    .tablet-frame {
+        aspect-ratio: 3 / 4;
+        padding: 4.5%;
+        border-radius: 1.6rem;
+        background: linear-gradient(145deg, #2b2b2b, #0d0d0d 45%, #1e1e1e);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.1), 0 40px 90px -30px rgba(0, 0, 0, 0.9);
+    }
+    .tablet-screen { position: relative; height: 100%; overflow: hidden; border-radius: 0.8rem; }
+
+    /* Celular */
+    .phone-frame {
+        position: relative;
+        aspect-ratio: 9 / 19.2;
+        padding: 6%;
+        border-radius: 2rem;
+        background: linear-gradient(145deg, #2f2f2f, #0d0d0d 40%, #222);
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14), 0 40px 80px -20px rgba(0, 0, 0, 0.95);
+    }
+    .phone-frame::before {
+        content: '';
+        position: absolute;
+        top: 4.2%;
+        left: 50%;
+        z-index: 3;
+        width: 30%;
+        height: 3.2%;
+        transform: translateX(-50%);
+        border-radius: 999px;
+        background: #000;
+    }
+    .phone-screen { position: relative; height: 100%; overflow: hidden; border-radius: 1.5rem; }
+
+    /* Estados iniciales con JS + movimiento (evita que se vea el estado final antes de animar) */
+    :global(.js-motion) .sc-pin .laptop-lid { transform: rotateX(-88deg); }
+</style>
+
+<script>
+    import { gsap, prefersReducedMotion } from '../../scripts/motion';
+
+    document.addEventListener('astro:page-load', () => {
+        const pin = document.querySelector<HTMLElement>('[data-showcase]');
+        const reduce = prefersReducedMotion();
+        const mm = gsap.matchMedia();
+
+        // ---------- Escritorio ----------
+        mm.add('(min-width: 1024px)', () => {
+            if (!pin) return;
+            const infos = Array.from(pin.querySelectorAll<HTMLElement>('.sc-info'));
+            const fills = Array.from(pin.querySelectorAll<HTMLElement>('.sc-tab-fill'));
+            const layers = Array.from(pin.querySelectorAll<HTMLElement>('.ds-layer'));
+            const n = infos.length;
+            const lid = pin.querySelector('.laptop-lid');
+            const rig = pin.querySelector('.sc-rig');
+            const tablet = pin.querySelector('.dev-tablet');
+            const phone = pin.querySelector('.dev-phone');
+            const accents = Array.from(pin.querySelectorAll<HTMLElement>('.sc-info')).map((_, i) => {
+                const a = pin.querySelectorAll<HTMLElement>('.sc-tab-fill')[i];
+                return a ? getComputedStyle(a).backgroundColor : '';
+            });
+
+            let current = 0;
+            const setActive = (i: number) => {
+                if (i === current) return;
+                const prev = current;
+                current = i;
+                layers.forEach((l) => l.classList.toggle('is-active', Number(l.dataset.i) === i));
+                pin.style.setProperty('--accent', accents[i]);
+
+                const from = infos[prev];
+                const to = infos[i];
+                const dir = i > prev ? 1 : -1;
+                from.setAttribute('aria-hidden', 'true');
+                to.removeAttribute('aria-hidden');
+                from.querySelectorAll('a').forEach((a) => (a.tabIndex = -1));
+                to.querySelectorAll('a').forEach((a) => a.removeAttribute('tabindex'));
+                if (reduce) {
+                    gsap.set(from, { autoAlpha: 0 });
+                    gsap.set(to, { autoAlpha: 1 });
+                    return;
+                }
+                gsap.to(from, { autoAlpha: 0, y: -40 * dir, duration: 0.45, ease: 'power3.in' });
+                gsap.fromTo(to, { autoAlpha: 0, y: 50 * dir }, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'expo.out', delay: 0.25 });
+                // Giro del conjunto al cambiar de proyecto
+                gsap.fromTo(rig, { rotationY: -14 * dir, rotationX: 6 }, { rotationY: 0, rotationX: 0, duration: 1.2, ease: 'expo.out', overwrite: 'auto' });
+            };
+
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: pin,
+                    start: 'top top',
+                    end: () => `+=${window.innerHeight * (n + 0.6)}`,
+                    pin: true,
+                    scrub: reduce ? false : 0.8,
+                    anticipatePin: 1,
+                    onUpdate: (self) => {
+                        const p = Math.max(0, self.progress - 0.12) / 0.88;
+                        const i = Math.min(n - 1, Math.floor(p * n));
+                        setActive(i);
+                        fills.forEach((f, k) => gsap.set(f, { scaleX: k < i ? 1 : k === i ? (p * n - i) : 0 }));
+                    },
+                },
+            });
+
+            if (!reduce) {
+                // Apertura: la laptop abre la tapa, tablet y celular entran en 3D
+                tl.fromTo(lid, { rotationX: -88 }, { rotationX: 0, duration: 0.12, ease: 'power2.out' }, 0)
+                  .from(tablet, { xPercent: -60, rotationY: 50, opacity: 0, duration: 0.12, ease: 'power2.out' }, 0.02)
+                  .from(phone, { xPercent: 80, yPercent: 30, rotationY: -50, opacity: 0, duration: 0.12, ease: 'power2.out' }, 0.04)
+                  // Deriva lenta del conjunto durante toda la sección (parallax 3D)
+                  .fromTo(rig, { rotationY: 10 }, { rotationY: -10, duration: 0.88, ease: 'none' }, 0.12)
+                  .fromTo(tablet, { y: 40 }, { y: -40, duration: 0.88, ease: 'none' }, 0.12)
+                  .fromTo(phone, { y: -30 }, { y: 50, duration: 0.88, ease: 'none' }, 0.12);
+            } else {
+                gsap.set(lid, { rotationX: 0 });
+            }
+
+            // Índice clickeable: salta al tramo de ese proyecto
+            const onTab = (e: Event) => {
+                const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-goto]');
+                if (!btn || !tl.scrollTrigger) return;
+                const i = Number(btn.dataset.goto);
+                const st = tl.scrollTrigger;
+                const target = st.start + (st.end - st.start) * (0.12 + 0.88 * ((i + 0.5) / n));
+                window.softifyLenis ? window.softifyLenis.scrollTo(target, { duration: 1.4 }) : window.scrollTo({ top: target, behavior: 'smooth' });
+            };
+            pin.addEventListener('click', onTab);
+
+            return () => pin.removeEventListener('click', onTab);
+        });
+
+        // ---------- Móvil / tablet ----------
+        mm.add('(max-width: 1023px)', () => {
+            document.querySelectorAll<HTMLElement>('.sc-m').forEach((card) => {
+                const layers = card.querySelectorAll<HTMLElement>('.ds-layer');
+                if (reduce) return;
+                layers.forEach((l) => l.classList.remove('is-active'));
+
+                const lid = card.querySelector('.laptop-lid');
+                const tablet = card.querySelector('.dev-tablet');
+                const phone = card.querySelector('.dev-phone');
+                const rig = card.querySelector('.sc-m-rig');
+
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 80%',
+                        once: true,
+                        onEnter: () => layers.forEach((l) => l.classList.add('is-active')),
+                    },
+                })
+                    .from(lid, { rotationX: -85, duration: 1.3, ease: 'expo.out' })
+                    .from(tablet, { xPercent: -50, rotationY: 40, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.1)
+                    .from(phone, { xPercent: 60, rotationY: -40, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.2);
+
+                gsap.fromTo(rig, { rotationX: 10, rotationY: 8 }, {
+                    rotationX: -4, rotationY: -8, ease: 'none',
+                    scrollTrigger: { trigger: card, start: 'top bottom', end: 'bottom top', scrub: true },
+                });
+            });
+        });
+
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

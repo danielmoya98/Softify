@@ -1,209 +1,144 @@
 ---
 // src/components/common/Navbar.astro
+import Logo from '../ui/Logo.astro';
 const navLinks = [
-    { name: "Inicio", href: "#inicio", i18nKey: "nav.inicio" },
-    { name: "Servicios", href: "#servicios", i18nKey: "nav.servicios" },
-    { name: "Por qué Nosotros", href: "#porque-nosotros", i18nKey: "nav.porque" },
-    { name: "Portafolio", href: "#portafolio", i18nKey: "nav.portafolio" },
-    { name: "Contacto", href: "#contacto", i18nKey: "nav.contacto" },
+    { name: 'Servicios', href: '/#servicios' },
+    { name: 'Biblioverso', href: '/#proyectos' },
+    { name: 'Proceso', href: '/#proceso' },
+    { name: 'Precios', href: '/#precios' },
 ];
 ---
 
-<header class="relative z-50">
-    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent">
-        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between relative z-50">
+<header id="site-header" class="site-header fixed inset-x-0 top-0 z-50">
+    <div class="header-bg absolute inset-0 -z-10 border-b border-white/0 transition-colors duration-300"></div>
+    <nav class="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between px-5 md:px-8" aria-label="Principal">
+        <a href="/" class="group flex items-center gap-2.5" aria-label="Softify, inicio">
+            <Logo class="logo h-[26px] w-auto md:h-[30px]" />
+        </a>
 
-            <a href="#inicio" class="text-2xl font-bold tracking-tight text-white group">
-                Softify<span class="text-[#3CFF01] group-hover:text-white transition-colors duration-300">.</span>
-            </a>
-
-            <ul class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
-                {navLinks.map((link) => (
-                        <li>
-                            <a href={link.href} data-i18n={link.i18nKey} class="hover:text-[#3CFF01] transition-colors duration-300 hover:drop-shadow-[0_0_5px_rgba(60,255,1,0.5)]">
-                                {link.name}
-                            </a>
-                        </li>
-                ))}
-            </ul>
-
-            <div class="hidden md:flex items-center gap-3">
-                <!-- Language Toggle Button Desktop -->
-                <button
-                    id="lang-toggle-btn"
-                    type="button"
-                    aria-label="Cambiar idioma"
-                    class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono font-bold text-gray-300 border border-white/10 rounded-lg hover:border-[#3CFF01] hover:text-[#3CFF01] bg-white/5 backdrop-blur-md transition-all cursor-pointer"
-                >
-                    <span class="text-[#3CFF01]">🌐</span>
-                    <span class="current-lang-indicator">ES</span>
-                </button>
-
-                <button data-open-contact-modal data-i18n="nav.cta" class="px-5 py-2 text-sm font-medium text-white border border-white/10 rounded-lg hover:border-[#3CFF01] hover:text-[#3CFF01] hover:bg-[#3CFF01]/5 hover:shadow-[0_0_15px_rgba(60,255,1,0.2)] transition-all duration-300 cursor-pointer">
-                    Iniciar Proyecto
-                </button>
-            </div>
-
-            <div class="flex md:hidden items-center gap-3">
-                <!-- Language Toggle Mobile Header -->
-                <button
-                    class="lang-toggle-btn-mobile flex items-center gap-1 px-2.5 py-1 text-xs font-mono font-bold text-gray-300 border border-white/10 rounded-lg bg-white/5 cursor-pointer"
-                    aria-label="Cambiar idioma"
-                >
-                    <span class="text-[#3CFF01]">🌐</span>
-                    <span class="current-lang-indicator">ES</span>
-                </button>
-
-                <button id="menu-toggle" aria-label="Abrir navegación principal" aria-expanded="false" class="text-white focus:outline-none z-50 relative group p-2">
-                    <div class="relative w-6 h-6 flex items-center justify-center overflow-hidden">
-                        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute transition-all duration-300 transform group-hover:text-[#3CFF01]">
-                            <line x1="3" y1="12" x2="21" y2="12"></line>
-                            <line x1="3" y1="6" x2="21" y2="6"></line>
-                            <line x1="3" y1="18" x2="21" y2="18"></line>
-                        </svg>
-                        <svg id="icon-close" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="absolute transition-all duration-300 transform opacity-0 rotate-90 scale-50 group-hover:text-[#3CFF01]">
-                            <line x1="18" y1="6" x2="6" y2="18"></line>
-                            <line x1="6" y1="6" x2="18" y2="18"></line>
-                        </svg>
-                    </div>
-                </button>
-            </div>
-
-        </div>
-    </nav>
-
-    <!-- Fullscreen Mobile Overlay (Placed at root to guarantee 100% viewport coverage) -->
-    <div id="mobile-menu" class="fixed inset-0 z-[49] bg-[#050505] w-full h-[100dvh] flex flex-col justify-between p-8 pt-28 pb-12 transition-all duration-300 opacity-0 pointer-events-none translate-y-[-10px] overflow-y-auto">
-
-        <!-- Ambient glow inside overlay -->
-        <div class="absolute top-10 right-0 w-[260px] h-[260px] bg-[#3CFF01]/10 rounded-full blur-[90px] pointer-events-none"></div>
-
-        <ul class="relative z-10 flex flex-col items-center gap-6 text-xl font-medium text-white my-auto">
-            {navLinks.map((link, index) => (
-                    <li class="mobile-link opacity-0 translate-y-4 transition-all duration-300 w-full text-center" style={`transition-delay: ${index * 60}ms`}>
-                        <a href={link.href} data-i18n={link.i18nKey} class="block py-2 hover:text-[#3CFF01] transition-colors duration-200 text-2xl font-bold tracking-tight">
-                            {link.name}
-                        </a>
-                    </li>
+        <ul class="hidden items-center gap-9 text-[0.95rem] font-medium text-white/70 md:flex">
+            {navLinks.map((link) => (
+                <li>
+                    <a href={link.href} data-nav class="nav-link relative py-2 transition-colors hover:text-white">{link.name}</a>
+                </li>
             ))}
         </ul>
 
-        <div class="relative z-10 mobile-link opacity-0 translate-y-4 transition-all duration-300 delay-300 flex flex-col gap-4 items-center w-full max-w-xs mx-auto">
-            <button data-open-contact-modal data-i18n="nav.cta" class="w-full py-3.5 text-base font-bold text-black bg-[#3CFF01] rounded-xl hover:bg-white transition-all shadow-[0_0_25px_rgba(60,255,1,0.35)] cursor-pointer text-center">
-                Iniciar Proyecto
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-contact-modal data-cta-location="nav" data-magnetic class="btn btn-lime btn-sm !hidden md:!inline-flex">
+                Cotizar proyecto
+            </button>
+
+            <button id="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="relative flex h-11 w-11 items-center justify-center bg-ink-3 md:hidden">
+                <span class="menu-bar absolute h-[2px] w-5 -translate-y-[4px] bg-white transition-transform duration-300"></span>
+                <span class="menu-bar absolute h-[2px] w-5 translate-y-[4px] bg-white transition-transform duration-300"></span>
             </button>
         </div>
-    </div>
+    </nav>
 </header>
 
+<!-- Menú móvil: póster lima a pantalla completa -->
+<div id="mobile-menu" class="mobile-menu fixed inset-0 z-40 flex flex-col justify-between bg-lime px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-28 text-ink md:hidden" hidden>
+    <ul class="space-y-1">
+        {navLinks.map((link) => (
+            <li class="line">
+                <a href={link.href} class="mobile-link display block py-1 text-[11.5vw]">{link.name}</a>
+            </li>
+        ))}
+    </ul>
+    <div class="mobile-link-foot">
+        <button type="button" data-open-contact-modal data-cta-location="nav-mobile" class="btn btn-ink w-full">Cotizar mi proyecto</button>
+        <p class="mt-5 text-center text-sm font-medium text-ink/70">Respondemos por WhatsApp</p>
+    </div>
+</div>
+
+<style>
+    .site-header { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+    .site-header.is-hidden { transform: translateY(-100%); }
+    .site-header.is-scrolled .header-bg {
+        background: rgb(7 9 10 / 0.78);
+        backdrop-filter: blur(18px) saturate(160%);
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+    /* El píxel de la marca señala la sección actual */
+    .nav-link::before { content: ""; position: absolute; left: -16px; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--color-lime); transform: scale(0) rotate(-90deg); transition: transform 0.5s var(--curva); }
+    .nav-link:hover::before, .nav-link.activa::before { transform: none; }
+    .nav-link.activa { color: var(--color-paper); }
+
+    :global(body.menu-open) .site-header .header-bg { background: transparent; backdrop-filter: none; border-color: transparent; }
+    :global(body.menu-open) .site-header :global(.logo) { color: var(--color-ink); --color-lime: var(--color-ink); }
+    :global(body.menu-open) #menu-toggle { background: var(--color-ink); }
+    :global(body.menu-open) .menu-bar:first-child { transform: rotate(45deg); }
+    :global(body.menu-open) .menu-bar:last-child { transform: rotate(-45deg); }
+</style>
+
 <script>
-    import { getCurrentLanguage, setLanguage } from '../../i18n/i18n';
+    import { gsap } from 'gsap';
+    import { prefersReducedMotion } from '../../scripts/motion';
 
     document.addEventListener('astro:page-load', () => {
-        const abortController = new AbortController();
-        const { signal } = abortController;
+        const header = document.getElementById('site-header');
+        const toggle = document.getElementById('menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+        if (!header || !toggle || !menu) return;
 
-        const navbar = document.getElementById('navbar');
-        const menuToggle = document.getElementById('menu-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const iconMenu = document.getElementById('icon-menu');
-        const iconClose = document.getElementById('icon-close');
-        const mobileLinks = document.querySelectorAll('.mobile-link a');
-        const langBtns = document.querySelectorAll('#lang-toggle-btn, .lang-toggle-btn-mobile');
+        const controller = new AbortController();
+        const { signal } = controller;
 
-        // Update indicators to current language
-        const updateLangIndicators = (lang: string) => {
-            document.querySelectorAll('.current-lang-indicator').forEach(el => {
-                el.textContent = lang.toUpperCase();
-            });
+        // Ocultar al bajar, mostrar al subir.
+        let lastY = window.scrollY;
+        const onScroll = () => {
+            const y = window.scrollY;
+            header.classList.toggle('is-scrolled', y > 24);
+            const goingDown = y > lastY && y > 200;
+            if (!document.body.classList.contains('menu-open')) header.classList.toggle('is-hidden', goingDown);
+            lastY = y;
         };
+        window.addEventListener('scroll', onScroll, { passive: true, signal });
+        onScroll();
 
-        updateLangIndicators(getCurrentLanguage());
+        // Sección activa
+        const enlaces = Array.from(header.querySelectorAll<HTMLAnchorElement>('[data-nav]'));
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+            const a = enlaces.find((x) => x.hash === `#${e.target.id}`);
+            a?.classList.toggle('activa', e.isIntersecting);
+            if (e.isIntersecting) a?.setAttribute('aria-current', 'true'); else a?.removeAttribute('aria-current');
+        }), { rootMargin: '-50% 0px -50% 0px' });
+        enlaces.forEach((a) => { const t = a.hash && document.querySelector(a.hash); if (t) io.observe(t); });
+        signal.addEventListener('abort', () => io.disconnect());
 
-        langBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const current = getCurrentLanguage();
-                const next = current === 'es' ? 'en' : 'es';
-                setLanguage(next);
-                updateLangIndicators(next);
-            }, { signal });
-        });
+        const links = menu.querySelectorAll('.mobile-link');
+        const foot = menu.querySelector('.mobile-link-foot');
 
-        if (!navbar || !menuToggle || !mobileMenu) return;
-
-        const updateNavbarStyle = () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('bg-black/40', 'backdrop-blur-2xl', 'border-b', 'border-white/10', 'shadow-[inset_0_-1px_1px_rgba(255,255,255,0.1)]');
-                navbar.classList.remove('bg-transparent', 'border-transparent');
-            } else {
-                if (!mobileMenu.classList.contains('active')) {
-                    navbar.classList.add('bg-transparent', 'border-transparent');
-                    navbar.classList.remove('bg-black/40', 'backdrop-blur-2xl', 'border-b', 'border-white/10', 'shadow-[inset_0_-1px_1px_rgba(255,255,255,0.1)]');
-                }
-            }
-        };
-
-        window.addEventListener('scroll', updateNavbarStyle, { signal });
-        updateNavbarStyle();
-
-        function openMenu() {
-            if (!mobileMenu || !navbar || !menuToggle) return;
-            mobileMenu.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
-            mobileMenu.classList.add('opacity-100', 'pointer-events-auto', 'translate-y-0', 'active');
+        const open = () => {
+            menu.hidden = false;
+            document.body.classList.add('menu-open');
             document.body.style.overflow = 'hidden';
-
-            iconMenu?.classList.add('opacity-0', '-rotate-90', 'scale-50');
-            iconClose?.classList.remove('opacity-0', 'rotate-90', 'scale-50');
-
-            document.querySelectorAll('.mobile-link').forEach(el => {
-                el.classList.remove('opacity-0', 'translate-y-4');
-            });
-
-            navbar.classList.add('bg-black');
-            menuToggle.setAttribute('aria-expanded', 'true');
-        }
-
-        function closeMenu() {
-            if (!mobileMenu || !navbar || !menuToggle) return;
-            mobileMenu.classList.add('opacity-0', 'pointer-events-none', 'translate-y-[-20px]');
-            mobileMenu.classList.remove('opacity-100', 'pointer-events-auto', 'translate-y-0', 'active');
-            document.body.style.overflow = '';
-
-            iconMenu?.classList.remove('opacity-0', '-rotate-90', 'scale-50');
-            iconClose?.classList.add('opacity-0', 'rotate-90', 'scale-50');
-
-            document.querySelectorAll('.mobile-link').forEach(el => {
-                el.classList.add('opacity-0', 'translate-y-4');
-            });
-
-            navbar.classList.remove('bg-black');
-            menuToggle.setAttribute('aria-expanded', 'false');
-            updateNavbarStyle();
-        }
-
-        menuToggle.addEventListener('click', () => {
-            const isOpen = mobileMenu.classList.contains('pointer-events-auto');
-            if (isOpen) {
-                closeMenu();
-            } else {
-                openMenu();
+            window.softifyLenis?.stop();
+            toggle.setAttribute('aria-expanded', 'true');
+            toggle.setAttribute('aria-label', 'Cerrar menú');
+            if (!prefersReducedMotion()) {
+                gsap.fromTo(menu, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.7, ease: 'expo.inOut' });
+                gsap.fromTo(links, { yPercent: 110 }, { yPercent: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06, delay: 0.3 });
+                gsap.fromTo(foot, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, delay: 0.55 });
             }
-        }, { signal });
+        };
 
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                closeMenu();
-            }, { signal });
-        });
+        const close = () => {
+            document.body.classList.remove('menu-open');
+            document.body.style.overflow = '';
+            window.softifyLenis?.start();
+            toggle.setAttribute('aria-expanded', 'false');
+            toggle.setAttribute('aria-label', 'Abrir menú');
+            if (prefersReducedMotion()) { menu.hidden = true; return; }
+            gsap.to(menu, { clipPath: 'inset(0 0 100% 0)', duration: 0.55, ease: 'expo.inOut', onComplete: () => { menu.hidden = true; } });
+        };
 
-        mobileMenu.querySelectorAll('button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                closeMenu();
-            }, { signal });
-        });
+        toggle.addEventListener('click', () => (menu.hidden ? open() : close()), { signal });
+        menu.querySelectorAll('a, button').forEach((el) => el.addEventListener('click', close, { signal }));
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) close(); }, { signal });
 
-        document.addEventListener('astro:before-swap', () => {
-            abortController.abort();
-        }, { once: true });
+        document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
     });
 </script>

@@ -1,142 +1,50 @@
 ---
 // src/pages/project/[id].astro
 import Layout from '../../layouts/Layout.astro';
-import { Image } from 'astro:assets';
+import Navbar from '../../components/common/Navbar.astro';
+import Footer from '../../components/landing/Footer.astro';
+import DeviceScreen from '../../components/ui/DeviceScreen.astro';
 import { projects } from '../../data/projects';
 
 export async function getStaticPaths() {
-    return projects.map((project) => ({
-        params: { id: project.id },
-        props: { project },
-    }));
+    return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
 }
-
-const { project } = Astro.props;
+const { project: p } = Astro.props;
+const sig = projects[(projects.indexOf(projects.find((x) => x.id === p.id)!) + 1) % projects.length];
 ---
 
-<Layout title={`${project.title} | Softify Case Study`} description={project.description} image={project.image}>
-
-    <main class="bg-[#050505] min-h-screen pb-20 selection:bg-[#3CFF01] selection:text-black">
-
-        <div class="fixed top-0 left-0 w-full z-50 p-6 mix-blend-difference pointer-events-none">
-            <a href="/#portafolio" class="inline-flex items-center gap-2 text-white font-mono text-sm hover:underline decoration-[#3CFF01] underline-offset-4 transition-all pointer-events-auto">
-                ← Volver al Portafolio
-            </a>
+<Layout title={`${p.title} | Softify`} description={p.description}>
+    <Navbar />
+    <main class="caso">
+        <div class="ancho">
+            <a class="volver" href="/#proyectos">← Volver a los proyectos</a>
+            <h1 class="display">{p.title}</h1>
+            <p class="meta">{p.category}{p.isExample ? <em>Demo con datos de ejemplo</em> : <span>, {p.year}</span>}</p>
+            <p class="lead">{p.description}</p>
+            <div class="marco vista" data-reveal><div class="pant"><DeviceScreen project={p} size="desktop" /></div></div>
+            <div class="dos">
+                <section><h2 class="titulo" data-titulo>El problema</h2><p data-reveal>{p.problem}</p></section>
+                <section><h2 class="titulo" data-titulo>La solución</h2><p data-reveal>{p.solution}</p></section>
+            </div>
+            <h2 class="titulo" data-titulo>Qué incluye</h2>
+            <ul class="inc">{p.features.map((f) => <li data-reveal><b>{f.title}</b><span>{f.desc}</span></li>)}</ul>
+            <div class="fin">
+                <p class="display">¿Necesitas algo así?</p>
+                <div><button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="proyecto">Cotizar mi proyecto</button><a class="btn" href={`/project/${sig.id}`}>Ver {sig.title}</a></div>
+            </div>
         </div>
-
-        <section class="pt-32 pb-16 px-6 max-w-7xl mx-auto">
-            <div class="border-b border-white/10 pb-12">
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-8">
-
-                    <h1 transition:name={`title-${project.id}`} class="text-5xl md:text-8xl font-bold text-white tracking-tight leading-none">
-                        {project.title}
-                    </h1>
-
-                    <div class="flex flex-col items-start md:items-end gap-1 font-mono text-sm text-gray-400">
-                        <p><span class="text-[#3CFF01]">Client:</span> {project.client || 'Confidential'}</p>
-                        <p><span class="text-[#3CFF01]">Year:</span> {project.year || '2024'}</p>
-                        <p><span class="text-[#3CFF01]">Service:</span> {project.category}</p>
-                    </div>
-                </div>
-
-                <p class="text-xl md:text-2xl text-gray-300 max-w-3xl leading-relaxed">
-                    {project.description}
-                </p>
-            </div>
-        </section>
-
-        <section class="px-6 max-w-7xl mx-auto mb-24">
-            <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-[#111] border border-white/10 shadow-[0_0_50px_-20px_rgba(60,255,1,0.1)]">
-                <Image
-                        src={project.image}
-                        alt={project.title}
-                        width={1200}
-                        height={800}
-                        transition:name={`image-${project.id}`}
-                        class="w-full h-full object-cover opacity-90 hover:opacity-100 hover:scale-105 transition-all duration-1000"
-                />
-            </div>
-        </section>
-
-        <section class="px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-16 mb-32">
-
-            <div class="lg:col-span-2 space-y-20">
-
-                <div>
-                    <h3 class="font-mono text-[#3CFF01] text-xs uppercase tracking-widest mb-4">01. The Challenge</h3>
-                    <h4 class="text-3xl font-bold text-white mb-6">Punto de Fricción</h4>
-                    <p class="text-gray-400 text-lg leading-relaxed border-l-2 border-white/10 pl-6">
-                        {project.problem || "Definición del desafío técnico."}
-                    </p>
-                </div>
-
-                <div>
-                    <h3 class="font-mono text-[#3CFF01] text-xs uppercase tracking-widest mb-4">02. The Solution</h3>
-                    <h4 class="text-3xl font-bold text-white mb-6">Arquitectura e Ingeniería</h4>
-                    <p class="text-gray-400 text-lg leading-relaxed">
-                        {project.solution || "Descripción de la solución implementada."}
-                    </p>
-                </div>
-
-                <div>
-                    <h3 class="font-mono text-[#3CFF01] text-xs uppercase tracking-widest mb-8">03. Key Features</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10">
-                        {project.features ? project.features.map((feature) => (
-                                <div class="group">
-                                    <div class="w-8 h-px bg-white/20 mb-4 group-hover:bg-[#3CFF01] transition-colors"></div>
-                                    <h5 class="text-white font-bold mb-2 text-lg">{feature.title}</h5>
-                                    <p class="text-sm text-gray-500 leading-relaxed">{feature.desc}</p>
-                                </div>
-                        )) : <p class="text-gray-500">Datos confidenciales.</p>}
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="lg:col-span-1 space-y-16">
-
-                <div>
-                    <h4 class="text-white font-bold mb-6 border-b border-white/10 pb-2">Tech Stack</h4>
-                    <div class="flex flex-wrap gap-2">
-                        {project.tags.map(tag => (
-                                <span class="px-3 py-1.5 border border-white/10 bg-white/5 rounded text-xs text-gray-300 font-mono hover:border-[#3CFF01]/50 hover:text-[#3CFF01] transition-colors cursor-default">
-                                {tag}
-                            </span>
-                        ))}
-                    </div>
-                </div>
-
-                {project.testimonial && (
-                        <div class="relative pl-6 border-l border-[#3CFF01]">
-                            <p class="text-gray-300 italic mb-6 text-lg leading-relaxed">"{project.testimonial.quote}"</p>
-                            <div class="flex items-center gap-3">
-                                <div class="w-10 h-10 bg-[#3CFF01]/10 rounded-full flex items-center justify-center text-[#3CFF01] font-bold text-sm border border-[#3CFF01]/20">
-                                    {project.testimonial.author.charAt(0)}
-                                </div>
-                                <div>
-                                    <p class="text-white text-sm font-bold">{project.testimonial.author}</p>
-                                    <p class="text-xs text-gray-500 font-mono">{project.testimonial.role}</p>
-                                </div>
-                            </div>
-                        </div>
-                )}
-
-            </div>
-        </section>
-
-        <section class="px-6 max-w-4xl mx-auto text-center border-t border-white/10 pt-20">
-            <h2 class="text-3xl md:text-5xl font-bold text-white mb-8">
-                Construyamos el siguiente.
-            </h2>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#contacto" class="px-8 py-3 bg-[#3CFF01] text-black font-bold rounded hover:bg-white transition-colors shadow-[0_0_20px_rgba(60,255,1,0.3)] hover:shadow-[0_0_30px_rgba(60,255,1,0.5)]">
-                    Iniciar Proyecto
-                </a>
-                <a href="/#portafolio" class="px-8 py-3 border border-white/20 text-white rounded hover:border-white transition-colors">
-                    Ver otro caso
-                </a>
-            </div>
-        </section>
-
     </main>
+    <Footer />
 </Layout>
+
+<style>
+    .caso { padding: 8rem 0 5rem; background: radial-gradient(60rem 40rem at 80% 12rem, rgb(204 255 0 / 0.13), transparent); overflow-x: clip; }
+    .volver { display: inline-block; padding: 0.6rem 0; color: var(--color-niebla); } .volver:hover { color: var(--color-lime); }
+    h1 { font-size: clamp(2.3rem, 9vw, 8.5rem); margin: 1.4rem 0 1rem; } .meta { font-size: 1.15rem; } .meta em { margin-left: 1rem; font: 400 0.9rem var(--font-mono); border: 1.5px solid var(--color-acero); padding: 0.25rem 0.7rem; white-space: nowrap; }
+    .lead { max-width: 42rem; margin-top: 1.6rem; }
+    .vista { padding: clamp(14px, 2.4vw, 34px); margin: 4rem 0 6rem; } .pant { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    h2 { font-size: clamp(1.8rem, 3.4vw, 3.2rem); } .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; margin-bottom: 6rem; } .dos p { margin-top: 1.2rem; font-size: 1.2rem; line-height: 1.55; color: var(--color-niebla); }
+    .inc { margin-top: 2rem; border-top: 1.5px solid var(--color-acero); } .inc li { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.4rem 2rem; padding: 1.5rem 0; border-bottom: 1.5px solid var(--color-ink-3); font-size: 1.15rem; } .inc span { color: var(--color-niebla); }
+    .fin { margin-top: 8rem; } .fin p { font-size: clamp(2rem, 5.6vw, 5rem); } .fin div { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
+    @media (max-width: 899px) { .dos, .inc li { grid-template-columns: minmax(0, 1fr); } .meta em { display: inline-block; margin: 0.8rem 0 0; } }
+</style>

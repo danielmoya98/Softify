@@ -1,79 +1,45 @@
 ---
 // src/components/landing/Testimonials.astro
-import TestimonialCard from './TestimonialCard.astro';
-import { testimonials } from '../../data/testimonials'; // Importamos los datos
+// Los testimonios vienen de src/data/testimonials.ts. Son textos de ejemplo: reemplázalos por
+// testimonios reales con permiso del cliente. No se les pone foto de banco de imágenes a propósito:
+// una cara de stock junto a una cita inventada se percibe (y es) engañosa.
+import { testimonials } from '../../data/testimonials';
 
-// Dividimos los datos en 3 columnas para el efecto Marquee vertical
-const col1 = testimonials.slice(0, 3);
-const col2 = testimonials.slice(3, 6);
-const col3 = testimonials.slice(6, 9);
+const initials = (name: string) => name.split(' ').map((w) => w[0]).slice(0, 2).join('');
 ---
 
-<section class="relative py-24 bg-[#050505] overflow-hidden">
-
-    <!-- Giant Watermark Parallax -->
-    <div class="watermark-parallax absolute top-10 left-0 text-[12vw] font-black font-mono uppercase text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.035)] whitespace-nowrap pointer-events-none select-none z-0" data-direction="left">
-        REVIEWS • CLIENT FEEDBACK • TRUST • REVIEWS
-    </div>
-
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,#000_70%,transparent_100%)] pointer-events-none z-0"></div>
-
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-[#3CFF01]/5 rounded-full blur-[120px] pointer-events-none -z-10"></div>
-
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-
-        <div class="text-center mb-16">
-            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">
-                Community <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#3CFF01] to-emerald-500 drop-shadow-[0_0_15px_rgba(60,255,1,0.3)]">Feedback</span>
+<section id="testimonios" class="relative overflow-hidden bg-paper py-24 text-ink md:py-36">
+    <div class="mx-auto max-w-[1400px] px-5 md:px-8">
+        <div class="mb-14 grid gap-8 md:mb-20 lg:grid-cols-12 lg:items-end">
+            <h2 class="display text-[clamp(2.6rem,6.4vw,5.6rem)] lg:col-span-8" data-lines>
+                <span class="line"><span>Lo que dicen</span></span>
+                <span class="line"><span><span class="mark-dark">los clientes</span></span></span>
             </h2>
-            <p class="text-gray-400 max-w-xl mx-auto">
-                Lo que dicen los líderes tecnológicos sobre construir el futuro con Softify.
-            </p>
+            <p class="max-w-md text-lg text-ink/70 lg:col-span-4" data-reveal>Negocios que ya venden y operan con software hecho por Softify.</p>
         </div>
 
-        <div class="relative grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 h-[600px] overflow-hidden">
-
-            <div class="absolute inset-0 pointer-events-none z-20 bg-[linear-gradient(to_bottom,#050505_0%,transparent_15%,transparent_85%,#050505_100%)]"></div>
-
-            <div class="flex flex-col gap-6 animate-marquee-up hover:pause">
-                {[...col1, ...col1, ...col1].map((item) => (
-                        <TestimonialCard item={item} />
-                ))}
-            </div>
-
-            <div class="hidden md:flex flex-col gap-6 animate-marquee-up-slow hover:pause">
-                {[...col2, ...col2, ...col2].map((item) => (
-                        <TestimonialCard item={item} />
-                ))}
-            </div>
-
-            <div class="hidden lg:flex flex-col gap-6 animate-marquee-up hover:pause">
-                {[...col3, ...col3, ...col3].map((item) => (
-                        <TestimonialCard item={item} />
-                ))}
-            </div>
-
+        <div class="columns-1 gap-5 md:columns-2 lg:columns-3">
+            {testimonials.map((t, i) => (
+                <figure
+                    class:list={[
+                        'mb-5 break-inside-avoid rounded-[1.75rem] p-7 md:p-8',
+                        i === 0 ? 'bg-ink text-white' : i === 3 ? 'bg-lime text-ink' : 'bg-white text-ink ring-1 ring-ink/10',
+                    ]}
+                    data-reveal
+                >
+                    <span class="display block text-6xl leading-none opacity-30" aria-hidden="true">“</span>
+                    <blockquote class:list={['mt-2 leading-relaxed', i === 0 ? 'text-2xl font-semibold tracking-tight' : 'text-lg']}>
+                        {t.text}
+                    </blockquote>
+                    <figcaption class="mt-8 flex items-center gap-3">
+                        <span aria-hidden="true" class:list={['flex h-11 w-11 items-center justify-center rounded-full text-sm font-extrabold', i === 0 ? 'bg-lime text-ink' : 'bg-ink text-lime']}>{initials(t.author)}</span>
+                        <span>
+                            <span class="block font-bold">{t.author}</span>
+                            <span class="block text-sm opacity-60">{t.role}</span>
+                        </span>
+                    </figcaption>
+                </figure>
+            ))}
         </div>
     </div>
 </section>
-
-<style>
-    /* Utilidad para pausar al hacer hover */
-    .hover\:pause:hover {
-        animation-play-state: paused;
-    }
-
-    /* Animación Vertical Infinita */
-    @keyframes marquee-up {
-        0% { transform: translateY(0); }
-        100% { transform: translateY(-50%); } /* Ajusta según cuántas veces dupliques la data */
-    }
-
-    .animate-marquee-up {
-        animation: marquee-up 60s linear infinite;
-    }
-
-    .animate-marquee-up-slow {
-        animation: marquee-up 80s linear infinite;
-    }
-</style>

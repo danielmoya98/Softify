@@ -1,0 +1,62 @@
+---
+// 7. Precios y preguntas. Los montos se editan en src/config/site.ts (precios[].desde).
+import { precios } from '../../config/site';
+const faqs = [
+    { q: '¿Cuánto tarda?', a: 'Desde que empezamos a desarrollar, ves avances funcionando cada 2 semanas. Un bot o una integración de cobros es más corto; un sistema completo suele tener su primera versión en menos de 3 meses. El plazo exacto va en la cotización.' },
+    { q: '¿Y si el bot se equivoca?', a: 'Puede pasar, por eso le ponemos límites: responde con la información que tú apruebas y, si no está seguro o el caso es especial, pasa el chat a una persona de tu equipo.' },
+    { q: '¿Hay pagos mensuales?', a: 'Un bot usa servicios que cobran por uso, como WhatsApp, la IA y el servidor. Te detallamos ese costo en la cotización, antes de empezar.' },
+    { q: '¿Qué necesito para empezar?', a: 'Tener claro qué problema quieres resolver. Nosotros te ayudamos a definir el alcance y qué conviene construir primero.' },
+    { q: '¿El código es mío?', a: 'Sí. Tienes acceso al repositorio desde el primer día y, al terminar, el código y la infraestructura quedan a tu nombre.' },
+    { q: '¿Qué pasa después del lanzamiento?', a: 'Seguimos contigo: monitoreo, actualizaciones de seguridad y mejoras, con un plan de mantenimiento.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<section id="precios" data-escena="precios" class="prec">
+    <div class="ancho">
+        <h2 class="display t-xl" data-titulo>¿Cuánto cuesta?</h2>
+        <p class="lead" data-reveal>Depende del alcance. El precio final va por escrito antes de empezar.</p>
+        <ul class="tabla">
+            {precios.map((p) => (
+                <li data-reveal>
+                    <button type="button" data-open-contact-modal data-service-preset={p.preset} data-cta-location="precios">
+                        <span class="s titulo">{p.servicio}</span>
+                        <span class="i">{p.incluye}</span>
+                        <span class="d">{p.desde ? <>desde <b class="display">{p.desde.toLocaleString('de-DE')}</b> Bs</> : 'Según alcance'}</span>
+                        <span class="c">Cotizar</span>
+                    </button>
+                </li>
+            ))}
+        </ul>
+
+        <div class="faq" id="faq">
+            <h2 class="titulo t-lg" data-titulo>Lo que nos preguntan antes de empezar</h2>
+            <div>
+                {faqs.map((f) => (
+                    <details data-reveal>
+                        <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+                        <p>{f.a}</p>
+                    </details>
+                ))}
+            </div>
+        </div>
+    </div>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+    .prec { position: relative; padding: 2rem 0 clamp(7rem, 16vh, 12rem); }
+    .lead { margin-top: 1.4rem; }
+    .tabla { margin-top: clamp(3rem, 7vh, 5rem); border-top: 1.5px solid var(--color-acero); }
+    .tabla li { border-bottom: 1.5px solid var(--color-ink-3); }
+    .tabla button { position: relative; isolation: isolate; width: 100%; display: grid; grid-template-columns: 1.1fr 1.3fr 0.8fr auto; gap: 2rem; align-items: center; padding: 1.9rem 0; text-align: left; cursor: pointer; transition: padding 0.5s var(--curva), color 0.3s; }
+    .tabla button::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-lime); transform: scaleY(0); transform-origin: 50% 100%; transition: transform 0.5s var(--curva); }
+    .s { font-size: clamp(1.5rem, 2.5vw, 2.4rem); } .i { color: var(--color-niebla); transition: color 0.3s; } .d { font-size: 1.15rem; } .d b { font-size: 1.9rem; font-weight: 400; } .c { font-weight: 640; color: var(--color-lime); transition: color 0.3s; }
+    @media (hover: hover) { .tabla button:hover { color: var(--color-ink); padding-inline: 1.6rem; } .tabla button:hover::before { transform: none; } .tabla button:hover :is(.i, .c) { color: var(--color-ink); } }
+    .faq { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3rem 6rem; margin-top: clamp(7rem, 18vh, 12rem); align-items: start; scroll-margin-top: 6rem; } .faq > h2 { position: sticky; top: 7rem; }
+    details { border-bottom: 1.5px solid var(--color-ink-3); interpolate-size: allow-keywords; } details:first-child { border-top: 1.5px solid var(--color-acero); }
+    summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.5rem 0; font-size: clamp(1.15rem, 1.5vw, 1.4rem); font-weight: 600; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; }
+    summary i { flex: none; width: 14px; height: 14px; background: var(--color-acero); transition: background-color 0.3s, transform 0.5s var(--curva); } details[open] summary i { background: var(--color-lime); transform: rotate(45deg); } summary:hover i { background: var(--color-lime); }
+    details p { padding-bottom: 1.6rem; max-width: 60ch; color: var(--color-niebla); font-size: 1.1rem; line-height: 1.55; }
+    details::details-content { height: 0; overflow: clip; transition: height 0.45s var(--curva), content-visibility 0.45s allow-discrete; } details[open]::details-content { height: auto; }
+    @media (max-width: 899px) { .tabla button { grid-template-columns: 1fr auto; gap: 0.5rem 1rem; padding: 1.4rem 0; } .i { grid-column: 1 / -1; grid-row: 2; } .c { grid-row: 1; grid-column: 2; } .d { grid-column: 1 / -1; } .faq { grid-template-columns: minmax(0, 1fr); } .faq > h2 { position: static; } }
+</style>

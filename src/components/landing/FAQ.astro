@@ -1,33 +1,77 @@
 ---
+// src/components/landing/FAQ.astro
 const faqs = [
-    { q: "¿Qué metodologías de trabajo utilizan?", a: "Trabajamos bajo metodología Agile/Scrum con sprints de 2 semanas, entregando avances funcionales continuos." },
-    { q: "¿Hacen desarrollo de MVP para startups?", a: "Sí, nos especializamos en lanzar MVPs robustos en menos de 3 meses enfocados en escalabilidad futura." },
-    { q: "¿Ofrecen soporte post-lanzamiento?", a: "Absolutamente. Ofrecemos planes de mantenimiento, monitoreo de servidores y actualizaciones de seguridad." },
+    {
+        q: '¿Cuánto cuesta un proyecto?',
+        a: 'Depende del alcance: un bot de WhatsApp con IA no lleva el mismo trabajo que un sistema POS con facturación. Completa el cotizador (tres pasos, menos de un minuto) y te respondemos con preguntas concretas y una cotización detallada antes de empezar.',
+    },
+    {
+        q: '¿Cuánto tardan en entregarlo?',
+        a: 'Trabajamos en sprints de 2 semanas y en cada uno ves avances funcionando. Un MVP suele estar listo en menos de 3 meses; proyectos más acotados, como un bot o una integración de cobros, toman menos.',
+    },
+    {
+        q: '¿Pueden integrar cobros con QR y facturación en línea?',
+        a: 'Sí. Integramos cobros con QR para que tus clientes paguen desde la app de su banco y los pagos se concilien solos, y conectamos tu sistema de ventas con la facturación electrónica.',
+    },
+    {
+        q: '¿El código es mío?',
+        a: 'Sí. Tienes acceso al repositorio desde el primer día y, al terminar, el código y la infraestructura quedan a tu nombre.',
+    },
+    {
+        q: '¿Qué necesito para empezar?',
+        a: 'Solo tener claro qué problema quieres resolver. Nosotros te ayudamos a definir el alcance, la tecnología y qué conviene construir primero.',
+    },
+    {
+        q: '¿Ofrecen soporte después del lanzamiento?',
+        a: 'Sí. Tenemos planes de mantenimiento con monitoreo, actualizaciones de seguridad y mejoras continuas.',
+    },
 ];
+
+const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
 ---
 
-<section class="relative py-24 max-w-4xl mx-auto px-6 overflow-hidden">
-    <!-- Giant Watermark Parallax -->
-    <div class="watermark-parallax absolute top-10 left-0 text-[12vw] font-black font-mono uppercase text-transparent [-webkit-text-stroke:1px_rgba(255,255,255,0.035)] whitespace-nowrap pointer-events-none select-none z-0" data-direction="right">
-        QUESTIONS • KNOWLEDGE BASE • ANSWERS • QUESTIONS
-    </div>
-    <div class="relative z-10">
-        <h2 class="text-3xl md:text-5xl font-bold text-white mb-12 text-center">Preguntas Frecuentes</h2>
+<section id="faq" class="relative bg-ink py-24 md:py-36">
+    <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-8 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-5">
+            <h2 class="display text-[clamp(2.6rem,6vw,5rem)]" data-lines>
+                <span class="line"><span>Preguntas</span></span>
+                <span class="line"><span><span class="mark">frecuentes</span></span></span>
+            </h2>
+            <p class="mt-8 max-w-sm text-lg text-white/65" data-reveal>
+                ¿No está tu pregunta?
+                <button type="button" data-open-contact-modal data-cta-location="faq" class="font-semibold text-white underline decoration-lime underline-offset-4 cursor-pointer">Escríbenos</button>
+                y te responde un ingeniero.
+            </p>
+        </div>
 
-    <div class="space-y-4">
-        {faqs.map((faq) => (
-                <details class="group glass-card-premium glass-noise open:border-[#3CFF01] transition-all duration-300">
-                    <summary class="flex justify-between items-center cursor-pointer p-6 font-semibold text-white group-hover:text-[#3CFF01] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3CFF01] rounded-2xl">
-                        <span>{faq.q}</span>
-                        <svg aria-hidden="true" class="w-5 h-5 text-[#3CFF01] shrink-0 transition-transform duration-300 group-open:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                        </svg>
+        <div class="border-t border-white/15 lg:col-span-7">
+            {faqs.map((faq) => (
+                <details class="faq group border-b border-white/15" data-reveal>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-7 text-xl font-bold tracking-tight md:text-2xl [&::-webkit-details-marker]:hidden">
+                        <span class="transition-colors group-hover:text-lime">{faq.q}</span>
+                        <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/10 transition-all duration-500 group-open:rotate-45 group-open:bg-lime group-open:text-ink">
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                        </span>
                     </summary>
-                    <div class="px-6 pb-6 text-gray-400 leading-relaxed border-t border-white/5 pt-4">
-                        {faq.a}
+                    <div class="faq-body grid">
+                        <p class="max-w-2xl overflow-hidden pb-7 text-lg leading-relaxed text-white/65">{faq.a}</p>
                     </div>
                 </details>
-        ))}
+            ))}
+        </div>
     </div>
-    </div>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </section>
+
+<style>
+    @supports (interpolate-size: allow-keywords) {
+        .faq { interpolate-size: allow-keywords; }
+        .faq::details-content { height: 0; overflow: hidden; transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1), content-visibility 0.5s allow-discrete; }
+        .faq[open]::details-content { height: auto; }
+    }
+</style>

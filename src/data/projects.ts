@@ -1,19 +1,29 @@
 // src/data/projects.ts
+// Proyectos que se muestran en la vitrina con mockups (laptop, tablet y celular).
+//
+// Biblioverso es un proyecto real de Softify. Los demás son EJEMPLOS pensados para el
+// mercado boliviano: reemplázalos por tus proyectos reales.
+//
+// Para usar capturas reales en los mockups, agrega `screens` con rutas a imágenes en /public:
+//   screens: { desktop: '/proyectos/biblioverso-desktop.webp', tablet: '...', mobile: '...' }
+// Tamaños recomendados: desktop 1440×900, tablet 1024×768, mobile 390×844.
+// Sin `screens`, el mockup dibuja una interfaz animada a partir de `ui`.
 
-export interface ProjectMetric {
-    value: string;
-    label: string;
-}
+export interface ProjectMetric { value: string; label: string; }
+export interface ProjectFeature { title: string; desc: string; }
+export interface ProjectTestimonial { quote: string; author: string; role: string; }
 
-export interface ProjectFeature {
-    title: string;
-    desc: string;
-}
-
-export interface ProjectTestimonial {
-    quote: string;
-    author: string;
-    role: string;
+export interface ProjectUI {
+    /** Qué dibuja la pantalla del celular */
+    mobile: 'chat' | 'list';
+    appName: string;
+    kpis: { label: string; value: string }[];
+    /** 12 valores entre 0 y 100 para el gráfico de barras */
+    bars: number[];
+    chartLabel: string;
+    rows: { label: string; value: string; tag?: string }[];
+    nav: string[];
+    chat?: { from: 'in' | 'out'; text: string }[];
 }
 
 export interface Project {
@@ -31,156 +41,201 @@ export interface Project {
     solution: string;
     features: ProjectFeature[];
     testimonial?: ProjectTestimonial;
+    /** Color de acento del proyecto en la vitrina */
+    accent: string;
+    /** Color del texto sobre el acento */
+    accentInk: string;
+    ui: ProjectUI;
+    screens?: { desktop?: string; tablet?: string; mobile?: string };
+    isExample?: boolean;
 }
+
+const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?q=80&w=1600&auto=format&fit=crop`;
 
 export const projects: Project[] = [
     {
-        id: "fintech-dashboard",
-        title: "Fintech Banking Core",
-        category: "Banking & Finance",
-        client: "NeoBank Corp",
-        year: "2024",
-        metricBadge: "Latencia <50ms • $5M+ Procesados",
-        description: "Plataforma de gestión de activos de alta velocidad procesando más de $5M USD diarios con latencia cero.",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=2070&auto=format&fit=crop",
-        tags: ["React 19", "Golang", "AWS Serverless", "gRPC", "WebSockets"],
+        id: 'biblioverso',
+        title: 'Biblioverso',
+        category: 'Biblioteca digital',
+        client: 'Biblioverso',
+        year: '2025',
+        metricBadge: '12.873 libros · préstamos y reservas en línea',
+        description: 'Plataforma para administrar una biblioteca completa: catálogo, clientes, préstamos, reservas y avisos automáticos.',
+        image: unsplash('1522202176988-66273c2fd55f'),
+        tags: ['Dashboard', 'Gestión de clientes', 'Préstamos', 'Notificaciones'],
         metricsGrid: [
-            { value: "< 50ms", label: "Latencia de Respuesta (Antes 4s)" },
-            { value: "$5M+", label: "Procesamiento Diario Garantizado" },
-            { value: "99.99%", label: "Disponibilidad SLA de Servidores" }
+            { value: '12.873', label: 'Libros en catálogo' },
+            { value: '342', label: 'Préstamos activos' },
+            { value: '97', label: 'Reservas por mes' },
         ],
-        problem: "El cliente operaba con hojas de cálculo descentralizadas y una latencia de 4 segundos en la generación de reportes, lo que ocasionaba pérdidas operativas del 12% anual y riesgos críticos de compliance.",
-        solution: "Diseñamos una arquitectura basada en eventos (Event-Driven) con Go y gRPC para reducir la latencia a <50ms. Integramos un dashboard en React con WebSockets para visualización de activos en tiempo real.",
+        problem: 'El control de libros, préstamos y reservas se llevaba en planillas. Era difícil saber qué estaba disponible, quién debía devolver qué y cuándo.',
+        solution: 'Construimos un panel central con el estado del stock en tiempo real, la ficha de cada cliente, el flujo completo de préstamos y reservas, y avisos automáticos de devolución.',
         features: [
-            { title: "Real-time Sockets", desc: "Actualización de activos cada 100ms vía WSS." },
-            { title: "Role-Based Access", desc: "Sistema RBAC granular para traders y auditores." },
-            { title: "Automated Reporting", desc: "Generación batch de PDFs regulatorios cada cierre de mercado." },
-            { title: "Dark/Light Mode", desc: "Interfaz adaptativa para reducir fatiga visual en traders." }
+            { title: 'Dashboard', desc: 'Métricas del día: libros en préstamo, reservas y devoluciones pendientes.' },
+            { title: 'Gestión de clientes', desc: 'Historial de cada lector, sus préstamos y su estado.' },
+            { title: 'Préstamos y reservas', desc: 'Todo el ciclo del libro, de la reserva a la devolución.' },
+            { title: 'Notificaciones', desc: 'Avisos sobre stock y fechas de devolución.' },
         ],
-        testimonial: {
-            quote: "La latencia bajó de 4s a 50ms. Softify no solo escribió código, redefinieron nuestra infraestructura financiera.",
-            author: "Carlos M.",
-            role: "CTO @ NeoBank"
-        }
+        accent: '#f6b800',
+        accentInk: '#0a0a0a',
+        ui: {
+            mobile: 'list',
+            appName: 'Biblioverso',
+            nav: ['Dashboard', 'Clientes', 'Libros', 'Préstamos', 'Reservas', 'Reportes'],
+            kpis: [
+                { label: 'Libros en catálogo', value: '12.873' },
+                { label: 'Préstamos activos', value: '342' },
+                { label: 'Reservas del mes', value: '97' },
+            ],
+            bars: [30, 95, 55, 72, 60, 48, 66, 82, 70, 58, 76, 88],
+            chartLabel: 'Reservas mensuales',
+            rows: [
+                { label: 'Cien años de soledad', value: 'Devuelve hoy', tag: 'Préstamo' },
+                { label: 'Raza de bronce', value: '3 en espera', tag: 'Reserva' },
+                { label: 'Juan de la Rosa', value: 'Disponible', tag: 'Stock' },
+                { label: 'El principito', value: 'Vence mañana', tag: 'Préstamo' },
+            ],
+        },
     },
-
     {
-        id: "ecommerce-ai",
-        title: "ShopAI Retail Engine",
-        category: "Mobile & AI",
-        client: "FashionNova Ltd",
-        year: "2023",
-        metricBadge: "+240% Conversión • Carga en 0.2s",
-        description: "Personalización de compras mediante algoritmos predictivos e integración de pago en 1-clic.",
-        image: "https://images.unsplash.com/photo-1472851294608-062f824d29cc?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Flutter", "Python", "TensorFlow", "Apple Pay", "Stripe API"],
+        id: 'pedidobot',
+        title: 'PedidoBot',
+        category: 'Bot de IA para WhatsApp',
+        client: 'Cadena de pastelerías (ejemplo)',
+        year: '2025',
+        metricBadge: 'Pedidos y cobros por WhatsApp, 24/7',
+        description: 'Un asistente de IA que atiende por WhatsApp, toma pedidos, cobra con QR y los pasa a cocina sin que nadie escriba nada.',
+        image: unsplash('1556742049-0cfed4f6a45d'),
+        tags: ['WhatsApp Business API', 'IA', 'Cobro QR', 'Panel de pedidos'],
         metricsGrid: [
-            { value: "+ 240%", label: "Aumento en Tasa de Conversión" },
-            { value: "0.2s", label: "Tiempo de Carga en Móvil" },
-            { value: "50,000+", label: "Productos Recomendados x Seg" }
+            { value: '24/7', label: 'Atención sin pausa' },
+            { value: '< 1 min', label: 'Del mensaje al pedido pagado' },
+            { value: '3', label: 'Sucursales conectadas' },
         ],
-        problem: "La tasa de conversión en móvil estaba estancada en el 1.2%. Los usuarios abandonaban la app por la dificultad de encontrar productos relevantes entre un catálogo de 50,000 items.",
-        solution: "Desarrollamos una App nativa en Flutter integrada con un motor de recomendación en Python (TensorFlow). El sistema analiza el comportamiento del usuario en tiempo real para sugerir outfits completos.",
+        problem: 'Los pedidos llegaban por WhatsApp a celulares personales. De noche nadie respondía y los mensajes se perdían entre conversaciones.',
+        solution: 'Un bot de IA entrenado con el menú y los precios responde, arma el pedido, envía el QR de pago y lo registra en un panel que ve cada sucursal.',
         features: [
-            { title: "AI Recommendations", desc: "Motor predictivo basado en historial de navegación." },
-            { title: "Visual Search", desc: "Búsqueda de productos subiendo fotos de la galería." },
-            { title: "1-Click Checkout", desc: "Integración con Apple Pay y Google Pay." },
-            { title: "Offline Mode", desc: "Navegación de catálogo sin conexión a internet." }
+            { title: 'Respuestas con IA', desc: 'Entiende mensajes escritos como los escribe la gente.' },
+            { title: 'Cobro con QR', desc: 'El pago se confirma solo y el pedido pasa a preparación.' },
+            { title: 'Panel por sucursal', desc: 'Cada local ve sus pedidos y horarios de entrega.' },
+            { title: 'Derivación a humano', desc: 'Si el caso es especial, el chat pasa a una persona.' },
         ],
-        testimonial: {
-            quote: "Multiplicamos las ventas móviles por 3 en el primer trimestre tras el lanzamiento de Softify.",
-            author: "Mariana S.",
-            role: "Head of Digital @ FashionNova"
-        }
+        accent: '#d7ff3a',
+        accentInk: '#0a0a0a',
+        ui: {
+            mobile: 'chat',
+            appName: 'PedidoBot',
+            nav: ['Pedidos', 'Conversaciones', 'Menú', 'Sucursales', 'Pagos'],
+            kpis: [
+                { label: 'Pedidos hoy', value: '128' },
+                { label: 'Cobrado con QR', value: 'Bs 9.640' },
+                { label: 'Atendidos por IA', value: '92%' },
+            ],
+            bars: [20, 35, 28, 50, 64, 58, 80, 72, 90, 84, 66, 74],
+            chartLabel: 'Pedidos por hora',
+            rows: [
+                { label: 'Pedido #1042 · Torta grande', value: 'Bs 200', tag: 'Pagado' },
+                { label: 'Pedido #1041 · Docena de salteñas', value: 'Bs 96', tag: 'Pagado' },
+                { label: 'Pedido #1040 · Cupcakes x12', value: 'Bs 150', tag: 'En camino' },
+                { label: 'Pedido #1039 · Torta mediana', value: 'Bs 140', tag: 'Entregado' },
+            ],
+            chat: [
+                { from: 'in', text: '¿Tienen torta de chocolate para mañana?' },
+                { from: 'out', text: '¡Sí! La grande para 15 personas cuesta Bs 180. ¿Envío o recojo?' },
+                { from: 'in', text: 'Envío porfa' },
+                { from: 'out', text: 'Listo, total Bs 200. Te paso el QR 👇' },
+            ],
+        },
+        isExample: true,
     },
-
     {
-        id: "crypto-exchange",
-        title: "DeFi DEX Protocol",
-        category: "Web3 & Blockchain",
-        client: "Polygon DAO",
-        year: "2024",
-        metricBadge: "-99% Gas Fees • 0% Custodia",
-        description: "Exchange descentralizado con auditoría de seguridad militar y comisiones de gas prácticamente nulas.",
-        image: "https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Solidity", "Web3.js", "Polygon L2", "Smart Contracts"],
+        id: 'cobrascolar',
+        title: 'CobraEscolar',
+        category: 'Cobros QR',
+        client: 'Unidad educativa (ejemplo)',
+        year: '2025',
+        metricBadge: 'Pensiones cobradas con QR y conciliadas solas',
+        description: 'Cobro de pensiones escolares con QR: cada familia recibe su código, paga desde su banco y el colegio ve todo conciliado al instante.',
+        image: unsplash('1531482615713-2afd69097998'),
+        tags: ['Cobro QR', 'Conciliación automática', 'Recordatorios', 'Reportes'],
         metricsGrid: [
-            { value: "- 99%", label: "Ahorro en Comisiones de Gas" },
-            { value: "100%", label: "Custodia Descentralizada" },
-            { value: "$12M+", label: "Volumen Semanal Operado" }
+            { value: '1.200', label: 'Familias con QR propio' },
+            { value: '0', label: 'Planillas para conciliar' },
+            { value: 'Al día', label: 'Estado de cada pensión' },
         ],
-        problem: "Los usuarios desconfiaban de los CEX (Exchanges Centralizados) tras la caída de FTX, pero encontraban los DEX actuales difíciles de usar y con comisiones (gas fees) impagables.",
-        solution: "Creamos un DEX sobre la red Polygon (Layer 2) para reducir costos en un 99%. Diseñamos una interfaz tipo 'CEX' familiar para el usuario pero con custodia 100% descentralizada mediante Smart Contracts auditados.",
+        problem: 'Secretaría revisaba extractos bancarios a mano para saber quién había pagado. Los recibos se hacían uno por uno.',
+        solution: 'Cada pensión genera un QR único. Al pagar, el sistema concilia el depósito, emite el recibo y avisa por WhatsApp a la familia.',
         features: [
-            { title: "Gasless Swaps", desc: "Meta-transacciones para operar sin pagar gas." },
-            { title: "Audited Contracts", desc: "Certificación de seguridad por CertiK y OpenZeppelin." },
-            { title: "Liquidity Farming", desc: "APR dinámico calculado en tiempo real." },
-            { title: "Wallet Connect", desc: "Soporte para MetaMask, WalletConnect y Ledger." }
+            { title: 'QR por pensión', desc: 'Un código por mes y por estudiante.' },
+            { title: 'Conciliación automática', desc: 'Cada pago se asigna solo a su pensión.' },
+            { title: 'Recordatorios', desc: 'Avisos amables antes del vencimiento.' },
+            { title: 'Reportes', desc: 'Morosidad por curso en un clic.' },
         ],
-        testimonial: {
-            quote: "La interfaz más limpia de DeFi. Softify logró que lo complejo parezca simple.",
-            author: "Elena R.",
-            role: "Product Lead @ Polygon"
-        }
+        accent: '#7aa2ff',
+        accentInk: '#0a0a0a',
+        ui: {
+            mobile: 'list',
+            appName: 'CobraEscolar',
+            nav: ['Resumen', 'Familias', 'Pensiones', 'Pagos QR', 'Reportes'],
+            kpis: [
+                { label: 'Cobrado este mes', value: 'Bs 412.800' },
+                { label: 'Pensiones al día', value: '94%' },
+                { label: 'Pagos con QR', value: '1.146' },
+            ],
+            bars: [62, 70, 68, 75, 80, 78, 85, 88, 84, 90, 92, 94],
+            chartLabel: 'Pensiones al día (%)',
+            rows: [
+                { label: 'Familia Rojas · 3ro B', value: 'Bs 380', tag: 'Pagado' },
+                { label: 'Familia Quispe · 5to A', value: 'Bs 380', tag: 'Pagado' },
+                { label: 'Familia Suárez · 1ro C', value: 'Bs 380', tag: 'Vence hoy' },
+                { label: 'Familia Mamani · 6to A', value: 'Bs 380', tag: 'Pagado' },
+            ],
+        },
+        isExample: true,
     },
-
     {
-        id: "saas-logistics",
-        title: "Logistics Fleet Core",
-        category: "SaaS Enterprise",
-        client: "Global Cargo",
-        year: "2023",
-        metricBadge: "-30% Costos • 500+ Camiones",
-        description: "Sistema inteligente de orquestación de rutas en tiempo real reduciendo costos operativos un 30%.",
-        image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Python", "FastAPI", "Docker", "MQTT Telemetry"],
+        id: 'botica-pos',
+        title: 'Botica POS',
+        category: 'POS y facturación en línea',
+        client: 'Red de farmacias (ejemplo)',
+        year: '2024',
+        metricBadge: 'Ventas, inventario y facturación SIAT',
+        description: 'Sistema de caja e inventario para farmacias, con facturación electrónica en línea y alertas de vencimiento de lotes.',
+        image: unsplash('1556745757-8d76bdb6984b'),
+        tags: ['POS', 'Inventario', 'Facturación en línea', 'App móvil'],
         metricsGrid: [
-            { value: "- 30%", label: "Reducción de Costos Operativos" },
-            { value: "500+", label: "Vehículos Monitoreados en Vivo" },
-            { value: "100%", label: "Re-cálculo de Rutas en Tiempo Real" }
+            { value: '4', label: 'Sucursales en un solo panel' },
+            { value: '30 s', label: 'Por venta con factura' },
+            { value: '0', label: 'Lotes vencidos en estante' },
         ],
-        problem: "La flota de 500 camiones recorría un 20% de kilómetros innecesarios debido a una planificación manual, elevando los costos de combustible y mantenimiento.",
-        solution: "Implementamos un algoritmo de optimización de rutas (Traveling Salesman Problem modificado) en Python. El sistema recalcula rutas en tiempo real considerando tráfico y accidentes.",
+        problem: 'Cada sucursal tenía su propio inventario en Excel. Se vencían productos sin aviso y facturar tomaba demasiado en hora pico.',
+        solution: 'Un POS rápido conectado a un inventario central, con facturación electrónica integrada y alertas de lotes por vencer.',
         features: [
-            { title: "Route Algo", desc: "Algoritmo genético propio para optimización NP-Hard." },
-            { title: "Live Tracking", desc: "Ingesta de telemetría GPS vía MQTT." },
-            { title: "Fleet API", desc: "API RESTful para integración con ERPs (SAP/Oracle)." },
-            { title: "Predictive Maint", desc: "Alertas de mantenimiento basadas en kilometraje." }
+            { title: 'Caja rápida', desc: 'Búsqueda por nombre, código o principio activo.' },
+            { title: 'Facturación en línea', desc: 'Factura electrónica emitida desde la misma venta.' },
+            { title: 'Inventario central', desc: 'Stock de todas las sucursales en tiempo real.' },
+            { title: 'Alertas de vencimiento', desc: 'Aviso de lotes por vencer con 60 días de margen.' },
         ],
-        testimonial: {
-            quote: "Ahorramos más de $400,000 USD en combustible en los primeros 6 meses.",
-            author: "Ricardo V.",
-            role: "VP de Logística @ Global Cargo"
-        }
+        accent: '#ff7a59',
+        accentInk: '#0a0a0a',
+        ui: {
+            mobile: 'list',
+            appName: 'Botica POS',
+            nav: ['Caja', 'Inventario', 'Facturas', 'Sucursales', 'Reportes'],
+            kpis: [
+                { label: 'Ventas hoy', value: 'Bs 18.230' },
+                { label: 'Facturas emitidas', value: '412' },
+                { label: 'Lotes por vencer', value: '7' },
+            ],
+            bars: [40, 52, 46, 60, 74, 68, 58, 62, 80, 86, 70, 64],
+            chartLabel: 'Ventas por día',
+            rows: [
+                { label: 'Paracetamol 500 mg', value: '1.240 u.', tag: 'Stock' },
+                { label: 'Amoxicilina 500 mg', value: 'Lote vence en 45 d', tag: 'Alerta' },
+                { label: 'Ibuprofeno 400 mg', value: '860 u.', tag: 'Stock' },
+                { label: 'Factura #00412', value: 'Bs 86,50', tag: 'Emitida' },
+            ],
+        },
+        isExample: true,
     },
-
-    {
-        id: "healthtech-platform",
-        title: "TeleMed Pro Platform",
-        category: "HealthTech & Security",
-        client: "HealthCare+ Group",
-        year: "2024",
-        metricBadge: "Normativa HIPAA • Encriptación AES-256",
-        description: "Plataforma de telemedicina con llamadas de ultrabaja latencia y recetas digitales firmadas.",
-        image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=2070&auto=format&fit=crop",
-        tags: ["Next.js", "Supabase", "WebRTC P2P", "AES-256"],
-        metricsGrid: [
-            { value: "100%", label: "Cumplimiento Normativo HIPAA" },
-            { value: "4.9 / 5", label: "Satisfacción Médica y Pacientes" },
-            { value: "0.1s", label: "Establecimiento de Llamada HD" }
-        ],
-        problem: "Los médicos usaban herramientas genéricas (Zoom/WhatsApp) inseguras para consultas, violando normativas de privacidad (HIPAA) y desconectando la historia clínica del video.",
-        solution: "Plataforma web integrada donde la videollamada (WebRTC) ocurre dentro del expediente médico. Grabación encriptada, chat seguro y recetas digitales firmadas en blockchain.",
-        features: [
-            { title: "HD Video", desc: "Streaming P2P de baja latencia con WebRTC." },
-            { title: "HIPAA Compliant", desc: "Encriptación AES-256 en reposo y tránsito." },
-            { title: "Digital Prescriptions", desc: "Firma electrónica verificable." },
-            { title: "Calendar Sync", desc: "Sincronización bidireccional con Google/Outlook." }
-        ],
-        testimonial: {
-            quote: "La tranquilidad de tener todo el historial médico encriptado durante la llamada es incalculable.",
-            author: "Dra. Sofía L.",
-            role: "Directora Médica @ HealthCare+"
-        }
-    }
 ];
