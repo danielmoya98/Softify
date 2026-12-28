@@ -1,9 +1,10 @@
 ---
-// Logo de marca. Geometría exportada de branding/_fuente/geometria.py.
+// Logo de marca. El núcleo es lima de noche y tinta de día: sobre claro el logo va todo en negro.
+// Geometría exportada de branding/_fuente/geometria.py.
 interface Props { variante?: 'horizontal' | 'simbolo' | 'palabra'; class?: string; mono?: boolean }
 const { variante = 'horizontal', class: c, mono = false } = Astro.props;
 const box = { horizontal: '0 0 802 140', simbolo: '0 0 140 140', palabra: '170 20 632 100' }[variante];
-const n = mono ? 'currentColor' : 'var(--color-lime)';
+const n = mono ? 'currentColor' : 'var(--color-acento)';
 ---
 <svg viewBox={box} class={c} role="img" aria-label="Softify" fill="currentColor">
     {variante !== 'palabra' && <>

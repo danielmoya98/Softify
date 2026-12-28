@@ -1,66 +1,94 @@
 ---
-// 5. Proyectos en carrusel. Biblioverso (real) va primero; los demás se etiquetan siempre como demo.
-import { projects } from '../../data/projects';
-import DeviceScreen from '../ui/DeviceScreen.astro';
-const lista = [...projects].sort((a, b) => Number(!!a.isExample) - Number(!!b.isExample));
-const caso = lista[0];
-const num = (v: string) => (/^[\d.]+$/.test(v) ? Number(v.replace(/\./g, '')) : undefined);
+// 3. Caso: sistema escolar. En escritorio, los equipos entran por un lado y por el otro con el scroll; en celular, una lista.
+import Laptop from '../ui/Laptop.astro';
+import Telefono from '../ui/Telefono.astro';
+import panel from '../../assets/marca/escuela-panel.webp';
+import horario from '../../assets/marca/escuela-horario.webp';
+import alertas from '../../assets/marca/escuela-alertas.webp';
+import ficha from '../../assets/marca/escuela-ficha-movil.webp';
+import inicio from '../../assets/marca/escuela-panel-movil.webp';
+const escenas = [
+    { t: 'Todo el colegio en una pantalla', d: 'Dirección entra y ve matrícula, docentes, cursos y lo que falta resolver hoy.', img: panel, alt: 'Panel principal con estudiantes, docentes, cursos y pendientes' },
+    { t: 'Horarios sin choques', d: 'Las materias se arrastran a la grilla y el sistema cuida que ningún docente esté en dos aulas a la vez.', img: horario, alt: 'Editor de horarios semanal con las materias de un curso' },
+    { t: 'Alertas a tiempo', d: 'Cruza notas, faltas y conducta para mostrar qué estudiantes necesitan ayuda.', img: alertas, alt: 'Lista de alertas tempranas con curso, prioridad y motivo' },
+    { t: 'También en el celular', d: 'El mismo panel se adapta al teléfono, y las familias tienen su propia app.', img: null, alt: '' },
+];
+import Tema from '../ui/Tema.astro';
 ---
-<section id="proyectos" class="proy">
-    <div class="pixeles"></div><div class="haces"></div>
+<section id="proyectos" class="caso">
     <div class="ancho cab">
-        <h2 class="display t-lg" data-titulo>De las planillas a un solo panel</h2>
-        <div class="fl"><button type="button" data-dir="-1" aria-label="Proyecto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button><button type="button" data-dir="1" aria-label="Proyecto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>
+        <h2 class="display t-lg" data-titulo>De planillas de papel a un solo sistema</h2>
+        <p class="lead" data-reveal>Un colegio de primaria y secundaria llevaba asistencia y notas en papel y Excel. Le construimos el panel, la app para familias y su sitio web.</p>
     </div>
-    <div class="carr" role="group" aria-roledescription="carrusel" aria-label="Proyectos" data-reveal>
-        {lista.map((p, i) => (
-            <article data-pos={i === lista.length - 1 ? -1 : i} data-i={i}>
-                <div class="pant" aria-hidden="true"><DeviceScreen project={p} size="desktop" /></div>
-                <div class="pie">
-                    <div><h3>{p.title}{p.isExample && <em>Demo</em>}</h3><p>{p.category}</p></div>
-                    <a class="btn btn-lime btn-sm" href={`/project/${p.id}`} aria-label={`Ver ${p.title}`}>{p.isExample ? 'Ver demo' : 'Ver el caso'}</a>
-                </div>
-            </article>
-        ))}
+    <div class="pista">
+        <div class="fijo">
+            <div class="luz" aria-hidden="true"></div>
+            <ol>{escenas.map((e, i) => (
+                <li class:list={{ izq: i % 2 === 1 }} data-escena>
+                    <div class="tx"><h3 class="titulo">{e.t}</h3><p>{e.d}</p></div>
+                    {e.img
+                        ? <div class="mock"><Laptop><Tema src={e.img} alt={e.alt} widths={[640, 1000, 1500, 2000]} sizes="(max-width: 899px) 82vw, 54vw" quality={84} /></Laptop></div>
+                        : <div class="mock duo"><Telefono><Tema src={inicio} alt="Panel principal en el celular" widths={[320, 520, 780]} sizes="(max-width: 899px) 40vw, 18vw" quality={84} /></Telefono><Telefono><Tema src={ficha} alt="Ficha de un estudiante en el celular, con asistencia y notas" widths={[320, 520, 780]} sizes="(max-width: 899px) 40vw, 18vw" quality={84} /></Telefono></div>}
+                </li>
+            ))}</ol>
+            <div class="avance" aria-hidden="true">{escenas.map(() => <i></i>)}</div>
+        </div>
     </div>
-    <div class="ancho dat">
-        <p data-reveal><b>{caso.title}, antes:</b> no se sabía qué libro estaba disponible ni quién debía devolverlo. <b>Ahora:</b> catálogo, préstamos, reservas y avisos en un mismo lugar.</p>
-        <dl data-reveal>{caso.metricsGrid.map((m) => <div><dt>{m.label}</dt><dd class="display" data-count={num(m.value)}>{m.value}</dd></div>)}</dl>
+    <div class="ancho pie" data-reveal>
+        <p><b>7 tipos de usuario:</b> dirección, secretaría, docentes, regencia, portería, familias y estudiantes. <span>Pantallas reales con datos de ejemplo, en los colores de Softify.</span></p>
+        <a class="btn btn-lime" href="/project/sistema-escolar">Ver el caso completo</a>
     </div>
 </section>
 <style>
-    .proy { position: relative; isolation: isolate; overflow: clip; padding: clamp(5rem, 12vh, 8rem) 0; }
-    .cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; } h2 { max-width: 15ch; }
-    .fl { display: flex; gap: 0.6rem; } .fl button { width: 56px; height: 56px; display: grid; place-items: center; background: var(--color-ink-3); cursor: pointer; transition: background-color 0.2s, color 0.2s; } .fl button:hover { background: var(--color-lime); color: var(--color-ink); } .fl svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-    .carr { position: relative; height: calc(min(62vw, 860px) * 0.625 + 104px); margin-top: clamp(2.5rem, 6vh, 4rem); touch-action: pan-y; }
-    article { position: absolute; left: 50%; top: 0; width: min(62vw, 860px); margin-left: calc(min(62vw, 860px) / -2); transition: transform 0.65s var(--curva), opacity 0.45s; }
-    .pant { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--color-ink-2); contain: strict; } .pant::after { content: ""; position: absolute; inset: 0; background: var(--color-ink); opacity: 0; transition: opacity 0.45s; }
-    .pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.2rem 0; transition: opacity 0.3s; }
-    h3 { display: flex; align-items: center; gap: 0.8rem; font-size: 1.6rem; font-weight: 640; } h3 em { font: 400 0.9rem var(--font-mono); border: 1.5px solid var(--color-acero); padding: 0.15rem 0.6rem; } .pie p { color: var(--color-niebla); }
-    article[data-pos="0"] { z-index: 3; }
-    article:not([data-pos="0"]) { cursor: pointer; } article:not([data-pos="0"]) .pie { opacity: 0; pointer-events: none; visibility: hidden; } article:not([data-pos="0"]) .pant::after { opacity: 0.62; }
-    article[data-pos="1"] { z-index: 2; transform: translateX(46%) scale(0.8); } article[data-pos="-1"] { z-index: 2; transform: translateX(-46%) scale(0.8); }
-    article[data-pos="2"] { z-index: 1; transform: translateX(76%) scale(0.62); opacity: 0; pointer-events: none; visibility: hidden; }
-    .dat { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem 5rem; align-items: center; margin-top: 3rem; } .dat > p { font-size: 1.25rem; line-height: 1.5; color: var(--color-niebla); } .dat b { color: var(--color-paper); }
-    dl { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 1.5rem; } dl div { display: flex; flex-direction: column-reverse; justify-content: flex-end; } dd { font-size: clamp(2.1rem, 3.7vw, 3.7rem); color: var(--color-lime); } dt { color: var(--color-niebla); }
-    @media (max-width: 899px) { article { width: 84vw; margin-left: -42vw; } .carr { height: calc(84vw * 0.625 + 96px); } .cab { align-items: flex-end; } .fl button { width: 48px; height: 48px; } .dat { grid-template-columns: minmax(0, 1fr); margin-top: 1.5rem; } h3 { font-size: 1.3rem; } }
-    @media (max-width: 520px) { .cab { flex-direction: column; align-items: flex-start; } dl { gap: 0.8rem; } dd { font-size: 1.75rem; } dt { font-size: 0.9rem; } }
+    :global([data-tema="claro"]) .vivo .avance { padding: 11px 13px; background: var(--color-noche); }
+    .caso { position: relative; padding: clamp(4rem, 10vh, 7rem) 0; overflow-x: clip; }
+    .cab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem 5rem; align-items: end; } h2 { max-width: 15ch; }
+    h3 { font-size: clamp(1.8rem, 3.2vw, 3.4rem); text-wrap: balance; } .tx p { margin-top: 1rem; font-size: 1.2rem; line-height: 1.5; color: var(--color-niebla); max-width: 25rem; }
+    ol { display: grid; gap: 5rem; margin-top: 3.5rem; padding: 0 var(--margen); } .mock { margin-top: 2rem; } .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; } .duo > :global(:last-child) { margin-top: 3rem; }
+    .avance, .luz { display: none; }
+    .pie { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem 3rem; margin-top: 4rem; } .pie p { max-width: 46rem; font-size: 1.1rem; line-height: 1.5; color: var(--color-niebla); } .pie b { color: var(--color-paper); } .pie span { color: var(--color-muted); }
+
+    /* Escenas con scroll (la clase la pone el script: sin JS queda la lista) */
+    .vivo .pista { height: 480svh; } .vivo .fijo { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .vivo ol { display: block; margin: 0; padding: 0; height: 100%; }
+    .vivo li { position: absolute; inset: 0 max(var(--margen), calc((100vw - 1480px) / 2 + var(--margen))); display: grid; grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); gap: clamp(1.5rem, 2vw, 3rem); align-items: center; } .vivo .izq { grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr); } .vivo .izq .tx { order: 2; }
+    .vivo .mock { margin: 0; width: min(108%, 128svh); justify-self: end; } .vivo .izq .mock { justify-self: start; } .vivo .mock { margin-right: -4.5vw; } .vivo .izq .mock { margin: 0 0 0 -4.5vw; }
+    .vivo .duo { grid-template-columns: repeat(2, min(18vw, 36svh)); justify-content: center; justify-self: center; gap: 4vw; margin: 0; } .vivo .izq.izq .duo { justify-self: center; margin: 0; }
+    .vivo .luz { display: block; position: absolute; inset: 0; background: radial-gradient(40vw 34vw at 50% 50%, rgb(204 255 0 / 0.24), transparent 70%); }
+    .vivo .mock, .vivo .duo > :global(*) { will-change: transform; }
+    .vivo .avance { position: absolute; left: 50%; translate: -50% 0; bottom: 4.5svh; display: flex; gap: 10px; } .avance i { width: 14px; height: 14px; background: var(--color-acero); }
+    @media (max-width: 899px) { .cab { grid-template-columns: minmax(0, 1fr); } .pie { flex-direction: column; align-items: flex-start; } }
 </style>
 <script>
+    import { gsap } from '../../scripts/motion';
     document.addEventListener('astro:page-load', () => {
-        const sec = document.getElementById('proyectos');
-        const carr = sec?.querySelector<HTMLElement>('.carr');
-        if (!sec || !carr) return;
-        const it = Array.from(carr.querySelectorAll<HTMLElement>('article')), n = it.length;
-        let act = 0;
-        const ir = (i: number) => {
-            act = (i + n) % n;
-            it.forEach((el, k) => { const d = (k - act + n) % n; el.dataset.pos = String(d === n - 1 ? -1 : Math.min(d, 2)); });
-        };
-        sec.querySelectorAll<HTMLElement>('[data-dir]').forEach((b) => b.addEventListener('click', () => ir(act + Number(b.dataset.dir))));
-        it.forEach((el, k) => el.addEventListener('click', () => { if (k !== act) ir(k); }));
-        let x0 = 0;
-        carr.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-        carr.addEventListener('pointerup', (e) => { const d = e.clientX - x0; if (Math.abs(d) > 45) ir(act + (d < 0 ? 1 : -1)); });
+        const s = document.getElementById('proyectos');
+        if (!s) return;
+        const mm = gsap.matchMedia(s);
+        const lados = (li: HTMLElement) => (li.classList.contains('izq') ? -1 : 1);
+        mm.add('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
+            s.classList.add('vivo');
+            const li = gsap.utils.toArray<HTMLElement>('[data-escena]'), px = gsap.utils.toArray<HTMLElement>('.avance i');
+            const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.pista', start: 'top 70%', end: 'bottom bottom', scrub: 0.6 } });
+            li.forEach((el, i) => {
+                const d = lados(el), t = i * 1.6, mock = el.querySelector('.mock')!, tx = el.querySelector('.tx')!, duo = mock.classList.contains('duo');
+                if (duo) {
+                    const [a, b] = mock.children;
+                    tl.fromTo(a, { yPercent: 130, rotate: -14 }, { yPercent: 0, rotate: -3, duration: 0.8, ease: 'power3.out' }, t).fromTo(b, { yPercent: -185, rotate: 14 }, { yPercent: 6, rotate: 3, duration: 0.8, ease: 'power3.out' }, t + 0.08);
+                } else tl.fromTo(mock, { x: () => d * innerWidth * 0.95, rotate: d * 7 }, { x: 0, rotate: 0, duration: 0.8, ease: 'power3.out' }, t);
+                // La pantalla se enciende cuando el equipo ya casi llegó.
+                tl.fromTo(el.querySelectorAll('[data-pantalla] img'), { opacity: 0 }, { keyframes: { opacity: [0, 0.75, 0.25, 1] }, duration: 0.3 }, t + 0.38)
+                    .fromTo(tx, { autoAlpha: 0, y: 70 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'power2.out' }, t + 0.35)
+                    .to(px[i], { backgroundColor: '#ccff00', duration: 0.05 }, t + 0.4)
+                    .fromTo('.luz', { xPercent: i ? undefined : 17 }, { xPercent: duo ? -17 : d * 17, duration: 0.8 }, t);
+                if (i < li.length - 1) tl.to(mock, { x: () => d * innerWidth * 0.95, rotate: d * 5, duration: 0.6, ease: 'power2.in' }, t + 1.25).to(tx, { autoAlpha: 0, y: -60, duration: 0.3 }, t + 1.3);
+            });
+            tl.to({}, { duration: 0.35 });
+            return () => s.classList.remove('vivo');
+        });
+        mm.add('(max-width: 899px) and (prefers-reduced-motion: no-preference)', () => {
+            gsap.utils.toArray<HTMLElement>('[data-escena]').forEach((el) => gsap.fromTo(el.querySelector('.mock'), { x: lados(el) * 130, opacity: 0.2 }, { x: 0, opacity: 1, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', end: 'top 42%', scrub: 0.4 } }));
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
     });
 </script>

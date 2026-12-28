@@ -1,0 +1,41 @@
+---
+// Carga: las dos mitades del logo encajan, el píxel se enciende y crece hasta ser la página.
+// Sale una vez por sesión y nunca con «reducir movimiento». La activa el script en línea de Layout.astro:
+// clase `carga` en <html> = se ve; clase `abre` = el píxel se abre. Sin JS no aparece.
+---
+<div class="cargador" aria-hidden="true">
+    <div class="lima"></div>
+    <div class="tapa">
+        <svg viewBox="0 0 140 140" fill="currentColor">
+            <path class="a" d="M0 32.67L32.67 0L140 0L107.33 32.67L42 32.67L32.67 42L32.67 84L0 51.33Z" />
+            <path class="b" d="M140 107.33L107.33 140L0 140L32.67 107.33L98 107.33L107.33 98L107.33 56L140 88.67Z" />
+            <path class="n" d="M51.33 51.33H88.67V88.67H51.33Z" fill="var(--color-acento)" />
+        </svg>
+    </div>
+</div>
+<style>
+    .cargador { --w: clamp(88px, 9vw, 136px); --m: calc(var(--w) * 0.1334); --fondo: #101416; display: none; position: fixed; inset: 0; z-index: 20000; color: var(--color-paper); }
+    :global([data-tema="claro"]) .cargador { --fondo: #dfe5dd; }
+    :global(.carga) .cargador { display: block; }
+    .tapa, .lima { position: absolute; inset: 0; } .tapa { background: var(--fondo); } .lima { background: var(--color-lime); }
+    svg { position: absolute; left: calc(50% - var(--w) / 2); top: calc(50% - var(--w) / 2); width: var(--w); height: var(--w); overflow: visible; }
+    .a { animation: encaja-a 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both; } .b { animation: encaja-b 0.62s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+    /* Enciende como una ventana; si la página tarda, queda latiendo. */
+    .n { animation: enciende 0.3s 0.5s linear both, late-carga 1.1s 1s ease-in-out infinite alternate; }
+    :global(.abre) .cargador { pointer-events: none; }
+    :global(.abre) .tapa { animation: abre-tapa 0.7s cubic-bezier(0.7, 0, 0.2, 1) both; }
+    :global(.abre) .lima { animation: abre-lima 0.74s 0.1s cubic-bezier(0.7, 0, 0.2, 1) both; }
+    @keyframes encaja-a { from { transform: translate(-46px, 46px); opacity: 0; } }
+    @keyframes encaja-b { from { transform: translate(46px, -46px); opacity: 0; } }
+    @keyframes enciende { 0% { opacity: 0; } 30% { opacity: 0.9; } 55% { opacity: 0.15; } 100% { opacity: 1; } }
+    @keyframes late-carga { to { opacity: 0.35; } }
+    /* Un marco con hueco cuadrado: el hueco nace del tamaño exacto del píxel y crece hasta los bordes. */
+    @keyframes abre-tapa {
+        from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, calc(50% - var(--m)) calc(50% - var(--m)), calc(50% + var(--m)) calc(50% - var(--m)), calc(50% + var(--m)) calc(50% + var(--m)), calc(50% - var(--m)) calc(50% + var(--m)), calc(50% - var(--m)) calc(50% - var(--m))); }
+        to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+    }
+    @keyframes abre-lima {
+        from { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 50% 50%, 50% 50%, 50% 50%, 50% 50%, 50% 50%); }
+        to { clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 0 0, 100% 0, 100% 100%, 0 100%, 0 0); }
+    }
+</style>

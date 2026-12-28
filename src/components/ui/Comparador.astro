@@ -1,0 +1,57 @@
+---
+// Comparador «Sucre real / Sucre en el juego». Es un control deslizante nativo: sirve con mouse, dedo y teclado.
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Lugar { id: string; nombre: string; real: ImageMetadata; juego: ImageMetadata; autor: string; origen: string; /** Dónde reposa la línea (0-100): sobre el rasgo más reconocible */ p: number }
+interface Props { lugares: Lugar[] }
+const { lugares } = Astro.props;
+---
+<div class="cmp" data-cmp style={`--p:${lugares[0].p}`}>
+    <div class="cuadro">
+        {lugares.map((l, i) => (
+            <div class="par" data-par={l.id} data-p={l.p} hidden={i > 0}>
+                <Image src={l.juego} alt={`${l.nombre} recreado en Zombisaca`} widths={[700, 1100, 1600]} sizes="(max-width: 1100px) 94vw, 1300px" quality={84} loading="lazy" />
+                <div class="real"><Image src={l.real} alt={`${l.nombre} en una fotografía real`} widths={[700, 1100, 1600]} sizes="(max-width: 1100px) 94vw, 1300px" quality={84} loading="lazy" /></div>
+            </div>
+        ))}
+        <span class="et a" aria-hidden="true">Sucre</span><span class="et b" aria-hidden="true">El juego</span>
+        <div class="linea" aria-hidden="true"><i></i></div>
+        <input type="range" min="0" max="100" value={lugares[0].p} aria-label="Comparar la fotografía real con el juego" />
+    </div>
+    <div class="pie">
+        <div class="tabs" role="group" aria-label="Elegir lugar">{lugares.map((l, i) => <button type="button" data-lugar={l.id} aria-pressed={i === 0 ? 'true' : 'false'}>{l.nombre}</button>)}</div>
+        {lugares.map((l, i) => <p data-cred={l.id} hidden={i > 0}><a href={l.origen} target="_blank" rel="noopener noreferrer">Foto</a> de {l.autor}, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, recortada y con el color ajustado.</p>)}
+    </div>
+</div>
+<style>
+    .cmp { width: 100%; }
+    .cuadro { --c: 44px; position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--color-ink-2); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); touch-action: pan-y; }
+    .par, .real { position: absolute; inset: 0; } .par[hidden] { display: none; } .par :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; } .real { clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0); }
+    .et { position: absolute; bottom: 5%; padding: 0.45rem 0.9rem; background: var(--color-ink); color: var(--color-paper); font-weight: 650; } .a { left: 3%; } .b { right: 5%; background: var(--color-lime); color: var(--color-noche); }
+    .linea { position: absolute; top: 0; bottom: 0; left: calc(var(--p) * 1%); width: 3px; margin-left: -1.5px; background: var(--color-lime); pointer-events: none; } .linea i { position: absolute; top: 50%; left: 50%; width: 54px; height: 54px; translate: -50% -50%; background: var(--color-lime); } .linea i::before, .linea i::after { content: ""; position: absolute; top: 50%; width: 11px; height: 11px; border: solid var(--color-noche); border-width: 3px 0 0 3px; } .linea i::before { left: 14px; transform: translateY(-50%) rotate(-45deg); } .linea i::after { right: 14px; transform: translateY(-50%) rotate(135deg); }
+    input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; } .cuadro:has(input:focus-visible) .linea i { outline: 3px solid var(--color-paper); outline-offset: 3px; }
+    .pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; margin-top: 1.4rem; } .tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; } .tabs button { min-height: 44px; padding: 0 1.2rem; background: var(--color-ink-3); color: var(--color-paper); font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .tabs button[aria-pressed="true"] { background: var(--color-lime); color: var(--color-noche); }
+    p { color: var(--color-muted); font-size: 0.95rem; } a { text-decoration: underline; text-underline-offset: 3px; } a:hover { color: var(--color-paper); }
+    @media (max-width: 899px) { .cmp { width: 100%; } .cuadro { --c: 22px; aspect-ratio: 1 / 1; } .linea i { width: 46px; height: 46px; } .linea i::before { left: 11px; } .linea i::after { right: 11px; } }
+</style>
+<script>
+    import { gsap, ScrollTrigger, prefersReducedMotion } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        document.querySelectorAll<HTMLElement>('[data-cmp]').forEach((c) => {
+            const inp = c.querySelector('input')!, o = { p: Number(inp.value) };
+            const pon = () => { c.style.setProperty('--p', String(o.p)); inp.value = String(Math.round(o.p)); };
+            inp.addEventListener('input', () => { gsap.killTweensOf(o); o.p = Number(inp.value); c.style.setProperty('--p', inp.value); });
+            // Un vaivén corto enseña que la línea se mueve.
+            const muestra = () => { const fin = Number(c.querySelector<HTMLElement>('[data-par]:not([hidden])')!.dataset.p); if (prefersReducedMotion()) { o.p = fin; pon(); } if (!prefersReducedMotion()) { gsap.killTweensOf(o); gsap.timeline({ onUpdate: pon }).to(o, { p: 80, duration: 0.9, ease: 'power2.inOut' }).to(o, { p: 8, duration: 1.2, ease: 'power2.inOut' }).to(o, { p: fin, duration: 0.8, ease: 'power2.out' }); } };
+            const st = ScrollTrigger.create({ trigger: c, start: 'top 60%', once: true, onEnter: muestra });
+            c.querySelectorAll<HTMLButtonElement>('[data-lugar]').forEach((b) => b.addEventListener('click', () => {
+                const id = b.dataset.lugar;
+                c.querySelectorAll('[data-lugar]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+                c.querySelectorAll<HTMLElement>('[data-par]').forEach((x) => (x.hidden = x.dataset.par !== id));
+                c.querySelectorAll<HTMLElement>('[data-cred]').forEach((x) => (x.hidden = x.dataset.cred !== id));
+                muestra();
+            }));
+            document.addEventListener('astro:before-swap', () => { st.kill(); gsap.killTweensOf(o); }, { once: true });
+        });
+    });
+</script>

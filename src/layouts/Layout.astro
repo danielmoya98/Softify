@@ -2,9 +2,10 @@
 // src/layouts/Layout.astro
 import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
+import Carga from '../components/common/Carga.astro';
 import ContactModal from '../components/common/ContactModal.astro';
 import { siteConfig } from '../config/site';
-import fuenteDisplay from '../assets/fonts/softify-display.woff?url';
+import fuenteTexto from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 
 interface Props {
 	title?: string;
@@ -13,8 +14,8 @@ interface Props {
 }
 
 const {
-	title = 'Softify | Software que no duerme: bots de IA y cobros QR en Bolivia',
-	description = 'Bots de IA que atienden por WhatsApp, cobros QR y sistemas a medida para negocios en Bolivia. El código es tuyo desde el día 1.',
+	title = 'Softify | Apps, sistemas y webs a medida en Bolivia',
+	description = 'Diseñamos y programamos apps, sistemas a medida, webs y marcas para empresas en Bolivia. El código es tuyo desde el día 1.',
 	image = '/og.jpg'
 } = Astro.props;
 
@@ -34,8 +35,8 @@ const orgSchema = {
 	address: { '@type': 'PostalAddress', addressCountry: 'BO' },
 	currenciesAccepted: 'BOB, USD',
 	paymentAccepted: 'QR, transferencia bancaria',
-	sameAs: [siteConfig.social.github],
-	knowsAbout: ['Bots de IA para WhatsApp', 'WhatsApp Business API', 'Cobros QR', 'Facturación electrónica SIAT', 'Sistemas POS', 'Desarrollo web'],
+	sameAs: [siteConfig.social.github, siteConfig.social.instagram],
+	knowsAbout: ['Aplicaciones móviles', 'Sistemas a medida', 'Desarrollo web', 'Identidad de marca', 'Mantenimiento de software'],
 };
 ---
 
@@ -48,7 +49,7 @@ const orgSchema = {
 	<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 	<link rel="icon" sizes="32x32" href="/favicon.ico" />
 	<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-	<link rel="preload" as="font" type="font/woff" href={fuenteDisplay} crossorigin />
+	<link rel="preload" as="font" type="font/woff2" href={fuenteTexto} crossorigin />
 	<meta name="generator" content={Astro.generator} />
 
 	<link rel="canonical" href={canonicalURL} />
@@ -73,6 +74,20 @@ const orgSchema = {
 
 	<script is:inline type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 
+	<!-- Tema: se aplica antes del primer pintado y se conserva al cambiar de página. De noche por defecto. -->
+	<script is:inline>
+		(() => {
+			const pon = () => {
+				let t = 'oscuro';
+				try { t = localStorage.getItem('softify-tema') || t; } catch {}
+				document.documentElement.dataset.tema = t;
+				document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'claro' ? '#f2f5f0' : '#07090a');
+			};
+			pon();
+			document.addEventListener('astro:after-swap', pon);
+		})();
+	</script>
+
 	<!-- Marca la página antes del primer pintado para que las entradas animadas no parpadeen. -->
 	<script is:inline>
 		if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -82,9 +97,34 @@ const orgSchema = {
 		}
 	</script>
 
+	<!-- Carga: una vez por sesión. Espera las letras y las imágenes de la portada, entre 0,9 y 2,4 s, y abre. -->
+	<script is:inline>
+		(() => {
+			const h = document.documentElement;
+			if (!h.classList.contains('js-motion')) return;
+			try {
+				if (sessionStorage.getItem('softify-carga')) return;
+				sessionStorage.setItem('softify-carga', '1');
+			} catch { return; }
+			h.classList.add('carga');
+			const z = (ms) => new Promise((r) => setTimeout(r, ms));
+			const dom = new Promise((r) => document.addEventListener('DOMContentLoaded', r, { once: true }));
+			const lista = dom.then(() => Promise.all([
+				document.fonts.ready,
+				...[...document.querySelectorAll('img[loading="eager"]')].filter((i) => i.offsetParent).map((i) => i.decode().catch(() => {})),
+			]));
+			Promise.all([z(900), Promise.race([lista, z(2400)])]).then(() => {
+				h.classList.add('abre');
+				document.dispatchEvent(new CustomEvent('softify:abre'));
+				setTimeout(() => h.classList.remove('carga', 'abre'), 900);
+			});
+		})();
+	</script>
+
 	<ClientRouter />
 </head>
-<body class="bg-ink text-white antialiased">
+<body class="bg-ink text-paper antialiased">
+	<Carga />
 	<ContactModal />
 	<slot />
 
@@ -92,6 +132,18 @@ const orgSchema = {
 		import { initMotion } from '../scripts/motion';
 
 		let cleanup: (() => void) | undefined;
+
+		// Descomprime cada imagen un poco antes de que entre en pantalla, para que no trabe el scroll.
+		let ojo: IntersectionObserver | undefined;
+		document.addEventListener('astro:page-load', () => {
+			ojo?.disconnect();
+			ojo = new IntersectionObserver((es, o) => es.forEach((e) => {
+				if (!e.isIntersecting) return;
+				o.unobserve(e.target);
+				(e.target as HTMLImageElement).decode().catch(() => {});
+			}), { rootMargin: '100% 0px' });
+			document.querySelectorAll('img[loading="lazy"]:not(.de-dia, .de-noche)').forEach((i) => ojo!.observe(i));
+		});
 
 		document.addEventListener('astro:page-load', () => {
 			cleanup?.();

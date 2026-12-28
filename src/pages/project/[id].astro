@@ -4,13 +4,20 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/common/Navbar.astro';
 import Footer from '../../components/landing/Footer.astro';
 import DeviceScreen from '../../components/ui/DeviceScreen.astro';
-import { projects } from '../../data/projects';
+import Laptop from '../../components/ui/Laptop.astro';
+import Telefono from '../../components/ui/Telefono.astro';
+import { projects as todos } from '../../data/projects';
+
+// Solo trabajos reales: las demos con datos inventados no se publican.
+const projects = todos.filter((x) => !x.isExample);
 
 export async function getStaticPaths() {
-    return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+    return todos.filter((x) => !x.isExample).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
 const { project: p } = Astro.props;
 const sig = projects[(projects.indexOf(projects.find((x) => x.id === p.id)!) + 1) % projects.length];
+const haySiguiente = sig.id !== p.id;
+import Tema from '../../components/ui/Tema.astro';
 ---
 
 <Layout title={`${p.title} | Softify`} description={p.description}>
@@ -21,16 +28,19 @@ const sig = projects[(projects.indexOf(projects.find((x) => x.id === p.id)!) + 1
             <h1 class="display">{p.title}</h1>
             <p class="meta">{p.category}{p.isExample ? <em>Demo con datos de ejemplo</em> : <span>, {p.year}</span>}</p>
             <p class="lead">{p.description}</p>
-            <div class="marco vista" data-reveal><div class="pant"><DeviceScreen project={p} size="desktop" /></div></div>
+            {p.galeria
+                ? <div class="vista" data-reveal><Laptop><Tema class="cap" src={p.galeria[0].src} alt={p.galeria[0].alt} widths={[720, 1200, 2000]} sizes="92vw" loading="eager" quality={84} /></Laptop></div>
+                : <div class="marco vista" data-reveal><div class="pant"><DeviceScreen project={p} size="desktop" /></div></div>}
             <div class="dos">
                 <section><h2 class="titulo" data-titulo>El problema</h2><p data-reveal>{p.problem}</p></section>
                 <section><h2 class="titulo" data-titulo>La solución</h2><p data-reveal>{p.solution}</p></section>
             </div>
             <h2 class="titulo" data-titulo>Qué incluye</h2>
             <ul class="inc">{p.features.map((f) => <li data-reveal><b>{f.title}</b><span>{f.desc}</span></li>)}</ul>
+            {p.galeria && <><div class="gal">{p.galeria.slice(1).map((c) => <div class:list={[{ mov: c.movil }]} data-reveal>{c.movil ? <Telefono><Tema src={c.src} alt={c.alt} widths={[420, 780]} sizes="(max-width: 899px) 40vw, 20vw" quality={84} /></Telefono> : <Laptop><Tema src={c.src} alt={c.alt} widths={[780, 1300, 2000]} sizes="(max-width: 899px) 92vw, 70vw" quality={84} /></Laptop>}</div>)}</div><p class="nota">Pantallas reales con datos de ejemplo, en los colores de Softify.</p></>}
             <div class="fin">
                 <p class="display">¿Necesitas algo así?</p>
-                <div><button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="proyecto">Cotizar mi proyecto</button><a class="btn" href={`/project/${sig.id}`}>Ver {sig.title}</a></div>
+                <div><button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="proyecto">Cotizar mi proyecto</button>{haySiguiente && <a class="btn" href={`/project/${sig.id}`}>Ver {sig.title}</a>}</div>
             </div>
         </div>
     </main>
@@ -39,12 +49,14 @@ const sig = projects[(projects.indexOf(projects.find((x) => x.id === p.id)!) + 1
 
 <style>
     .caso { padding: 8rem 0 5rem; background: radial-gradient(60rem 40rem at 80% 12rem, rgb(204 255 0 / 0.13), transparent); overflow-x: clip; }
-    .volver { display: inline-block; padding: 0.6rem 0; color: var(--color-niebla); } .volver:hover { color: var(--color-lime); }
+    .volver { display: inline-block; padding: 0.6rem 0; color: var(--color-niebla); } .volver:hover { color: var(--color-acento); }
     h1 { font-size: clamp(2.3rem, 9vw, 8.5rem); margin: 1.4rem 0 1rem; } .meta { font-size: 1.15rem; } .meta em { margin-left: 1rem; font: 400 0.9rem var(--font-mono); border: 1.5px solid var(--color-acero); padding: 0.25rem 0.7rem; white-space: nowrap; }
     .lead { max-width: 42rem; margin-top: 1.6rem; }
     .vista { padding: clamp(14px, 2.4vw, 34px); margin: 4rem 0 6rem; } .pant { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
     h2 { font-size: clamp(1.8rem, 3.4vw, 3.2rem); } .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; margin-bottom: 6rem; } .dos p { margin-top: 1.2rem; font-size: 1.2rem; line-height: 1.55; color: var(--color-niebla); }
     .inc { margin-top: 2rem; border-top: 1.5px solid var(--color-acero); } .inc li { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0.4rem 2rem; padding: 1.5rem 0; border-bottom: 1.5px solid var(--color-ink-3); font-size: 1.15rem; } .inc span { color: var(--color-niebla); }
+    .gal { display: grid; grid-template-columns: repeat(12, 1fr); gap: 7rem clamp(1rem, 5vw, 5rem); margin-top: 7rem; } .gal > div { grid-column: 2 / 13; } .gal > div:last-child { grid-column: 1 / 12; } .gal > .mov { grid-column: span 6; justify-self: end; width: min(100%, 19rem); } .gal > .mov + .mov { justify-self: start; margin-top: 4rem; } @media (max-width: 899px) { .gal { gap: 3.5rem 1rem; margin-top: 4rem; } .gal > div, .gal > div:last-child { grid-column: 1 / 13; } .gal > .mov { grid-column: span 6; } }
+    .nota { margin-top: 1.4rem; color: var(--color-muted); }
     .fin { margin-top: 8rem; } .fin p { font-size: clamp(2rem, 5.6vw, 5rem); } .fin div { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2rem; }
     @media (max-width: 899px) { .dos, .inc li { grid-template-columns: minmax(0, 1fr); } .meta em { display: inline-block; margin: 0.8rem 0 0; } }
 </style>

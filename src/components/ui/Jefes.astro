@@ -1,0 +1,81 @@
+---
+// «Seis lugares, seis jefes»: paneles en tono de marca. El activo se abre y recupera su color.
+import { Image } from 'astro:assets';
+import plaza from '../../assets/marca/jefe-plaza.webp';
+import plazaD from '../../assets/marca/jefe-plaza-duo.webp';
+import cementerio from '../../assets/marca/jefe-cementerio.webp';
+import cementerioD from '../../assets/marca/jefe-cementerio-duo.webp';
+import mercado from '../../assets/marca/jefe-mercado.webp';
+import mercadoD from '../../assets/marca/jefe-mercado-duo.webp';
+import orcko from '../../assets/marca/jefe-orcko.webp';
+import orckoD from '../../assets/marca/jefe-orcko-duo.webp';
+import recoleta from '../../assets/marca/jefe-recoleta.webp';
+import recoletaD from '../../assets/marca/jefe-recoleta-duo.webp';
+import glorieta from '../../assets/marca/jefe-glorieta.webp';
+import glorietaD from '../../assets/marca/jefe-glorieta-duo.webp';
+const j = [
+    { n: 'El Campanero', l: 'Plaza 25 de Mayo', d: 'Sale de la Catedral arrastrando una campana con cadena.', c: plaza, t: plazaD },
+    { n: 'La Viuda', l: 'Cementerio General', d: 'Aparece donde se enciende una vela.', c: cementerio, t: cementerioD },
+    { n: 'El Carnicero', l: 'Mercado Central', d: 'Lanza el cuchillo, y el cuchillo vuelve.', c: mercado, t: mercadoD },
+    { n: 'El Abuelo', l: 'Cal Orck’o', d: 'Embiste, ruge y hace caer rocas.', c: orcko, t: orckoD },
+    { n: 'El Prior', l: 'La Recoleta', d: 'Mientras suenan las campanas, no salgas de la luz.', c: recoleta, t: recoletaD },
+    { n: 'El Príncipe', l: 'La Glorieta', d: 'Se esconde detrás de sus espejos.', c: glorieta, t: glorietaD },
+];
+const pw = { widths: [420, 680], sizes: '(max-width: 899px) 76vw, 34vw', quality: 74, alt: '' };
+const pd = { ...pw, widths: [420, 540], quality: 58 }; // en dos tintas aguanta más compresión
+---
+<section class="jefes" data-jefes>
+    <div class="ancho cab"><h2 class="display t-lg" data-titulo>Seis lugares,<br />seis jefes</h2><p class="lead" data-reveal>Cada lugar de Sucre lo cuida alguien distinto. Elige uno para conocerlo.</p></div>
+    <ul class="ancho oscuro">
+        {j.map((x, i) => (
+            <li class:list={{ on: i === 1 }}>
+                <button type="button" aria-expanded={i === 1 ? 'true' : 'false'}>
+                    <span class="im"><Image src={x.t} {...pd} /><Image class="color" src={x.c} {...pw} /></span>
+                    <span class="px" aria-hidden="true"></span>
+                    <span class="tx"><b class="titulo">{x.n}</b><i>{x.l}</i><em>{x.d}</em></span>
+                </button>
+            </li>
+        ))}
+    </ul>
+</section>
+<style>
+    .jefes { padding-block: clamp(5rem, 14vh, 9rem); overflow-x: clip; }
+    .cab { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem 5rem; align-items: end; margin-bottom: clamp(3rem, 8vh, 5rem); }
+    ul { display: flex; gap: 14px; height: clamp(26rem, 72svh, 40rem); }
+    li { --c: 26px; flex: 1 1 0; min-width: 0; transition: flex-grow 0.8s var(--curva); } li.on { flex-grow: 4.2; }
+    button { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; text-align: left; cursor: pointer; color: var(--color-paper); background: var(--color-ink-2); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+    /* La imagen mide siempre lo mismo: al abrir el panel solo se descubre. */
+    .im { position: absolute; top: 0; bottom: 0; left: 50%; width: max(100%, 34rem); translate: -50% 0; } .im :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; } .im :global(.color) { opacity: 0; transition: opacity 0.7s; } .on .im :global(.color) { opacity: 1; }
+    .im::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(7 9 10 / 0.92)); }
+    .px { position: absolute; right: 18px; top: 18px; width: 14px; height: 14px; background: var(--color-lime); transition: rotate 0.8s var(--curva), scale 0.8s var(--curva); } .on .px { rotate: 180deg; scale: 1.6; }
+    .tx { position: absolute; left: 1.8rem; bottom: 1.8rem; width: 21rem; display: grid; gap: 0.35rem; opacity: 0; transform: translateY(14px); transition: opacity 0.25s, transform 0.5s var(--curva); } .on .tx { opacity: 1; transform: none; transition-delay: 0.28s; }
+    b { font-size: clamp(1.9rem, 2.8vw, 2.8rem); } i { font-style: normal; font-weight: 640; color: var(--color-lime); } em { margin-top: 0.4rem; font-style: normal; font-size: 1.1rem; line-height: 1.45; }
+    button:focus-visible { outline: 3px solid var(--color-lime); outline-offset: -8px; }
+    @media (max-width: 899px) {
+        .cab { grid-template-columns: minmax(0, 1fr); } ul { height: 28rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } li, li.on { flex: 0 0 78%; scroll-snap-align: center; } .im { width: 100%; }
+        .tx { left: 1.4rem; right: 1.4rem; bottom: 1.6rem; width: auto; opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { li, .im :global(.color), .px, .tx { transition: none; } }
+</style>
+<script>
+    import { gsap } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const s = document.querySelector<HTMLElement>('[data-jefes]');
+        if (!s) return;
+        const li = [...s.querySelectorAll<HTMLElement>('li')];
+        const abre = (x: HTMLElement) => li.forEach((y) => { y.classList.toggle('on', y === x); y.querySelector('button')!.setAttribute('aria-expanded', String(y === x)); });
+        li.forEach((x) => {
+            x.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') abre(x); });
+            x.querySelector('button')!.addEventListener('click', () => abre(x));
+            x.querySelector('button')!.addEventListener('focus', () => abre(x));
+        });
+        // En celular se abre el que queda al centro.
+        const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && matchMedia('(max-width: 899px)').matches) abre(e.target as HTMLElement); }), { root: s.querySelector('ul'), threshold: 0.75 });
+        li.forEach((x) => io.observe(x));
+        const mm = gsap.matchMedia(s);
+        mm.add('(prefers-reduced-motion: no-preference) and (min-width: 900px)', () => {
+            gsap.fromTo('button', { yPercent: (i: number) => 18 + i * 9 }, { yPercent: 0, ease: 'power2.out', stagger: 0.03, scrollTrigger: { trigger: 'ul', start: 'top 98%', end: 'top 35%', scrub: 0.5 } });
+        });
+        document.addEventListener('astro:before-swap', () => { io.disconnect(); mm.revert(); }, { once: true });
+    });
+</script>

@@ -1,0 +1,56 @@
+---
+// Seis lugares de Sucre en un celular horizontal. En escritorio cambian con el scroll; en celular, se deslizan.
+import Telefono from './Telefono.astro';
+import plaza from '../../assets/marca/zombi-plaza.webp';
+import cementerio from '../../assets/marca/zombi-cementerio.webp';
+import mercado from '../../assets/marca/zombi-mercado.webp';
+import orcko from '../../assets/marca/zombi-orcko.webp';
+import recoleta from '../../assets/marca/zombi-recoleta.webp';
+import glorieta from '../../assets/marca/zombi-glorieta.webp';
+const m = [
+    { n: 'Plaza 25 de Mayo', d: 'Los jardines, el monumento y los edificios que la rodean.', i: plaza },
+    { n: 'Cementerio General', d: 'La avenida de losas blancas y negras, entre mausoleos.', i: cementerio },
+    { n: 'Mercado Central', d: 'Los puestos de siempre, convertidos en campo de batalla.', i: mercado },
+    { n: 'Cal Orck’o', d: 'La pared de huellas y el parque de los dinosaurios.', i: orcko },
+    { n: 'La Recoleta', d: 'El claustro, la fuente y el templo.', i: recoleta },
+    { n: 'La Glorieta', d: 'Los jardines, la fuente y los salones del castillo.', i: glorieta },
+];
+import Tema from '../ui/Tema.astro';
+---
+<div class="mapas" data-mapas>
+    <div class="fijo">
+        <div class="ancho g">
+            <ol>{m.map((x) => <li><h3 class="titulo">{x.n}</h3><p>{x.d}</p><div class="solo"><Telefono horizontal><Tema src={x.i} alt={`${x.n} en Zombisaca`} widths={[640, 1000]} sizes="86vw" quality={80} /></Telefono></div></li>)}</ol>
+            <div class="tl" aria-hidden="true"><Telefono horizontal>{m.map((x) => <div class="cap"><Tema src={x.i} alt="" widths={[1000, 1600]} sizes="60vw" quality={82} /></div>)}</Telefono></div>
+        </div>
+    </div>
+</div>
+<style>
+    .tl { display: none; } ol { display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--margen) * -1); padding: 0 var(--margen) 3.5rem; scrollbar-width: none; } li { flex: 0 0 86%; scroll-snap-align: center; } li p { margin-top: 0.4rem; color: var(--color-niebla); } h3 { font-size: 1.6rem; } .solo { margin-top: 1.2rem; }
+    .vivo { height: 420svh; } .vivo .fijo { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: clip; } .vivo .g { display: grid; grid-template-columns: 0.5fr 1fr; gap: 5vw; align-items: center; } .vivo .solo { display: none; } .vivo .tl { display: block; margin-right: -4vw; }
+    .vivo ol { display: block; margin: 0; padding: 0; overflow: visible; } .vivo li { padding: 0.55rem 0; opacity: 0.3; transition: opacity 0.4s; } .vivo h3 { font-size: clamp(1.6rem, 2.7vw, 2.9rem); } .vivo li p { display: grid; grid-template-rows: 0fr; height: 0; opacity: 0; margin: 0; transition: opacity 0.4s; } .vivo li.on { opacity: 1; } .vivo li.on h3 { color: var(--color-acento); } .vivo li.on p { height: auto; font-size: 1.15rem; line-height: 1.45; opacity: 1; margin-top: 0.3rem; }
+    .cap { position: absolute; inset: 0; }
+    @media (max-width: 899px) { .solo { padding: 0 2px; } }
+</style>
+<script>
+    import { gsap, ScrollTrigger } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const s = document.querySelector<HTMLElement>('[data-mapas]');
+        if (!s) return;
+        const mm = gsap.matchMedia(s);
+        mm.add('(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)', () => {
+            s.classList.add('vivo');
+            const li = gsap.utils.toArray<HTMLElement>('li'), cap = gsap.utils.toArray<HTMLElement>('.cap');
+            const on = (n: number) => li.forEach((x, i) => x.classList.toggle('on', i === n));
+            on(0);
+            gsap.set(cap.slice(1), { clipPath: 'inset(0% 0% 0% 100%)' });
+            const tl = gsap.timeline({ defaults: { ease: 'power2.inOut' }, scrollTrigger: { trigger: s, start: 'top top', end: 'bottom bottom', scrub: 0.5, onUpdate: (t) => on(Math.min(li.length - 1, Math.floor(t.progress * li.length))) } });
+            cap.slice(1).forEach((c, i) => tl.to(c, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5 }, i + 0.75).fromTo(c.querySelectorAll('img'), { xPercent: 22 }, { xPercent: 0, duration: 0.5 }, i + 0.75));
+            tl.to({}, { duration: 0.75 });
+            gsap.fromTo('.tl', { rotate: 7, xPercent: 30 }, { rotate: 0, xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 90%', end: 'top top', scrub: 0.5 } });
+            ScrollTrigger.refresh();
+            return () => { s.classList.remove('vivo'); li.forEach((x) => x.classList.remove('on')); };
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

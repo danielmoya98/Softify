@@ -6,12 +6,13 @@ import Logo from '../ui/Logo.astro';
     <div class="ancho g">
         <p class="lead">Software que no duerme, hecho en Bolivia.</p>
         <nav aria-label="Secciones"><ul>
-            <li><a href="/#servicios">Servicios</a></li><li><a href="/#proyectos">Biblioverso</a></li><li><a href="/#proceso">Proceso</a></li><li><a href="/#precios">Precios</a></li>
+            <li><a href="/#servicios">Servicios</a></li><li><a href="/#proyectos">Trabajo</a></li><li><a href="/#proceso">Proceso</a></li><li><a href="/labs">Labs</a></li>
         </ul></nav>
         <ul>
-            <li><a href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct">WhatsApp {siteConfig.contact.formattedPhone}</a></li>
+            <li><a href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct">WhatsApp</a></li>
             <li><a href={`mailto:${siteConfig.contact.email}`}>{siteConfig.contact.email}</a></li>
             <li><a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a></li>
         </ul>
     </div>
     <div class="ancho gig"><Logo variante="palabra" class="w-full" /></div>
@@ -20,7 +21,7 @@ import Logo from '../ui/Logo.astro';
 <style>
     .pie { position: relative; z-index: 1; padding: 3.5rem 0 2rem; background: linear-gradient(transparent, var(--color-ink) 40%); overflow: hidden; }
     .g { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 3rem; } .lead { max-width: 18rem; }
-    a { display: inline-block; padding: 0.45rem 0; color: var(--color-niebla); transition: color 0.2s; } a:hover { color: var(--color-lime); }
+    a { display: inline-block; padding: 0.45rem 0; color: var(--color-niebla); transition: color 0.2s; } a:hover { color: var(--color-acento); }
     .gig { margin-top: 3rem; color: var(--color-ink-3); } .fin { margin-top: 2rem; color: var(--color-muted); font-size: 0.95rem; }
     @media (max-width: 899px) { .g { grid-template-columns: 1fr; gap: 1.6rem; } .pie { padding-bottom: 7rem; } }
 </style>

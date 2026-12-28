@@ -1,47 +1,46 @@
 ---
-// 4. Proceso: cuatro pasos junto a la propuesta impresa, y una cinta con lo que se puede conectar.
-import { Image } from 'astro:assets';
-import kit from '../../assets/img/kit.webp';
+// 6. Proceso: el píxel recorre los cuatro pasos con el scroll. Al lado, quién dirige.
 const pasos = [
-    { t: 'Diagnóstico', d: 'Hablamos de tu negocio y recibes plan, plazos y cotización.' },
+    { t: 'Diagnóstico', d: 'Hablamos de tu empresa y recibes plan, plazos y cotización por escrito.' },
     { t: 'Diseño', d: 'Recibes un prototipo que puedes tocar y aprobar con tu equipo.' },
     { t: 'Desarrollo', d: 'Ves avances funcionando cada 2 semanas.' },
-    { t: 'Lanzamiento', d: 'Publicamos el sistema, capacitamos a tu equipo y damos soporte.' },
+    { t: 'Lanzamiento', d: 'Publicamos, capacitamos a tu equipo y damos soporte.' },
 ];
-const c1 = ['Pedidos por WhatsApp', 'Cobro con QR', 'Reservas y agenda', 'Control de inventario', 'Facturación en línea', 'Recordatorios de pago'];
-const c2 = ['Catálogo de productos', 'Panel de ventas', 'Cierre de caja', 'Seguimiento de envíos', 'Reportes diarios', 'Varias sucursales'];
 ---
 <section id="proceso" class="proc">
-    <div class="ancho">
-        <h2 class="display t-lg" data-titulo>Sabes qué recibes en cada paso</h2>
-        <div class="g">
-            <ol>{pasos.map((p, i) => <li class="panel" data-reveal><span class="display" aria-hidden="true">{i + 1}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>)}</ol>
-            <div class="foto" data-reveal>
-                <div class="im"><Image src={kit} alt="Cuaderno, propuesta técnica y credencial de Softify sobre una mesa" widths={[520, 820, 1100]} sizes="(max-width: 899px) 92vw, 620px" quality={76} /></div>
-                <p class="sello">El código es tuyo desde el día 1</p>
-            </div>
+    <div class="ancho g">
+        <div class="izq">
+            <h2 class="display t-lg" data-titulo>Sabes qué recibes en cada paso</h2>
+            <p class="sello" data-reveal>El código es tuyo desde el día 1</p>
+            <p class="fund" data-reveal><b>Daniel Moya</b>, fundador. Dirige cada proyecto y lo tienes a un mensaje de distancia.</p>
         </div>
-    </div>
-    <div class="cintas" aria-label="Lo que podemos incluir en tu sistema">
-        {[c1, c2].map((c, i) => (
-            <div class:list={['cinta', { inv: i }]}>
-                <ul>{c.map((x) => <li>{x}</li>)}</ul><ul aria-hidden="true">{c.map((x) => <li>{x}</li>)}</ul><ul aria-hidden="true">{c.map((x) => <li>{x}</li>)}</ul>
-            </div>
-        ))}
+        <ol>
+            <span class="riel" aria-hidden="true"><i></i></span>
+            {pasos.map((p) => <li><h3 class="titulo">{p.t}</h3><p>{p.d}</p></li>)}
+        </ol>
     </div>
 </section>
 <style>
-    .proc { position: relative; padding: clamp(4rem, 10vh, 7rem) 0; overflow: clip; }
-    h2 { max-width: 16ch; }
-    .g { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(2.5rem, 6vh, 4rem); }
-    ol { display: grid; gap: 1rem; } ol li { --c: 18px; display: flex; gap: 1.6rem; align-items: center; padding: 1.3rem 1.6rem; }
-    ol span { font-size: 3.2rem; line-height: 1; color: var(--color-lime); min-width: 1.1em; } h3 { font-size: 1.35rem; font-weight: 640; } ol p { color: var(--color-niebla); margin-top: 0.25rem; line-height: 1.45; }
-    @media (min-width: 900px) { ol li:nth-child(even) { margin-left: 2.2rem; margin-right: -2.2rem; } }
-    .foto { position: relative; } .im { --c: 56px; overflow: hidden; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); } .im :global(img) { width: 100%; height: auto; display: block; }
-    .sello { position: absolute; left: -26px; bottom: -26px; max-width: 13.5rem; padding: 1.4rem 1.6rem; background: var(--color-lime); color: var(--color-ink); font-size: 1.45rem; line-height: 1.12; font-weight: 680; clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
-    .cintas { display: grid; gap: 0.8rem; margin-top: clamp(5rem, 12vh, 7.5rem); -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
-    .cinta { display: flex; width: max-content; animation: corre 46s linear infinite; } .inv { animation-direction: reverse; } .cintas:hover .cinta { animation-play-state: paused; }
-    .cinta ul { display: flex; } .cinta li { display: flex; align-items: center; gap: 0.8rem; margin-right: 0.8rem; padding: 0.8rem 1.3rem; background: var(--color-ink-3); font-weight: 540; white-space: nowrap; } .cinta li::before { content: ""; width: 9px; height: 9px; background: var(--color-lime); }
-    @keyframes corre { to { transform: translateX(-33.3333%); } }
-    @media (max-width: 899px) { .g { grid-template-columns: minmax(0, 1fr); } .sello { left: 0; font-size: 1.2rem; } .im { --c: 32px; } }
+    .proc { padding: clamp(4rem, 10vh, 7rem) 0; }
+    .g { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem clamp(3rem, 8vw, 9rem); } .izq { position: sticky; top: 8rem; align-self: start; } h2 { max-width: 12ch; }
+    .sello { display: inline-block; margin-top: 2.2rem; padding: 1rem 1.4rem; background: var(--color-lime); color: var(--color-noche); font-size: 1.25rem; font-weight: 680; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+    .fund { margin-top: 2.4rem; max-width: 23rem; font-size: 1.1rem; line-height: 1.5; color: var(--color-niebla); } .fund b { color: var(--color-paper); }
+    ol { position: relative; padding-left: 4.5rem; } li { padding: clamp(2.4rem, 7vh, 4.4rem) 0; } li:first-of-type { padding-top: 0.6rem; }
+    h3 { font-size: clamp(2rem, 3.8vw, 3.9rem); } li p { margin-top: 0.9rem; max-width: 27rem; font-size: 1.2rem; line-height: 1.5; color: var(--color-niebla); }
+    .riel { position: absolute; left: 0; top: 0.6rem; bottom: 0; width: 28px; } .riel::before { content: ""; position: absolute; left: 13px; top: 0; bottom: 0; width: 2px; background: var(--color-acero); } .riel i { position: absolute; left: 0; top: 0; width: 28px; height: 28px; background: var(--color-lime); }
+    @media (max-width: 899px) { .g { grid-template-columns: minmax(0, 1fr); } .izq { position: static; } ol { padding-left: 3.2rem; } .riel { width: 20px; } .riel::before { left: 9px; } .riel i { width: 20px; height: 20px; } }
 </style>
+<script>
+    import { gsap } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const s = document.getElementById('proceso');
+        if (!s) return;
+        const mm = gsap.matchMedia(s);
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            const ol = s.querySelector<HTMLElement>('ol')!, i = s.querySelector<HTMLElement>('.riel i')!;
+            gsap.to(i, { y: () => ol.offsetHeight - 40, rotate: 360, ease: 'none', scrollTrigger: { trigger: ol, start: 'top 55%', end: 'bottom 55%', scrub: 0.5, invalidateOnRefresh: true } });
+            gsap.utils.toArray<HTMLElement>('li').forEach((li) => gsap.fromTo(li, { opacity: 0.22 }, { opacity: 1, ease: 'none', scrollTrigger: { trigger: li, start: 'top 72%', end: 'top 46%', scrub: true } }));
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

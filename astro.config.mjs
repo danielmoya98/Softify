@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://softify.dev',
+  site: 'https://softify.onrender.com',
 
   image: {
     domains: ['images.unsplash.com', 'plus.unsplash.com', 'randomuser.me'],

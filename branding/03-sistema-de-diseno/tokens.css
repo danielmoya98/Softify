@@ -1,4 +1,4 @@
-/* Softify · tokens de diseño v1. Fuente única de verdad para color, tipo, espacio y forma. */
+/* Softify · tokens de diseño v1.1. Fuente única de verdad para color, tipo, espacio y forma. */
 :root{
   /* Color base */
   --vacio:#07090A; --casco:#101416; --blindaje:#1B2124; --acero:#343D41; --titanio:#8E9A9B; --senal:#F2F5F0;
@@ -8,7 +8,7 @@
   --ion:#6B7CFF; --ok:#3DDC97; --aviso:#FFB020; --error:#FF5C4D;
   /* Roles */
   --fondo:var(--vacio); --superficie:var(--casco); --superficie-2:var(--blindaje); --borde:var(--blindaje); --borde-fuerte:var(--acero);
-  --texto:var(--senal); --texto-2:var(--titanio); --accion:var(--voltio); --sobre-accion:var(--vacio);
+  --texto:var(--senal); --texto-2:var(--titanio); --accion:var(--voltio); --sobre-accion:var(--vacio); --acento-texto:var(--voltio);
   /* Tipografía */
   --f-display:"Softify Display","Archivo Variable",sans-serif;
   --f-texto:"Archivo Softify","Archivo Variable",system-ui,sans-serif;
@@ -20,4 +20,11 @@
   --c-sm:8px; --c-md:14px; --c-lg:28px;
   /* Movimiento */
   --d-rapido:140ms; --d-medio:320ms; --d-lento:720ms; --curva:cubic-bezier(.2,.9,.1,1);
+}
+/* Modo claro. En la página: <html data-tema="claro">. En una zona: class="claro".
+   Voltio no cambia, pero nunca se usa como color de texto: es fondo, con Vacío encima. */
+[data-tema="claro"],.claro{
+  --casco:#FFFFFF; --blindaje:#DFE5DD; --acero:#B7C1BA; --titanio:#59656A; --ion:#3F4FE0; --error:#C8321F;
+  --fondo:var(--senal); --superficie:var(--casco); --superficie-2:var(--blindaje); --borde:var(--blindaje); --borde-fuerte:var(--acero);
+  --texto:var(--vacio); --texto-2:var(--titanio); --acento-texto:var(--vacio);
 }

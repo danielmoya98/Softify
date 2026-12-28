@@ -1,0 +1,31 @@
+---
+// 7. Redes: portadas de los reels, en columnas que se mueven a distinto ritmo. En tono de marca; al pasar el cursor vuelve su color. Todas llevan al perfil.
+import { Image } from 'astro:assets';
+import { siteConfig } from '../../config/site';
+import venta from '../../assets/redes/venta.webp';
+import ventaM from '../../assets/marca/reel-venta.webp';
+import colegio from '../../assets/redes/colegio.webp';
+import colegioM from '../../assets/marca/reel-colegio.webp';
+import caja from '../../assets/redes/caja.webp';
+import cajaM from '../../assets/marca/reel-caja.webp';
+import escondite from '../../assets/redes/escondite.webp';
+import esconditeM from '../../assets/marca/reel-escondite.webp';
+import proceso from '../../assets/redes/proceso.webp';
+import procesoM from '../../assets/marca/reel-proceso.webp';
+const v = [[ventaM, venta], [colegioM, colegio], [cajaM, caja], [esconditeM, escondite], [procesoM, proceso]];
+---
+<section class="redes">
+    <div class="ancho cab"><h2 class="display t-lg" data-titulo>Míranos trabajar</h2><a class="btn" data-reveal href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer">Seguir a @softifybo</a></div>
+    <a class="tira" href={siteConfig.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Ver los videos de Softify en Instagram (se abre en otra pestaña)">
+        {v.map((x, i) => <span data-speed={[0.12, 0.3, 0.06, 0.24, 0.16][i]}><Image src={x[0]} alt="" widths={[320, 480, 640]} sizes="(max-width: 899px) 44vw, 20vw" quality={80} /><Image class="color" src={x[1]} alt="" widths={[320, 480, 640]} sizes="20vw" quality={80} /></span>)}
+    </a>
+</section>
+<style>
+    .redes { padding: clamp(5rem, 12vh, 8rem) 0; overflow: clip; } .cab { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem; flex-wrap: wrap; }
+    .tira { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(0.8rem, 1.6vw, 1.6rem); padding-inline: var(--margen); max-width: 1480px; margin: clamp(4rem, 11vh, 7rem) auto 2rem; }
+    span { --c: 22px; display: block; overflow: hidden; background: var(--color-ink-2); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); } span:nth-child(even) { margin-top: 3.5rem; margin-bottom: -3.5rem; }
+    span :global(img) { display: block; width: 100%; height: auto; transition: scale 0.7s var(--curva); } span:hover :global(img) { scale: 1.06; }
+    span { position: relative; } span :global(.color) { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0.5s, scale 0.7s var(--curva); } span:hover :global(.color) { opacity: 1; visibility: visible; }
+    @media (hover: none) { span :global(.color) { display: none; } }
+    @media (max-width: 899px) { .tira { grid-template-columns: repeat(3, 1fr); } span:nth-child(n + 4) { display: none; } span { --c: 12px; } }
+</style>

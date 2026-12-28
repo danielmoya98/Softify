@@ -1,27 +1,28 @@
 ---
-// 7. Cierre: el símbolo iluminado detrás del mensaje.
-import { Image } from 'astro:assets';
+// 8. Cierre: el dino despierto, listo para escuchar.
 import { siteConfig } from '../../config/site';
-import simbolo from '../../assets/img/simbolo.webp';
+import Dino from '../ui/Dino.astro';
 ---
 <section id="contacto" class="cierre">
-    <div class="im" aria-hidden="true"><Image src={simbolo} alt="" widths={[800, 1200, 1600]} sizes="(max-width: 899px) 170vw, 70vw" quality={76} /></div>
-    <div class="ancho">
-        <h2 class="display" data-titulo>Esta noche alguien te va a escribir</h2>
-        <p class="sub titulo" data-reveal>Que tu negocio le conteste.</p>
-        <div class="bts" data-reveal>
-            <button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="final-cta">Cotizar mi proyecto</button>
-            <a class="btn" href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct">Escribir por WhatsApp</a>
+    <div class="foco" aria-hidden="true"></div>
+    <div class="ancho g">
+        <div>
+            <h2 class="display" data-titulo>Cuéntanos tu idea. Estamos despiertos.</h2>
+            <p class="lead" data-reveal>Escribe qué necesitas y te respondemos con plan, plazo y precio por escrito.</p>
+            <div class="bts" data-reveal>
+                <button type="button" class="btn btn-lime" data-magnetic data-open-contact-modal data-cta-location="final-cta">Cotizar mi proyecto</button>
+                <a class="btn" href={`https://wa.me/${siteConfig.contact.phone}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct">Escribir por WhatsApp</a>
+            </div>
         </div>
-        <p class="nota" data-reveal>Cotiza en un minuto. Te responde un ingeniero.</p>
+        <div class="d"><Dino /></div>
     </div>
 </section>
 <style>
-    .cierre { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: min(92svh, 860px); padding: 6rem 0; }
-    .im { position: absolute; z-index: -1; right: -6%; top: 0; bottom: 0; width: 70%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 22%, #000 74%, transparent); mask-image: linear-gradient(90deg, transparent, #000 38%), linear-gradient(transparent, #000 22%, #000 74%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
-    .im :global(img) { width: 100%; height: 100%; object-fit: cover; }
-    h2 { font-size: clamp(2.2rem, 5.3vw, 5.4rem); max-width: 11ch; } .sub { font-size: clamp(1.4rem, 2.4vw, 2.3rem); color: var(--color-lime); margin-top: 1.3rem; }
-    .bts { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; } .nota { margin-top: 1.3rem; color: var(--color-niebla); }
-    @media (max-width: 899px) { .cierre { align-items: end; padding: 58vw 0 4rem; min-height: 0; } .im { width: 150%; right: -25%; bottom: auto; height: 84vw; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 60%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 60%, transparent); } }
+    .cierre { position: relative; isolation: isolate; overflow: clip; display: grid; align-items: center; min-height: min(100svh, 960px); padding: 6rem 0; }
+    .foco { position: absolute; inset: 0; z-index: -1; background: radial-gradient(46rem 38rem at 74% 52%, rgb(107 124 255 / 0.42), transparent 74%), var(--color-ink-2); -webkit-mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); mask-image: linear-gradient(transparent, #000 24%, #000 76%, transparent); }
+    .g { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; } h2 { font-size: clamp(2.3rem, 5.4vw, 5.6rem); line-height: 1; max-width: 11ch; } .lead { margin-top: 1.6rem; max-width: 30rem; } .bts { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 2.2rem; }
+    .d { position: relative; justify-self: center; width: min(100%, 33rem); }
+    :global([data-tema="claro"]) .foco { background: radial-gradient(44rem 36rem at 74% 52%, rgb(204 255 0 / 0.5), rgb(204 255 0 / 0.16) 45%, transparent 72%); }
+    @media (max-width: 899px) { .g { grid-template-columns: minmax(0, 1fr); } .d { order: -1; width: 74vw; margin-bottom: 1rem; } .cierre { padding: 4rem 0; } }
     @media (max-width: 420px) { .bts .btn { flex: 1 1 100%; } }
 </style>

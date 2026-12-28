@@ -1,0 +1,26 @@
+---
+// Imagen que cambia con el tema. Si junto a «x.webp» existe «x-dia.webp», de día se muestra esa.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata; alt: string; class?: string; widths?: number[]; sizes?: string; quality?: number; loading?: 'eager' | 'lazy'; fetchpriority?: 'high' }
+const { src, class: c, loading = 'lazy', fetchpriority, ...resto } = Astro.props;
+const dias = import.meta.glob<{ default: ImageMetadata }>('../../assets/marca/*-dia.webp', { eager: true });
+const nombre = src.src.split('/').pop()!.split('.')[0];
+const dia = dias[`../../assets/marca/${nombre}-dia.webp`]?.default;
+---
+<Image src={src} class:list={[c, dia && 'de-noche']} loading={loading} fetchpriority={fetchpriority} {...resto} />
+{dia && <Image src={dia} class:list={[c, 'de-dia']} loading="lazy" {...resto} />}
+<script>
+    // Pide y descomprime las pantallas del tema activo un poco antes de llegar a su sección, para que no traben el scroll: las que entran desde un lado llegarían vacías.
+    document.addEventListener('astro:page-load', () => {
+        const io = new IntersectionObserver((es) => es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const activa = document.documentElement.dataset.tema === 'claro' ? '.de-dia' : '.de-noche';
+            e.target.querySelectorAll<HTMLImageElement>(activa).forEach((i) => { i.loading = 'eager'; i.decode().catch(() => {}); });
+        }), { rootMargin: '120% 0px' });
+        const mira = () => { io.disconnect(); new Set([...document.querySelectorAll('.de-dia')].map((i) => i.closest('section')).filter((s) => s !== null)).forEach((s) => io.observe(s)); };
+        mira();
+        document.addEventListener('softify:tema', mira);
+        document.addEventListener('astro:before-swap', () => { io.disconnect(); document.removeEventListener('softify:tema', mira); }, { once: true });
+    });
+</script>

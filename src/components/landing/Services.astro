@@ -1,47 +1,97 @@
 ---
-// 3. Cuatro servicios alrededor de un teléfono en el que se puede conversar con el bot.
-import BotDemo from '../ui/BotDemo.astro';
-import bot from '../../assets/iconos/bot.svg?raw';
-import qr from '../../assets/iconos/cobro-qr.svg?raw';
-import web from '../../assets/iconos/web.svg?raw';
-import pos from '../../assets/iconos/pos.svg?raw';
+// 4. Servicios: cuatro tarjetas que se apilan con el scroll (sticky nativo; el script solo hunde la que queda atrás).
+import { Image } from 'astro:assets';
+import Dino from '../ui/Dino.astro';
+import kit from '../../assets/img/kit.webp';
 const s = [
-    { i: bot, t: 'Que alguien conteste', d: 'Un bot de IA responde, toma pedidos y agenda. Si el caso es especial, te pasa el chat.', p: 'whatsapp' },
-    { i: web, t: 'Que te encuentren y te escriban', d: 'Una web rápida, hasta con datos móviles, que lleva a tu WhatsApp.', p: 'web' },
-    { i: qr, t: 'Que el pago se confirme solo', d: 'Tu cliente paga con QR y el pedido avanza sin que revises comprobantes.', p: 'qr' },
-    { i: pos, t: 'Que todo cuadre', d: 'Caja, inventario y facturación en un solo sistema.', p: 'pos' },
+    { k: 'sis', t: 'Apps y sistemas', d: 'Ventas, inventario, reservas o notas en un solo lugar, hecho para como trabaja tu equipo.', l: ['Apps para Android y iOS', 'Paneles y reportes', 'Cobro con QR y facturación, si los necesitas'], p: 'app o sistema' },
+    { k: 'web', t: 'Webs que venden', d: 'Una página rápida que explica qué haces y lleva a la gente a escribirte.', l: ['Diseño y textos', 'Animación a medida', 'Medición de visitas y contactos'], p: 'web' },
+    { k: 'mar', t: 'Marca completa', d: 'Una identidad que se ve igual en tu local, tu web y tus redes.', l: ['Logo y manual', 'Papelería y piezas para redes', 'Mascota animada, si va contigo'], p: 'marca' },
+    { k: 'man', t: 'Mantenimiento', d: 'Seguimos después de publicar, para que tu sistema no se quede solo.', l: ['Respaldos', 'Mejoras y correcciones', 'Alguien que contesta'], p: 'mantenimiento' },
 ];
 ---
 <section id="servicios" class="serv">
-    <div class="pixeles"></div><div class="haces"></div>
-    <div class="ancho">
-        <div class="cab">
-            <h2 class="display t-lg" data-titulo>Cuatro problemas que resolvemos</h2>
-            <p class="lead" data-reveal>Escríbele al bot del teléfono. Es una pastelería de ejemplo, y contesta al instante.</p>
-        </div>
-        <div class="g">
-            {s.map((x, i) => (
-                <article class="panel" style={`grid-area:${'abcd'[i]}`} data-reveal>
-                    <span class="ic" aria-hidden="true" set:html={x.i} />
-                    <h3>{x.t}</h3><p>{x.d}</p>
-                    <button type="button" class="btn btn-sm" data-open-contact-modal data-service-preset={x.p} data-cta-location="services" aria-label={`Cotizar: ${x.t}`}>Cotizar</button>
-                </article>
-            ))}
-            <div class="tel" data-reveal><BotDemo /></div>
-        </div>
-        <div class="panel tira" data-reveal><p>¿No sabes cuál necesitas? Cuéntanos el problema y te decimos por dónde empezar.</p><button type="button" class="btn btn-lime btn-sm" data-open-contact-modal data-cta-location="services-tira">Contar mi caso</button></div>
+    <div class="ancho"><h2 class="display t-lg" data-titulo>Lo que podemos hacer por tu empresa</h2></div>
+    <div class="ancho pila oscuro">
+        {s.map((x, i) => (
+            <article class:list={['tar', x.k]} style={`--i:${i}`}>
+                <div class="cara">
+                    <div class="tx">
+                        <h3 class="display">{x.t}</h3>
+                        <p>{x.d}</p>
+                        <ul>{x.l.map((y) => <li>{y}</li>)}</ul>
+                        <button type="button" class:list={['btn', { 'btn-ink': x.k !== 'web', 'btn-lime': x.k === 'web' }]} data-open-contact-modal data-service-preset={x.p} data-cta-location={`servicio-${x.k}`} aria-label={`Cotizar: ${x.t}`}>Cotizar</button>
+                    </div>
+                    <div class="vis" aria-hidden="true">
+                        {x.k === 'sis' && <div class="esc e-app">
+                            <div class="pz barras"><i></i><i></i><i></i><i></i><i></i></div>
+                            <div class="pz lista"><i></i><i></i><i></i></div>
+                            <Dino class="dn"><g><path d="M178 452H422L434 464V590H166V464Z" fill="#101416"/><path d="M150 588H450V600L440 608H160L150 600Z" fill="#343d41"/><rect class="pulso" x="283" y="505" width="34" height="34" rx="4" fill="#CCFF00"/></g></Dino>
+                        </div>}
+                        {x.k === 'web' && <div class="esc e-web">
+                            <div class="ventana"><div class="barra"><i></i><i></i><i></i></div><div class="cont"><b class="display">Tu marca</b><b class="display">primero</b><u></u><u></u><em>Comprar</em></div>
+                                <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2L20 13L12.500 14L9 21Z" fill="#f2f5f0" stroke="#07090a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+                            <Dino class="dn" />
+                        </div>}
+                        {x.k === 'mar' && <Image class="foto" src={kit} alt="" widths={[700, 1100]} sizes="(max-width: 899px) 100vw, 50vw" quality={78} />}
+                        {x.k === 'man' && <div class="esc e-man">
+                            <div class="pz estado"><p><i></i>Respaldo al día</p><p><i></i>Sistema en línea</p><p><i></i>Todo actualizado</p></div>
+                            <Dino casco llave class="dn" />
+                        </div>}
+                    </div>
+                </div>
+            </article>
+        ))}
     </div>
 </section>
 <style>
-    .serv { position: relative; isolation: isolate; overflow: clip; padding: clamp(5rem, 12vh, 8rem) 0; }
-    .cab { text-align: center; } h2 { max-width: 17ch; margin-inline: auto; } .lead { max-width: 33rem; margin: 1.2rem auto 0; }
-    .g { display: grid; grid-template: "a t b" 1fr "c t d" 1fr / 1fr minmax(0, 390px) 1fr; gap: 1.4rem; margin-top: clamp(2.5rem, 6vh, 4rem); }
-    .tel { grid-area: t; }
-    article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.5rem, 2.2vw, 2.2rem); --f: linear-gradient(150deg, #1a2023, #0c1012 60%); }
-    .ic { display: grid; place-items: center; width: 60px; height: 60px; background: var(--color-lime); color: var(--color-ink); --sf-voltio: var(--color-ink); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
-    .ic :global(svg) { width: 32px; height: 32px; } .ic :global([fill="#CCFF00"]), .ic :global([fill="#ccff00"]) { fill: var(--color-ink); } .ic :global([stroke="#CCFF00"]) { stroke: var(--color-ink); }
-    h3 { margin: 1.4rem 0 0.6rem; font-size: clamp(1.35rem, 1.8vw, 1.75rem); font-weight: 640; line-height: 1.15; } article p { color: var(--color-niebla); line-height: 1.5; font-size: 1.08rem; margin-bottom: 1.4rem; } article .btn { margin-top: auto; }
-    .tira { --c: 18px; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; margin-top: 1.4rem; padding: 1.2rem 1.6rem; font-size: 1.15rem; font-weight: 560; }
-    @media (max-width: 1099px) { .g { grid-template: "t t" auto "a b" auto "c d" auto / 1fr 1fr; } .tel { width: min(100%, 390px); margin-inline: auto; } }
-    @media (max-width: 640px) { .g { grid-template: "t" "a" "c" "b" "d" / minmax(0, 1fr); gap: 1rem; } .tira { flex-direction: column; align-items: flex-start; } }
+    :global([data-tema="claro"]) .mar { --f: #fff; }
+    .serv { position: relative; padding: clamp(5rem, 14vh, 9rem) 0 clamp(3rem, 8vh, 6rem); } h2 { max-width: 16ch; }
+    .pila { margin-top: clamp(2.5rem, 7vh, 4.5rem); }
+    .tar { position: sticky; top: calc(5.4rem + var(--i) * 14px); padding-bottom: 2rem; }
+    .cara { --c: 44px; position: relative; display: grid; grid-template-columns: 0.8fr 1fr; min-height: min(74svh, 680px); overflow: hidden; background: var(--f); color: var(--t); transform-origin: 50% 0; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
+    .sis { --f: var(--color-lime); --t: var(--color-ink); } .web { --f: var(--color-ink-3); --t: var(--color-paper); } .mar { --f: var(--color-paper); --t: var(--color-ink); } .man { --f: var(--color-lime); --t: var(--color-ink); }
+    .tx { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(1.8rem, 4vw, 4rem); padding-right: 1rem; }
+    h3 { font-size: clamp(2.1rem, 4.5vw, 4.7rem); line-height: 0.98; } .tx > p { margin-top: 1.4rem; max-width: 26rem; font-size: 1.25rem; line-height: 1.42; font-weight: 500; }
+    ul { margin: auto 0 1.8rem; padding-top: 1.6rem; } li { display: flex; gap: 0.8rem; align-items: baseline; padding: 0.28rem 0; font-size: 1.05rem; font-weight: 560; } li::before { content: ""; flex: none; width: 9px; height: 9px; background: currentColor; }
+    .vis { position: relative; min-height: 18rem; }
+    .vis :global(.foto) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%); }
+    /* Fuera de pantalla o tapada por la tarjeta siguiente, la escena no se dibuja ni se anima. */
+    .esc { position: absolute; inset: 0; content-visibility: auto; } .tapada .esc { content-visibility: hidden; } .cara { will-change: transform; } .vis :global(.dn) { position: absolute; }
+    .pz { position: absolute; background: var(--color-ink); color: var(--color-paper); clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+    .e-app :global(.dn) { inset: 14% 12% 5% 16%; } .e-app .pz { z-index: 1; animation: flota 5s ease-in-out infinite alternate; }
+    .barras { left: 3%; top: 15%; width: 28%; aspect-ratio: 1.25; display: flex; align-items: flex-end; gap: 7%; padding: 3.5%; } .barras i { flex: 1; height: 100%; background: var(--color-lime); transform-origin: 0 100%; animation: sube 3.6s ease-in-out infinite alternate; } .barras i:nth-child(1) { --a: 0.3; --z: 0.55; } .barras i:nth-child(2) { --a: 0.65; --z: 0.4; animation-delay: -1s; } .barras i:nth-child(3) { --a: 0.45; --z: 0.8; animation-delay: -2s; } .barras i:nth-child(4) { --a: 0.9; --z: 0.6; animation-delay: -0.5s; } .barras i:nth-child(5) { --a: 0.7; --z: 1; animation-delay: -1.6s; }
+    .lista { right: 5%; top: 9%; width: 25%; padding: 3.2%; animation-delay: -2.4s !important; } .lista i { display: block; height: 10px; margin: 9px 0; background: linear-gradient(90deg, var(--color-lime) 10px, transparent 10px 20px, var(--color-acero) 20px); }
+    .pulso { animation: late 2.4s ease-in-out infinite; }
+    .ventana { position: absolute; left: 2%; right: 9%; top: 12%; bottom: 17%; background: var(--color-ink); border: 1.5px solid var(--color-acero); } .barra { display: flex; gap: 8px; padding: 13px 16px; border-bottom: 1.5px solid var(--color-acero); } .barra i { width: 10px; height: 10px; background: var(--color-acero); } .barra i:first-child { background: var(--color-lime); }
+    .cont { padding: 6% 7%; } .cont b { display: block; width: max-content; font-size: clamp(1.7rem, 3.9vw, 4rem); line-height: 1.02; color: var(--color-paper); } .cont b + b { color: var(--color-lime); } .cont u { display: block; height: 10px; width: 46%; margin-top: 12px; background: var(--color-ink-3); } .cont b + u { margin-top: 26px; width: 54%; }
+    .cont em { display: inline-block; margin-top: 26px; padding: 0.7rem 1.4rem; font-style: normal; font-weight: 650; background: var(--color-lime); color: var(--color-ink); animation: clic 6s infinite; } .cursor { position: absolute; left: 24%; bottom: 13%; width: 34px; animation: cursor 6s var(--curva) infinite; }
+    .e-web :global(.dn) { right: 0; bottom: 3%; width: 45%; height: 62%; }
+    .e-man :global(.dn) { inset: 7% 0 5% 20%; } .estado { left: 2%; top: 16%; z-index: 1; padding: 1.3rem 1.7rem; font-weight: 600; animation: flota 5s ease-in-out infinite alternate; } .estado p { display: flex; align-items: center; gap: 0.8rem; padding: 0.35rem 0; } .estado i { width: 12px; height: 12px; background: var(--color-lime); animation: late 2.4s infinite; } .estado p:nth-child(2) i { animation-delay: -0.8s; } .estado p:nth-child(3) i { animation-delay: -1.6s; }
+    @keyframes flota { from { transform: translateY(-9px); } to { transform: translateY(9px); } } @keyframes sube { from { transform: scaleY(var(--a)); } to { transform: scaleY(var(--z)); } } @keyframes late { 50% { opacity: 0.35; } }
+    @keyframes cursor { 0%, 8% { transform: translate(190px, -170px); } 38%, 62% { transform: none; } 48% { transform: scale(0.82); } 92%, 100% { transform: translate(190px, -170px); } } @keyframes clic { 0%, 45%, 54%, 100% { transform: none; } 49% { transform: scale(0.92); } }
+    @media (prefers-reduced-motion: reduce) { .vis * { animation: none !important; } }
+    @media (max-width: 899px) {
+        .tar { top: calc(4.6rem + var(--i) * 8px); padding-bottom: 1.2rem; } .cara { --c: 24px; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 15rem; min-height: 0; } .tx { padding: 1.8rem 1.4rem 1.4rem; } .tx > p { font-size: 1.1rem; } ul { margin: 0 0 1.2rem; padding-top: 1rem; }
+        .vis { min-height: 0; } .vis :global(.foto) { clip-path: none; } .e-app :global(.dn) { inset: 0 18% 0 22%; } .lista, .barras { top: 6%; } .barras { left: 6%; } .ventana { left: 7%; right: 7%; top: 0; bottom: 0; border-bottom: 0; } .cont { padding: 1rem 1.2rem; } .cont b { font-size: 1.7rem; } .cont em { margin-top: 16px; padding: 0.4rem 0.9rem; } .cont b + u { margin-top: 14px; } .cont u { height: 7px; margin-top: 8px; } .e-web :global(.dn) { width: 44%; height: 76%; bottom: 0; right: 2%; } .e-man :global(.dn) { inset: 0 0 0 42%; } .estado { left: 6%; top: 10%; padding: 0.8rem 1rem; font-size: 0.9rem; }
+    }
+    @media (max-height: 640px) { .tar { position: relative; top: 0; } }
 </style>
+<script>
+    import { gsap } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const s = document.getElementById('servicios');
+        if (!s) return;
+        const mm = gsap.matchMedia(s);
+        mm.add('(prefers-reduced-motion: no-preference) and (min-height: 641px)', () => {
+            const t = gsap.utils.toArray<HTMLElement>('.tar');
+            t.forEach((el, i) => {
+                const sig = t[i + 1];
+                if (sig) gsap.to(el.querySelector('.cara'), { scale: 0.9 + i * 0.015, ease: 'none', scrollTrigger: { trigger: sig, start: 'top 95%', end: 'top 12%', scrub: true, onUpdate: (st) => el.classList.toggle('tapada', st.progress === 1) } });
+                const v = el.querySelector('.foto, .esc');
+                if (v) gsap.fromTo(v, { yPercent: v.matches('.foto') ? 0 : 20, scale: v.matches('.foto') ? 1.22 : 1 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 10%', scrub: true } });
+            });
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

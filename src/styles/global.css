@@ -29,6 +29,10 @@
   --color-ion: #6b7cff;
   --color-muted: #8e9a9b;
   --color-niebla: #c9d0cd;
+  /* Fijos: no cambian con el tema. noche = texto sobre lima. */
+  --color-noche: #07090a;
+  /* Acento para texto: lima de noche, tinta de día (el lima no se lee sobre claro). */
+  --color-acento: #ccff00;
 
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Softify Display", "Archivo Variable", sans-serif;
@@ -39,6 +43,29 @@
   --curva: cubic-bezier(0.2, 0.9, 0.1, 1);
   --margen: clamp(1.25rem, 5vw, 5rem);
 }
+
+:root { --barra-borde: #2a3236; --barra: linear-gradient(100deg, #161b1e, #0c1012 60%, #161b1e); --haz: rgb(236 255 190 / 0.34); --haz-suave: rgb(242 245 240 / 0.05); --chasis: #0c1012; --filo: #6d7a7f; --contorno: #000; --base: linear-gradient(#59656a, #2a3236 32%, #14191c); --muesca: #14191c; --velo: 0%; color-scheme: dark; }
+
+/* Modo claro: cambian los papeles, no la marca. El lima sigue siendo la señal, siempre como superficie con tinta encima. */
+:root[data-tema="claro"] {
+  --color-ink: #f2f5f0; --color-ink-2: #ffffff; --color-ink-3: #dfe5dd; --color-acero: #b7c1ba;
+  --color-paper: #07090a; --color-niebla: #343d41; --color-muted: #59656a; --color-acento: #07090a; --color-ion: #3f4fe0;
+  --barra-borde: #cfd7ce; --barra: linear-gradient(#ffffff, #ffffff);
+  --haz: rgb(204 255 0 / 0.55); --haz-suave: rgb(204 255 0 / 0.08);
+  --chasis: #fafbf9; --filo: #b7c1ba; --contorno: #dfe5dd; --base: linear-gradient(#ffffff, #d5dcd4 32%, #b3bdb6); --muesca: #a7b2aa; --velo: 16%;
+  --sombra-equipo: rgb(7 9 10 / 0.32);
+  color-scheme: light;
+}
+/* Isla de noche: lo que vive sobre fondo oscuro o arte conserva los colores de noche en ambos temas. */
+.oscuro {
+  --color-ink: #07090a; --color-ink-2: #101416; --color-ink-3: #1b2124; --color-acero: #343d41;
+  --color-paper: #f2f5f0; --color-niebla: #c9d0cd; --color-muted: #8e9a9b; --color-acento: #ccff00; --color-ion: #6b7cff;
+}
+@layer base { .oscuro { color: var(--color-paper); } }
+/* Parejas de imágenes de Tema.astro */
+:root[data-tema="claro"] .de-noche, :root:not([data-tema="claro"]) .de-dia { display: none !important; }
+/* Cambio de tema: el nuevo color se abre como un píxel desde el botón. */
+.cambia-tema::view-transition-old(root), .cambia-tema::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 
 html {
   font-family: var(--font-sans);
@@ -54,7 +81,7 @@ html {
 
 section:focus { outline: none; }
 
-::selection { background: var(--color-lime); color: var(--color-ink); }
+::selection { background: var(--color-lime); color: var(--color-noche); }
 
 @layer components {
 .ancho { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: var(--margen); }
@@ -78,7 +105,7 @@ section:focus { outline: none; }
 .btn::after { content: ""; width: 8px; height: 8px; background: currentColor; transition: transform 0.4s var(--curva); }
 .btn:hover { background: var(--color-acero); }
 .btn:hover::after { transform: translateX(6px) rotate(90deg); }
-.btn-lime { background: var(--color-lime); color: var(--color-ink); }
+.btn-lime { background: var(--color-lime); color: var(--color-noche); }
 .btn-lime:hover { background: var(--color-lime-claro); }
 .btn-ink { background: var(--color-ink); color: var(--color-paper); }
 .btn-ink:hover { background: var(--color-ink-3); }
@@ -103,7 +130,7 @@ section:focus { outline: none; }
 }
 .haces::before, .haces::after {
   content: ""; position: absolute; top: -16%; width: 34%; height: 105%;
-  background: linear-gradient(90deg, transparent, rgb(242 245 240 / 0.05) 34%, rgb(236 255 190 / 0.34) 50%, rgb(242 245 240 / 0.05) 62%, transparent);
+  background: linear-gradient(90deg, transparent, var(--haz-suave) 34%, var(--haz) 50%, var(--haz-suave) 62%, transparent);
   -webkit-mask-image: linear-gradient(#000 20%, transparent 92%); mask-image: linear-gradient(#000 20%, transparent 92%);
 }
 .haces::before { left: 0; transform: rotate(-36deg); }
@@ -124,7 +151,7 @@ section:focus { outline: none; }
 ::-webkit-scrollbar-track { background: var(--color-ink); }
 ::-webkit-scrollbar-thumb { background: var(--color-acero); }
 
-:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }

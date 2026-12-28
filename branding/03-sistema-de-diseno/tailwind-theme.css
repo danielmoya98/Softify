@@ -9,3 +9,7 @@
   --font-mono:"Cascadia Mono",Consolas,monospace;
   --ease-softify:cubic-bezier(.2,.9,.1,1);
 }
+/* Modo claro: cambian los papeles, Voltio se mantiene y solo se usa como fondo. */
+[data-tema="claro"] {
+  --color-casco:#FFFFFF; --color-blindaje:#DFE5DD; --color-acero:#B7C1BA; --color-titanio:#59656A; --color-ion:#3F4FE0; --color-error:#C8321F;
+}

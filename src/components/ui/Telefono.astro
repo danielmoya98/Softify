@@ -1,0 +1,15 @@
+---
+// Mockup de teléfono en CSS, vertical u horizontal.
+interface Props { class?: string; horizontal?: boolean }
+const { class: c, horizontal = false, ...resto } = Astro.props;
+---
+<div class:list={['tel', c, { h: horizontal }]} {...resto}><div class="vid" data-pantalla><slot /></div></div>
+<style>
+    /* De día la cámara pasa al marco: sobre una pantalla clara taparía el texto. */
+    :global([data-tema="claro"]) .tel:not(.h)::after { top: 0.75%; width: 13%; height: 0.5%; background: var(--filo); }
+    .tel { --r: 13% / 6.2%; position: relative; width: 100%; padding: 3.4%; background: var(--chasis); border: 1.5px solid var(--filo); border-radius: var(--r); box-shadow: 0 0 0 1px var(--contorno), 0 50px 90px -28px var(--sombra-equipo, rgb(0 0 0 / 0.85)), 0 40px 110px -40px rgb(204 255 0 / 0.32); }
+    .tel::after { content: ""; position: absolute; top: 3%; left: 50%; width: 24%; height: 1.9%; translate: -50% 0; background: #0c1012; border-radius: 99px; }
+    .vid { position: relative; overflow: hidden; aspect-ratio: 9 / 19.5; border-radius: 10.500% / 4.9%; background: var(--color-ink-3); } .vid :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+    .h { --r: 5.6% / 11.6%; padding: 1.5%; } .h .vid { aspect-ratio: 19.5 / 10; border-radius: 4.4% / 8.6%; } .h .vid :global(img) { object-position: 50% 50%; }
+    .h::after { top: 50%; left: 2.4%; width: 1.3%; height: 20%; translate: 0 -50%; }
+</style>

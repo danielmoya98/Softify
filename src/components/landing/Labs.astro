@@ -1,0 +1,41 @@
+---
+// 5. Labs: una franja discreta. Lo que vendemos es software; esto muestra hasta dónde llega el equipo.
+import Telefono from '../ui/Telefono.astro';
+import arte from '../../assets/marca/zombi-duo.webp';
+import juego from '../../assets/marca/zombi-plaza.webp';
+import Tema from '../ui/Tema.astro';
+---
+<section id="labs" class="labs">
+    <div class="fondo" aria-hidden="true"><Tema src={arte} alt="" widths={[900, 1400, 2048]} sizes="100vw" quality={72} /></div>
+    <div class="ancho g">
+        <div class="tx"><h2 class="display t-lg" data-titulo>Un laboratorio propio</h2><div data-reveal><p class="lead">Aparte de los proyectos de clientes, en Softify Labs probamos ideas y técnicas nuevas. La de ahora es Zombisaca, un shooter para celular.</p><a class="btn" href="/labs">Entrar a Labs</a></div></div>
+        <div class="tl"><Telefono horizontal><Tema src={juego} alt="Una partida de Zombisaca en un celular horizontal" widths={[640, 1100, 1600]} sizes="(max-width: 899px) 92vw, 56vw" quality={82} /></Telefono></div>
+    </div>
+</section>
+<style>
+    /* De día el arte queda como una marca de agua y se despeja detrás del texto. */
+    :global([data-tema="claro"]) .fondo { opacity: 0.42; }
+    /* Funde el arte con la página arriba y abajo, y lo despeja detrás del texto. */
+    .labs::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(var(--color-ink), color-mix(in srgb, var(--color-ink) 60%, transparent) 14%, transparent 32%, transparent 68%, color-mix(in srgb, var(--color-ink) 60%, transparent) 86%, var(--color-ink)); }
+    :global([data-tema="claro"]) .labs::after { background: linear-gradient(var(--color-ink), color-mix(in srgb, var(--color-ink) 60%, transparent) 14%, transparent 32%, transparent 68%, color-mix(in srgb, var(--color-ink) 60%, transparent) 86%, var(--color-ink)), linear-gradient(90deg, color-mix(in srgb, var(--color-ink) 92%, transparent) 10%, color-mix(in srgb, var(--color-ink) 72%, transparent) 40%, transparent 72%); }
+    @media (max-width: 899px) { :global([data-tema="claro"]) .fondo { opacity: 0.22; } }
+    .labs { position: relative; isolation: isolate; padding: clamp(6rem, 18vh, 11rem) 0; overflow: clip; }
+    .fondo { position: absolute; z-index: -1; inset: -12% 0; opacity: 0.2; -webkit-mask-image: linear-gradient(transparent 8%, #000 40%, #000 60%, transparent 92%); mask-image: linear-gradient(transparent 8%, #000 40%, #000 60%, transparent 92%); } .fondo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .g { display: grid; grid-template-columns: 0.62fr 1fr; gap: 3rem 5vw; align-items: center; } h2 { font-size: clamp(2rem, 3.7vw, 4rem); } .lead { margin-top: 1.5rem; max-width: 28rem; } .btn { margin-top: 1.8rem; }
+    .tl, .fondo { will-change: transform; }
+    @media (max-width: 899px) { .g { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+    import { gsap } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const s = document.querySelector<HTMLElement>('section.labs');
+        if (!s) return;
+        const mm = gsap.matchMedia(s);
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            const st = { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true };
+            gsap.fromTo('.fondo', { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: st });
+            gsap.fromTo('.tl', { xPercent: 45, rotate: 10 }, { xPercent: 0, rotate: -2, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 85%', end: 'center 55%', scrub: 0.6 } });
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

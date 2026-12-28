@@ -1,19 +1,27 @@
 ---
-// src/components/common/WhatsAppFloat.astro
 // Botón flotante de WhatsApp en escritorio (en móvil lo reemplaza la barra fija).
+// Lleva el chaflán de la marca y aparece al dejar la primera pantalla, para no competir con el mensaje.
 import { siteConfig } from '../../config/site';
 ---
-
-<a
-    href={`https://wa.me/${siteConfig.contact.phone}?text=${encodeURIComponent('Hola Softify, quiero hacer una consulta.')}`}
-    target="_blank"
-    rel="noopener noreferrer"
-    data-track="whatsapp_direct"
-    aria-label="Escribir por WhatsApp"
-    class="wa-float group fixed bottom-6 right-6 z-40 hidden items-center bg-lime py-3 pl-3 pr-3 text-ink shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] transition-[padding] duration-500 hover:pr-6 md:flex"
->
-    <span class="flex h-11 w-11 items-center justify-center bg-ink text-lime">
-        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
-    </span>
-    <span class="max-w-0 overflow-hidden whitespace-nowrap font-bold transition-[max-width] duration-500 group-hover:max-w-[12rem] group-hover:pl-3">Escríbenos</span>
+<a href={`https://wa.me/${siteConfig.contact.phone}?text=${encodeURIComponent('Hola Softify, quiero hacer una consulta.')}`} target="_blank" rel="noopener noreferrer" data-track="whatsapp_direct" aria-label="Escríbenos por WhatsApp" class="wa">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+    <span>Escríbenos</span>
 </a>
+<style>
+    .wa { --c: 16px; position: fixed; right: 1.75rem; bottom: 1.75rem; z-index: 40; display: flex; align-items: center; height: 64px; padding: 0 18px; background: var(--color-lime); color: var(--color-noche); font-weight: 660; clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); transition: background-color 0.2s, translate 0.5s var(--curva), opacity 0.3s, visibility 0.3s; }
+    .wa.espera { translate: 0 140%; opacity: 0; visibility: hidden; }
+    .wa svg { flex: none; } .wa span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.5s var(--curva), padding 0.5s var(--curva); }
+    .wa:hover, .wa:focus-visible { background: var(--color-lime-claro); } .wa:hover span, .wa:focus-visible span { max-width: 9rem; padding: 0 0.6rem 0 0.8rem; }
+    .wa:focus-visible { outline: 3px solid var(--color-noche); outline-offset: -7px; }
+    @media (max-width: 767px) { .wa { display: none; } }
+</style>
+<script>
+    document.addEventListener('astro:page-load', () => {
+        const b = document.querySelector<HTMLElement>('.wa');
+        if (!b) return;
+        const f = () => b.classList.toggle('espera', scrollY < innerHeight * 0.5);
+        f();
+        addEventListener('scroll', f, { passive: true });
+        document.addEventListener('astro:before-swap', () => removeEventListener('scroll', f), { once: true });
+    });
+</script>

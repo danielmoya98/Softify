@@ -1,0 +1,82 @@
+---
+// Fondo vivo: rejilla de ventanas que se encienden solas y al paso del cursor. Canvas 2D, se detiene fuera de pantalla.
+---
+<canvas class="ventanas" aria-hidden="true" data-ventanas></canvas>
+<style>
+    .ventanas { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; pointer-events: none; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+</style>
+<script>
+    import { prefersReducedMotion } from '../../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const c = document.querySelector<HTMLCanvasElement>('[data-ventanas]');
+        const x = c?.getContext('2d');
+        if (!c || !x) return;
+        const zona = c.parentElement!;
+        const quieto = prefersReducedMotion();
+        const ctrl = new AbortController();
+        let T = 56, cols = 0, filas = 0, luz = new Float32Array(0), meta = new Float32Array(0), tono = new Uint8Array(0);
+        let raf = 0, ver = false, ant = 0, prox = 0, ux = -1, uy = -1;
+
+        const pinta = () => {
+            const dia = document.documentElement.dataset.tema === 'claro';
+            x.clearRect(0, 0, c.width, c.height);
+            for (let i = 0; i < luz.length; i++) {
+                const v = luz[i];
+                if (v < 0.012) continue;
+                x.globalAlpha = !dia ? v : tono[i] === 0 ? Math.min(1, v * 4) : v * 0.6;
+                x.fillStyle = tono[i] === 0 ? '#ccff00' : tono[i] === 1 ? (dia ? '#07090a' : '#f2f5f0') : '#6b7cff';
+                x.fillRect((i % cols) * T + 1, ((i / cols) | 0) * T + 1, T - 2, T - 2);
+            }
+            x.globalAlpha = 1;
+        };
+        const mide = () => {
+            // Se mide el propio lienzo (no la sección) para que cada ventana salga cuadrada.
+            const r = { width: c.clientWidth, height: c.clientHeight };
+            T = r.width < 700 ? 40 : 56;
+            c.width = r.width; c.height = r.height;
+            cols = Math.ceil(r.width / T); filas = Math.ceil(r.height / T);
+            luz = new Float32Array(cols * filas); meta = new Float32Array(cols * filas); tono = new Uint8Array(cols * filas);
+            for (let i = 0; i < luz.length; i++) {
+                tono[i] = Math.random() < 0.62 ? 1 : Math.random() < 0.8 ? 0 : 2;
+                if (Math.random() < 0.08) luz[i] = meta[i] = 0.02 + Math.random() * 0.035;
+            }
+            pinta();
+        };
+        const prende = (cx: number, cy: number, f: number) => {
+            if (cx < 0 || cy < 0 || cx >= cols || cy >= filas) return;
+            const i = cy * cols + cx;
+            luz[i] = Math.max(luz[i], f);
+        };
+        const paso = (t: number) => {
+            raf = ver ? requestAnimationFrame(paso) : 0;
+            const d = t - ant;
+            if (d < 30) return; // ~30 cuadros por segundo bastan para luces
+            ant = t;
+            if (t > prox) { // alguien enciende o apaga una ventana
+                prox = t + 90;
+                const i = (Math.random() * luz.length) | 0;
+                meta[i] = meta[i] > 0 ? 0 : Math.random() < 0.3 ? 0.02 + Math.random() * 0.06 : 0;
+            }
+            const k = 1 - Math.exp(-Math.min(d, 80) / 520);
+            for (let i = 0; i < luz.length; i++) luz[i] += (meta[i] - luz[i]) * k;
+            pinta();
+        };
+        zona.addEventListener('pointermove', (e) => {
+            if (quieto || e.pointerType === 'touch') return;
+            const r = c.getBoundingClientRect(), cx = ((e.clientX - r.left) / T) | 0, cy = ((e.clientY - r.top) / T) | 0;
+            if (cx === ux && cy === uy) return;
+            ux = cx; uy = cy;
+            tono[cy * cols + cx] = 0;
+            prende(cx, cy, 0.5);
+            [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([a, b]) => { if (Math.random() < 0.55) prende(cx + a, cy + b, 0.16); });
+        }, { passive: true, signal: ctrl.signal });
+
+        mide();
+        document.addEventListener('softify:tema', pinta, { signal: ctrl.signal });
+        let ancho = innerWidth, espera = 0;
+        window.addEventListener('resize', () => { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = window.setTimeout(mide, 150); }, { signal: ctrl.signal });
+        const io = new IntersectionObserver(([e]) => { ver = e.isIntersecting && !quieto; if (ver && !raf) raf = requestAnimationFrame(paso); });
+        io.observe(c);
+        document.addEventListener('astro:before-swap', () => { ctrl.abort(); io.disconnect(); cancelAnimationFrame(raf); ver = false; }, { once: true });
+    });
+</script>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dino de Softify · prototipo animado</title>
+<style>
+@font-face{font-family:SD;src:url(data:font/woff;base64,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)}
+*{box-sizing:border-box;margin:0}
+body{min-height:100svh;background:#07090A;color:#F2F5F0;font:17px/1.55 Archivo,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+main{min-height:100svh;max-width:1240px;margin:auto;padding:32px 24px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px}
+h1{font:400 clamp(38px,5vw,68px)/1.02 SD;text-transform:uppercase}
+p{color:#A9B4B4;max-width:36ch;margin:20px 0 28px}
+.b{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;font-weight:600;color:#F2F5F0;background:#1B2124;border:0;padding:13px 20px;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);transition:background .2s,color .2s}
+button:hover{background:#343D41}button:first-child{background:#CCFF00;color:#07090A}
+button:focus-visible{background:#F2F5F0;color:#07090A;outline:0}
+.e{position:relative}.e:before{content:"";position:absolute;inset:4% 0 0;background:radial-gradient(closest-side,rgba(107,124,255,.2),transparent);transition:opacity .8s}
+.noche .e:before{opacity:0}
+svg{position:relative;display:block;width:100%;max-height:86svh;overflow:visible;cursor:pointer;touch-action:manipulation}
+#piel{transition:opacity .8s}.noche #piel{opacity:.045}
+@media(max-width:800px){main{grid-template-columns:1fr;align-content:center}.e{order:-1}svg{max-height:52svh}}
+</style></head><body><main>
+<div><h1>El que no duerme</h1><p>Mueve el cursor y te sigue con la mirada. Tócalo y salta. Apaga la luz y sigue despierto.</p>
+<div class="b"><button id="saluda">Saludar</button><button id="celebra">Celebrar</button><button id="luz" aria-pressed="false">Apagar la luz</button></div></div>
+<div class="e"><svg id="dino" viewBox="0 0 600 640" role="img" aria-label="Dino, la mascota de Softify">
+<defs>
+<radialGradient id="g1" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#EDF1EC"/><stop offset="1" stop-color="#A9B3C6"/></radialGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3E9E6"/><stop offset="1" stop-color="#9FAABD"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DEFF5C"/><stop offset="1" stop-color="#B4E600"/></linearGradient>
+<radialGradient id="g4"><stop offset="0" stop-color="#CCFF00" stop-opacity=".5"/><stop offset="1" stop-color="#CCFF00" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse id="sombra" cx="300" cy="592" rx="130" ry="13" fill="#000" opacity=".55"/>
+<g id="piel">
+ <g id="cuerpo">
+  <path id="colaP" fill="none" stroke="url(#g3)" stroke-width="8" stroke-linejoin="round"/>
+  <path id="cola" fill="url(#g2)"/>
+  <g fill="url(#g2)"><rect x="196" y="540" width="92" height="50" rx="25"/><rect x="312" y="540" width="92" height="50" rx="25"/></g>
+  <g fill="url(#g3)"><circle cx="216" cy="580" r="7"/><circle cx="240" cy="583" r="7"/><circle cx="264" cy="580" r="7"/><circle cx="336" cy="580" r="7"/><circle cx="360" cy="583" r="7"/><circle cx="384" cy="580" r="7"/></g>
+  <path d="M300 330C376 330 408 432 408 492C408 552 366 572 300 572C234 572 192 552 192 492C192 432 224 330 300 330Z" fill="url(#g1)"/>
+  <path d="M300 392C350 392 370 446 370 494C370 540 342 558 300 558C258 558 230 540 230 494C230 446 250 392 300 392Z" fill="#fff" opacity=".75"/>
+ </g>
+ <g id="cabeza">
+  <g id="cresta" fill="url(#g3)" stroke="url(#g3)" stroke-width="16" stroke-linejoin="round"><path d="M270 98L300 62L330 98Z"/><path d="M204 118L224 84L252 104Z"/><path d="M396 118L376 84L348 104Z"/></g>
+  <path d="M300 92C412 92 456 148 456 224C456 314 402 354 300 354C198 354 144 314 144 224C144 148 188 92 300 92Z" fill="url(#g1)"/>
+  <g id="mejillas" fill="#6B7CFF" opacity=".28"><ellipse cx="190" cy="282" rx="24" ry="14"/><ellipse cx="410" cy="282" rx="24" ry="14"/></g>
+  <g id="hocico"><ellipse cx="300" cy="294" rx="98" ry="50" fill="#fff" opacity=".9"/>
+   <g id="nariz" fill="#343D41"><ellipse cx="283" cy="268" rx="5" ry="6.500"/><ellipse cx="317" cy="268" rx="5" ry="6.500"/></g>
+   <path id="boca" fill="#101416" stroke="#101416" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+   <path d="M270 303L276 315L283 306ZM330 303L324 315L317 306Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></g>
+ </g>
+ <g id="brazos"><g id="bi"><rect x="205" y="402" width="38" height="78" rx="19" fill="url(#g2)"/><path d="M216 476v3M225 479v3M234 476v3" stroke="#CCFF00" stroke-width="7" stroke-linecap="round"/></g>
+ <g id="bd"><rect x="357" y="402" width="38" height="78" rx="19" fill="url(#g2)"/><path d="M366 476v3M375 479v3M384 476v3" stroke="#CCFF00" stroke-width="7" stroke-linecap="round"/></g></g>
+</g>
+<g id="nucleo"><circle cx="300" cy="462" r="52" fill="url(#g4)" id="halo"/><rect x="283" y="445" width="34" height="34" rx="9" fill="#CCFF00"/></g>
+<g id="ojos">
+ <g id="oi"><rect x="193" y="176" width="62" height="78" rx="29" fill="#101416"/><g class="iris"><rect x="202" y="188" width="44" height="56" rx="21" fill="#CCFF00"/><rect x="209" y="196" width="30" height="40" rx="15" fill="#101416"/><circle cx="233" cy="203" r="8" fill="#fff"/><circle cx="215" cy="228" r="4" fill="#fff"/></g></g>
+ <g id="od"><rect x="345" y="176" width="62" height="78" rx="29" fill="#101416"/><g class="iris"><rect x="354" y="188" width="44" height="56" rx="21" fill="#CCFF00"/><rect x="361" y="196" width="30" height="40" rx="15" fill="#101416"/><circle cx="385" cy="203" r="8" fill="#fff"/><circle cx="367" cy="228" r="4" fill="#fff"/></g></g>
+ <g id="felices" fill="none" stroke="#101416" stroke-width="12" stroke-linecap="round" opacity="0"><path d="M197 224Q224 184 251 224"/><path d="M349 224Q376 184 403 224"/></g>
+</g>
+</svg></div></main>
+<script>
+const $=i=>document.getElementById(i),svg=$('dino'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Resorte: k = fuerza, c = freno. Todo el movimiento sale de aquí, por eso nada arranca ni frena en seco.
+const R=(k,c,x=0)=>({x,v:0,t:x,k,c,paso(d){this.v+=((this.t-this.x)*this.k-this.v*this.c)*d;this.x+=this.v*d;return this.x}});
+const mx=R(70,13),my=R(70,13),ap=R(210,13),cab=R(120,11),gi=R(60,9),bi=R(90,9,14),bd=R(90,9,-14),parp=R(900,48,1),fel=R(620,46),boca=R(160,15),lag=R(45,6);
+let y=0,vy=0,aire=false,saluda=0,alegre=0,tact=-9,cerca=2,mira=0,noche=false,ant=0,t=0,visible=true;
+addEventListener('pointermove',e=>{const b=svg.getBoundingClientRect();mx.t=Math.max(-1,Math.min(1,(e.clientX-b.left-b.width/2)/(innerWidth*.42)));my.t=Math.max(-1,Math.min(1,(e.clientY-b.top-b.height*.36)/(innerHeight*.5)));tact=t},{passive:true});
+function salta(f=900){if(aire||quieto)return;alegre=t+1.5;ap.t=.17;setTimeout(()=>{ap.t=0;ap.v=-2.6;vy=-f;aire=true},150)}
+function saludar(){saluda=t+2.3;alegre=t+1.1}
+svg.onclick=()=>salta();$('saluda').onclick=saludar;$('celebra').onclick=()=>{salta(1000);setTimeout(()=>salta(760),1050)};
+$('luz').onclick=e=>{noche=!noche;document.body.classList.toggle('noche',noche);e.target.textContent=noche?'Encender la luz':'Apagar la luz';e.target.setAttribute('aria-pressed',noche);alegre=0};
+function cola(){let px=372,py=520,pts=[[px,py]],a;for(let i=0;i<9;i++){a=.42-i*.2+Math.sin(t*1.9-i*.42)*(.03+i*.013)+lag.x*(i+1)*.05;px+=Math.cos(a)*19;py+=Math.sin(a)*19;pts.push([px,py])}
+ const s=[],q=[];let esp='';pts.forEach((p,i)=>{const o=pts[Math.min(i+1,9)],u=pts[Math.max(i-1,0)],g=Math.atan2(o[1]-u[1],o[0]-u[0]),w=36*Math.pow(1-i/10,.8)+3,nx=Math.sin(g),ny=-Math.cos(g);s.push([p[0]+nx*w,p[1]+ny*w]);q.unshift([p[0]-nx*w,p[1]-ny*w]);
+  if(i==3||i==5||i==7){const z=12-i*.7,c=Math.cos(g),n=Math.sin(g);esp+=`M${p[0]+nx*(w-4)-c*z} ${p[1]+ny*(w-4)-n*z}L${p[0]+nx*(w+z)} ${p[1]+ny*(w+z)}L${p[0]+nx*(w-4)+c*z} ${p[1]+ny*(w-4)+n*z}Z`}});
+ const T=s.concat(q),m=(a,b)=>`${((a[0]+b[0])/2).toFixed(1)} ${((a[1]+b[1])/2).toFixed(1)}`;let d='M'+m(T[T.length-1],T[0]);T.forEach((p,i)=>d+=`Q${p[0].toFixed(1)} ${p[1].toFixed(1)} ${m(p,T[(i+1)%T.length])}`);$('cola').setAttribute('d',d+'Z');$('colaP').setAttribute('d',esp);$('colaP').setAttribute('fill','#CCFF00')}
+const irs=[...document.querySelectorAll('.iris')],tr=(e,s)=>e.setAttribute('transform',s);
+function cuadro(d){t+=d;
+ if(t-tact>3&&t>mira){mx.t=(Math.random()*2-1)*.7;my.t=(Math.random()*2-1)*.4;mira=t+1.4+Math.random()*2}
+ if(t>cerca){parp.t=.04;if(t>cerca+.1){parp.t=1;cerca=t+(Math.random()<.2?.22:2+Math.random()*3)}}
+ if(aire){vy+=2900*d;y+=vy*d;if(y>=0){y=0;aire=false;ap.v+=vy*.0042;vy=0}}
+ const feliz=t<alegre&&!noche;fel.t=feliz?1:0;boca.t=feliz||aire?1:0;
+ cab.t=vy*-.014;gi.t=mx.x*5+(t<saluda?-5:0);lag.t=-mx.v*.35+vy*.0016;
+ const s=t<saluda;bd.t=s?-122+Math.sin(t*11)*20:aire?-105:-14+Math.sin(t*1.7)*3;bi.t=aire?105:14-Math.sin(t*1.7)*3;
+ [mx,my,ap,cab,gi,bi,bd,parp,fel,boca,lag].forEach(r=>r.paso(d));
+ const X=mx.x,Y=my.x,re=Math.sin(t*1.7)*.011,q=ap.x+re,B=`translate(0 ${y}) translate(300 586) scale(${1+q*.55} ${1-q}) translate(-300 -586)`;
+ const caida=q*230+cab.x-re*120,H=`translate(${X*7} ${y+caida+Y*5}) rotate(${gi.x} 300 345)`;
+ tr($('cuerpo'),B);tr($('brazos'),B);tr($('nucleo'),`${B} translate(${X*5} 0)`);tr($('cabeza'),H);tr($('ojos'),H);
+ tr(bin,`rotate(${bi.x} 224 420)`);tr(bder,`rotate(${bd.x} 376 420)`);
+ tr($('cresta'),`translate(${-X*11} ${-Y*6})`);tr($('hocico'),`translate(${X*17} ${Y*11})`);tr($('nariz'),`translate(${X*5} ${Y*3})`);tr($('mejillas'),`translate(${X*10} ${Y*8})`);
+ const o=Math.max(.03,parp.x*(1-fel.x)),ex=X*12,ey=Y*9;
+ [['oi',224,1+X*.09],['od',376,1-X*.09]].forEach(([i,c,w])=>tr($(i),`translate(${ex+c} ${ey+215}) scale(${w} ${o}) translate(${-c} -215)`));
+ irs.forEach(i=>tr(i,`translate(${X*6} ${Y*7})`));$('felices').setAttribute('opacity',fel.x>.6?1:0);tr($('felices'),`translate(${ex} ${ey})`);$('oi').style.opacity=$('od').style.opacity=fel.x>.6?0:1;
+ const b=Math.max(0,boca.x);$('boca').setAttribute('d',`M262 300Q300 ${318-b*4} 338 300Q${326} ${312+b*34} 300 ${312+b*34}Q274 ${312+b*34} 262 300Z`);
+ $('halo').setAttribute('opacity',.55+Math.sin(t*1.7)*.35);const h=1+y/420;tr($('sombra'),`translate(300 592) scale(${Math.max(.45,h)}) translate(-300 -592)`);cola()}
+const bin=$('bi'),bder=$('bd');
+function bucle(n){const d=Math.min(.033,(n-ant)/1000||0);ant=n;if(visible)for(let i=0;i<4;i++)cuadro(d/4);requestAnimationFrame(bucle)}
+new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(svg);
+if(quieto)cuadro(.001);else{requestAnimationFrame(bucle);setTimeout(saludar,700)}
+</script></body></html>

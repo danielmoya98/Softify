@@ -1,55 +1,90 @@
 ---
-// 1. Hero centrado: haces de luz, mensaje y la laptop iluminada (render de Blender, no 3D en vivo).
-import { Image } from 'astro:assets';
-import hero from '../../assets/img/hero.webp';
+// 1. Inicio centrado: mensaje, dos acciones y el producto asomando entre dos haces de luz. La pantalla crece con el scroll.
+import Laptop from '../ui/Laptop.astro';
+import Telefono from '../ui/Telefono.astro';
+import Ventanas from '../ui/Ventanas.astro';
+import panel from '../../assets/marca/escuela-panel.webp';
+import ficha from '../../assets/marca/escuela-ficha-movil.webp';
+import Tema from '../ui/Tema.astro';
 ---
 <section id="inicio" class="hero">
-    <div class="pixeles"></div><div class="haces"></div>
+    <Ventanas />
+    <div class="haces" aria-hidden="true"></div>
     <div class="ancho tx">
-        <h1 class="display"><span class="l"><span data-intro>Software que</span></span> <span class="l"><span data-intro>no <em>duerme</em></span></span></h1>
-        <p class="lead" data-intro>Bots de IA que atienden por WhatsApp, cobros QR y sistemas a medida para negocios en Bolivia.</p>
-        <div class="bts" data-intro>
-            <button type="button" class="btn btn-lime" data-open-contact-modal data-cta-location="hero">Cotizar mi proyecto</button>
-            <a href="#pruebalo" class="btn">Probar el bot</a>
+        <h1 class="display" aria-label="Software que no duerme"><span class="l" aria-hidden="true" data-intro>Software que</span> <span class="l" aria-hidden="true" data-intro>no</span> <em class="l" aria-hidden="true" data-intro>duerme</em></h1>
+        <div class="fila">
+            <p class="lead" data-intro>Diseñamos y programamos apps, sistemas y webs para empresas que no pueden parar.</p>
+            <div class="bts" data-intro>
+                <button type="button" class="btn btn-lime" data-magnetic data-open-contact-modal data-cta-location="hero">Cotizar mi proyecto</button>
+                <a href="#proyectos" class="btn">Ver nuestro trabajo</a>
+            </div>
         </div>
     </div>
-    <div class="ancho">
-        <div class="esc" data-intro>
-            <div class="marco cuadro"><div class="im"><Image src={hero} alt="Laptop con un panel de ejemplo: a las 00:47, con la tienda cerrada, el bot atiende y cobra pedidos." widths={[640, 1000, 1440, 1920]} sizes="(max-width: 899px) 94vw, 1180px" loading="eager" fetchpriority="high" quality={78} /></div></div>
+    <div class="pista">
+        <div class="fijo">
+            <div class="esc" data-intro>
+                <div class="pant"><Laptop><Tema src={panel} alt="Panel de un sistema escolar hecha por Softify, con matrícula, docentes, cursos y pendientes" widths={[720, 1100, 1500, 2000]} sizes="94vw" loading="eager" fetchpriority="high" quality={84} /></Laptop></div>
+                <div class="movil"><Telefono><Tema src={ficha} alt="La ficha de un estudiante en el celular: asistencia y notas por materia" widths={[320, 520, 780]} sizes="(max-width: 899px) 30vw, 21vw" loading="eager" quality={84} /></Telefono></div>
+            </div>
         </div>
     </div>
 </section>
 
 <style>
-    .hero { position: relative; isolation: isolate; overflow: clip; padding: clamp(8.5rem, 19vh, 11.5rem) 0 clamp(3rem, 8vh, 6rem); }
-    .haces { --luz: 0.34; --luz-y: 52%; -webkit-mask-image: linear-gradient(#000 82%, transparent); mask-image: linear-gradient(#000 82%, transparent); }
-    .tx { text-align: center; }
-    h1 { font-size: clamp(2.35rem, 6.6vw, 6.6rem); }
-    .l { display: block; overflow: hidden; } .l > span { display: inline-block; }
-    em { font-style: normal; color: var(--color-lime); }
-    .lead { max-width: 37rem; margin: 1.5rem auto 2rem; }
-    .bts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
-    .esc { max-width: 1180px; margin: clamp(2.5rem, 6vh, 4.5rem) auto 0; }
-    .cuadro { padding: clamp(12px, 1.6vw, 22px); }
-    .im { --c: 34px; overflow: hidden; aspect-ratio: 16 / 8.6; background: var(--color-ink-2); clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c)); }
-    .im :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
-    @media (max-width: 899px) { .hero { padding-top: 7.5rem; } h1 { font-size: clamp(1.9rem, 9.7vw, 5rem); } .im { --c: 20px; aspect-ratio: 4 / 3; } .esc { margin-inline: -6px; } }
-    @media (max-width: 420px) { .bts .btn { flex: 1 1 100%; } }
+    .hero { position: relative; isolation: isolate; }
+    .tx { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: clamp(9rem, 21svh, 14rem); }
+    .hero :global(.ventanas) { height: min(130svh, 1300px); bottom: auto; }
+    .haces { height: 150svh; bottom: auto; --luz-y: 58%; --luz: 0.2; will-change: transform; contain: strict; }
+    h1 { font-size: clamp(2.8rem, min(5.9vw, 11.5svh), 7rem); line-height: 1.08; }
+    .l { display: inline-block; white-space: nowrap; } .l:first-child { display: block; }
+    em.l { font-style: normal; color: var(--color-lime); }
+    /* De día el lima no se lee como texto: pasa a ser el fondo de la palabra. */
+    :global([data-tema="claro"]) em.l { padding: 0.02em 0.16em 0; margin-left: 0.04em; color: var(--color-noche); background: var(--color-lime); clip-path: polygon(0.14em 0, 100% 0, 100% calc(100% - 0.14em), calc(100% - 0.14em) 100%, 0 100%, 0 0.14em); }
+    .fila { display: flex; flex-direction: column; align-items: center; gap: 2.2rem; margin-top: 1.7rem; }
+    .lead { max-width: 34rem; text-wrap: balance; } .bts { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.9rem; }
+    .pista { height: 170svh; margin-top: clamp(0rem, 1svh, 1rem); }
+    .fijo { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; overflow-x: clip; overflow-y: visible; }
+    .esc { position: relative; width: min(94vw, 142svh); }
+    .pant { will-change: transform; }
+    .movil { position: absolute; right: 3%; bottom: -3%; width: 18.5%; will-change: transform; }
+    .hero :global(.ventanas), .tx { will-change: transform; }
+    @media (max-width: 899px) {
+        .tx { padding-top: clamp(8rem, 19svh, 11rem); } h1 { font-size: clamp(1.85rem, 10vw, 5rem); }
+        .pista { height: auto; margin-top: 4.5rem; padding-bottom: 5rem; } .fijo { position: relative; height: auto; overflow: visible; }
+        .movil { width: 25%; bottom: -16%; right: 1%; } .haces::before { left: -30%; } .haces::after { right: -30%; }
+    }
+    @media (max-width: 420px) { .bts, .bts .btn { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) { .pista { height: auto; padding-bottom: 4rem; } .fijo { position: relative; height: auto; overflow: visible; } }
 </style>
 
 <script>
-    import { gsap, prefersReducedMotion } from '../../scripts/motion';
+    import { gsap } from '../../scripts/motion';
+    import { SplitText } from 'gsap/SplitText';
     document.addEventListener('astro:page-load', () => {
         const hero = document.getElementById('inicio');
-        if (!hero || prefersReducedMotion()) return;
-        const ctx = gsap.context(() => {
+        if (!hero) return;
+        const mm = gsap.matchMedia(hero);
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
             gsap.set('[data-intro]', { visibility: 'visible' });
-            gsap.timeline({ defaults: { ease: 'power3.out' } })
-                .from('.l > span', { yPercent: 105, duration: 0.8, stagger: 0.08 })
-                .from('.lead, .bts', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 }, 0.25)
-                .from('.esc', { y: 60, opacity: 0, duration: 0.9 }, 0.3);
-            gsap.fromTo('.im img', { scale: 1.12 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.im', start: 'top bottom', end: 'bottom top', scrub: true } });
-        }, hero);
-        document.addEventListener('astro:before-swap', () => ctx.revert(), { once: true });
+            const letras = SplitText.create('h1 .l', { type: 'chars', aria: 'none' }).chars;
+            // Cada letra parpadea y queda encendida, como ventanas de un edificio.
+            // Con la carga en pantalla, espera a que el píxel se abra.
+            const raiz = document.documentElement.classList, espera = raiz.contains('carga') && !raiz.contains('abre');
+            const entrada = gsap.timeline({ paused: espera });
+            if (espera) document.addEventListener('softify:abre', () => entrada.delay(0.3).restart(true), { once: true });
+            entrada
+                .fromTo(letras, { opacity: 0 }, { keyframes: { opacity: [0, 0.9, 0.12, 0.7, 1] }, duration: 0.6, ease: 'none', stagger: { each: 0.045, from: 'random' } }, 0.05)
+                .from('.lead, .bts', { y: 22, opacity: 0, duration: 0.6, ease: 'power3.out', stagger: 0.08, clearProps: 'transform,opacity' }, 0.45)
+                .from('.esc', { y: 90, opacity: 0, duration: 0.9, ease: 'power3.out' }, 0.5);
+        });
+        mm.add('(prefers-reduced-motion: no-preference) and (min-width: 900px)', () => {
+            gsap.to('.tx', { yPercent: -18, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.pista', start: () => innerHeight * 0.12, end: () => innerHeight * 0.5, scrub: true } });
+            gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.pista', start: () => 0, end: 'bottom bottom', scrub: 0.4, invalidateOnRefresh: true } })
+                .fromTo('.pant', { scale: 0.76, y: 0, transformOrigin: '50% 0' }, { scale: 1, y: 0, duration: 0.62, ease: 'power1.out' }, 0)
+                .fromTo('.movil', { yPercent: 95, rotate: 9 }, { yPercent: 0, rotate: 0, duration: 0.55, ease: 'power2.out' }, 0.3)
+                .to({}, { duration: 0.12 });
+            gsap.fromTo('.ventanas', { yPercent: 0 }, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
     });
 </script>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://softify.dev/sitemap-index.xml
+Sitemap: https://softify.onrender.com/sitemap-index.xml

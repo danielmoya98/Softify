@@ -1,0 +1,83 @@
+---
+// Softify Labs: experimentos propios. Primero Zombisaca; Chuquisalta va después.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/common/Navbar.astro';
+import Footer from '../components/landing/Footer.astro';
+import Comparador from '../components/ui/Comparador.astro';
+import Jefes from '../components/ui/Jefes.astro';
+import Mapas from '../components/ui/Mapas.astro';
+import Telefono from '../components/ui/Telefono.astro';
+import { siteConfig } from '../config/site';
+import arte from '../assets/labs/zombi-arte.webp';
+import logo from '../assets/labs/zombi-logo.webp';
+import noche from '../assets/marca/chuqui-noche.webp';
+import atardecer from '../assets/marca/chuqui-atardecer.webp';
+import volcan from '../assets/marca/chuqui-volcan.webp';
+import gobR from '../assets/marca/real-gobernacion.webp';
+import gobJ from '../assets/marca/juego-gobernacion.webp';
+import catR from '../assets/marca/real-catedral.webp';
+import catJ from '../assets/marca/juego-catedral.webp';
+import cemR from '../assets/marca/real-cementerio.webp';
+import cemJ from '../assets/marca/juego-cementerio.webp';
+const wa = (j: string) => `https://wa.me/${siteConfig.contact.phone}?text=${encodeURIComponent(`Hola Softify, avísenme cuando salga ${j}.`)}`;
+const C = 'https://commons.wikimedia.org/wiki/File:';
+// Si cambias una foto, cambia también autor y origen: la licencia lo exige.
+const lugares = [
+    { id: 'gob', p: 33, nombre: 'Gobernación', real: gobR, juego: gobJ, autor: 'Parallelepiped09', origen: C + 'Ex_Palacio_Nacional_en_Sucre,_Bolivia.jpg' },
+    { id: 'cat', p: 25, nombre: 'Catedral', real: catR, juego: catJ, autor: 'Maria Cristina Tajima', origen: C + 'Catedral_(plaza_principal_Sucre_).jpg' },
+    { id: 'cem', p: 56, nombre: 'Cementerio General', real: cemR, juego: cemJ, autor: 'PatriciaDueriM', origen: C + 'Cementerio_General_de_Sucre_0086.jpg' },
+];
+import Tema from '../components/ui/Tema.astro';
+---
+<Layout title="Softify Labs | Experimentos propios" description="El laboratorio de Softify: ideas propias como Zombisaca, un shooter para celular ambientado en lugares reales de Sucre.">
+    <Navbar />
+    <main class="labs">
+        <section class="ini">
+            <div class="arte" aria-hidden="true"><div data-speed="0.25"><Image src={arte} alt="" widths={[900, 1400, 2048]} sizes="100vw" loading="eager" fetchpriority="high" quality={82} /></div></div>
+            <div class="ancho g"><h1 class="display" data-titulo>Aquí experimentamos</h1><p class="lead" data-reveal>Softify Labs es nuestro espacio aparte: ideas propias donde probamos técnicas nuevas.</p></div>
+        </section>
+
+        <section class="ancho z" id="zombisaca">
+            <h2><Image src={logo} alt="Zombisaca: la Ciudad Blanca se tiñe de rojo" widths={[420, 800, 1100]} sizes="(max-width: 899px) 80vw, 40vw" quality={88} /></h2>
+            <div data-reveal><p class="lead">Un shooter visto desde arriba, en una Sucre tomada por zombis: seis lugares de la ciudad, seis jefes y hordas que no paran.</p><a class="btn btn-lime" href={wa('Zombisaca')} target="_blank" rel="noopener noreferrer">Avísame cuando salga</a></div>
+        </section>
+
+        <section class="ancho comp"><h2 class="display t-lg" data-titulo>La ciudad de verdad, dentro del juego</h2><div data-reveal><Comparador lugares={lugares} /></div></section>
+
+        <section class="lug"><Mapas /></section>
+
+        <Jefes />
+
+        <section class="ancho chu" id="chuquisalta">
+            <div class="tx"><h2 class="display t-lg" data-titulo>Chuquisalta</h2><div data-reveal><p class="lead">Otro experimento: correr, saltar y esquivar por calles bolivianas, con un perro detrás.</p><a class="btn" href={wa('Chuquisalta')} target="_blank" rel="noopener noreferrer">Avísame cuando salga</a></div></div>
+            <div class="tres">{[{ i: noche, a: 'Carnaval de noche' }, { i: atardecer, a: 'Un castillo al atardecer' }, { i: volcan, a: 'El volcán de noche' }].map((x) => <div class="t"><Telefono><Tema src={x.i} alt={`Chuquisalta en un celular: ${x.a}`} widths={[320, 520, 720]} sizes="(max-width: 899px) 30vw, 17vw" quality={82} /></Telefono></div>)}</div>
+        </section>
+
+        <section class="ancho fin"><h2 class="display t-lg" data-titulo>¿Y para tu empresa?</h2><div data-reveal><p class="lead">El mismo cuidado va en las apps y los sistemas que hacemos para negocios.</p><div class="bts"><a class="btn btn-lime" href="/#servicios">Ver servicios</a><button type="button" class="btn" data-open-contact-modal data-cta-location="labs">Cotizar mi proyecto</button></div></div></section>
+    </main>
+    <Footer />
+</Layout>
+<style>
+    .labs { overflow-x: clip; } .btn { margin-top: 1.5rem; }
+    .ini { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 100svh; padding-bottom: clamp(2.5rem, 7vh, 4.5rem); }
+    .arte { position: absolute; z-index: -1; inset: 0; overflow: hidden; -webkit-mask-image: linear-gradient(#000 45%, transparent 94%); mask-image: linear-gradient(#000 45%, transparent 94%); } .arte > div { height: 116%; margin-top: -3%; } .arte :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; } .arte::after { content: ""; position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--color-ink) 55%, transparent), color-mix(in srgb, var(--color-ink) var(--velo), transparent) 30%, color-mix(in srgb, var(--color-ink) calc(35% + var(--velo) * 1.6), transparent) 55%, color-mix(in srgb, var(--color-ink) calc(90% + var(--velo) * 0.4), transparent) 84%); }
+    .ini .g { display: grid; grid-template-columns: 1fr auto; gap: 1rem 3rem; align-items: end; } .ini .lead { max-width: 21rem; color: var(--color-paper); } h1 { font-size: clamp(2rem, 6vw, 6.6rem); line-height: 0.96; }
+    .z { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 5rem; align-items: center; padding-block: clamp(3rem, 9vh, 6rem); } .z h2 :global(img) { width: min(38rem, 100%); height: auto; }
+    .comp { padding-block: clamp(4rem, 11vh, 7rem); } .comp h2 { max-width: 15ch; margin-bottom: clamp(2.5rem, 6vh, 4rem); }
+    .chu { display: grid; grid-template-columns: 0.62fr 1fr; gap: 3rem 5vw; align-items: center; padding-block: clamp(7rem, 18vh, 12rem); } .chu h2 { font-size: clamp(2rem, 3.9vw, 4.2rem); } .chu .lead { margin-top: 1.3rem; } .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.8rem, 2vw, 2rem); }
+    .fin { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem 4rem; padding-block: clamp(4rem, 10vh, 7rem) clamp(7rem, 18vh, 11rem); } .fin h2 { max-width: 9ch; } .bts { display: flex; flex-wrap: wrap; gap: 0 0.9rem; }
+    @media (max-width: 899px) { .ini .g, .z, .chu, .fin { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+    import { gsap } from '../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+        const s = document.getElementById('chuquisalta');
+        if (!s) return;
+        const mm = gsap.matchMedia(s);
+        mm.add('(prefers-reduced-motion: no-preference)', () => {
+            [{ y: 60, r: -10 }, { y: 28, r: 0 }, { y: 90, r: 10 }].forEach((o, i) => gsap.fromTo(s.querySelectorAll('.t')[i], { yPercent: o.y, rotate: o.r }, { yPercent: [6, -4, 6][i], rotate: o.r / 3, ease: 'power2.out', scrollTrigger: { trigger: s, start: 'top 85%', end: 'center 48%', scrub: 0.6 } }));
+        });
+        document.addEventListener('astro:before-swap', () => mm.revert(), { once: true });
+    });
+</script>

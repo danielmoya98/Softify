@@ -1,13 +1,20 @@
 // src/data/projects.ts
 // Proyectos que se muestran en la vitrina con mockups (laptop, tablet y celular).
 //
-// Biblioverso es un proyecto real de Softify. Los demás son EJEMPLOS pensados para el
+// El sistema escolar es un proyecto real de Softify. Los demás son EJEMPLOS pensados para el
 // mercado boliviano: reemplázalos por tus proyectos reales.
 //
 // Para usar capturas reales en los mockups, agrega `screens` con rutas a imágenes en /public:
-//   screens: { desktop: '/proyectos/biblioverso-desktop.webp', tablet: '...', mobile: '...' }
+//   screens: { desktop: '/proyectos/mi-proyecto-desktop.webp', tablet: '...', mobile: '...' }
 // Tamaños recomendados: desktop 1440×900, tablet 1024×768, mobile 390×844.
 // Sin `screens`, el mockup dibuja una interfaz animada a partir de `ui`.
+
+import type { ImageMetadata } from 'astro';
+import escPanel from '../assets/marca/escuela-panel.webp';
+import escHorario from '../assets/marca/escuela-horario.webp';
+import escAlertas from '../assets/marca/escuela-alertas.webp';
+import escFicha from '../assets/marca/escuela-ficha-movil.webp';
+import escMovil from '../assets/marca/escuela-panel-movil.webp';
 
 export interface ProjectMetric { value: string; label: string; }
 export interface ProjectFeature { title: string; desc: string; }
@@ -25,6 +32,8 @@ export interface ProjectUI {
     nav: string[];
     chat?: { from: 'in' | 'out'; text: string }[];
 }
+
+export interface Captura { src: ImageMetadata; alt: string; movil?: boolean; }
 
 export interface Project {
     id: string;
@@ -48,54 +57,43 @@ export interface Project {
     ui: ProjectUI;
     screens?: { desktop?: string; tablet?: string; mobile?: string };
     isExample?: boolean;
+    /** Capturas reales: si existen, reemplazan la interfaz dibujada */
+    galeria?: Captura[];
 }
 
 const unsplash = (id: string) => `https://images.unsplash.com/photo-${id}?q=80&w=1600&auto=format&fit=crop`;
 
 export const projects: Project[] = [
     {
-        id: 'biblioverso',
-        title: 'Biblioverso',
-        category: 'Biblioteca digital',
-        client: 'Biblioverso',
-        year: '2025',
-        metricBadge: '12.873 libros · préstamos y reservas en línea',
-        description: 'Plataforma para administrar una biblioteca completa: catálogo, clientes, préstamos, reservas y avisos automáticos.',
-        image: unsplash('1522202176988-66273c2fd55f'),
-        tags: ['Dashboard', 'Gestión de clientes', 'Préstamos', 'Notificaciones'],
-        metricsGrid: [
-            { value: '12.873', label: 'Libros en catálogo' },
-            { value: '342', label: 'Préstamos activos' },
-            { value: '97', label: 'Reservas por mes' },
-        ],
-        problem: 'El control de libros, préstamos y reservas se llevaba en planillas. Era difícil saber qué estaba disponible, quién debía devolver qué y cuándo.',
-        solution: 'Construimos un panel central con el estado del stock en tiempo real, la ficha de cada cliente, el flujo completo de préstamos y reservas, y avisos automáticos de devolución.',
+        id: 'sistema-escolar',
+        title: 'Sistema escolar',
+        category: 'Panel web, app móvil y sitio público',
+        client: 'Colegio de primaria y secundaria',
+        year: '2026',
+        metricBadge: 'Panel, app y sitio web en un solo sistema',
+        description: 'Un sistema para llevar inscripciones, asistencia, notas, horarios y salida de estudiantes, con una app para las familias.',
+        image: '',
+        tags: ['Panel web', 'App móvil', 'Sitio web', 'Control con QR'],
+        metricsGrid: [],
+        problem: 'La asistencia y las notas se llevaban en papel y Excel, y se copiaban a mano al sistema oficial. Las familias se enteraban tarde de faltas, notas y citaciones, y a la salida no se verificaba quién recogía a cada niño.',
+        solution: 'Un panel para el personal, una app para familias, estudiantes y docentes, y un sitio público, conectados a la misma base. Cada persona ve solo lo que le toca.',
         features: [
-            { title: 'Dashboard', desc: 'Métricas del día: libros en préstamo, reservas y devoluciones pendientes.' },
-            { title: 'Gestión de clientes', desc: 'Historial de cada lector, sus préstamos y su estado.' },
-            { title: 'Préstamos y reservas', desc: 'Todo el ciclo del libro, de la reserva a la devolución.' },
-            { title: 'Notificaciones', desc: 'Avisos sobre stock y fechas de devolución.' },
+            { title: 'Horarios', desc: 'Las materias se arrastran a la grilla y se controlan los choques de docentes.' },
+            { title: 'Alertas tempranas', desc: 'Notas, faltas y conducta juntas para saber quién necesita ayuda.' },
+            { title: 'Salida segura', desc: 'Portería lee el carnet con QR y ve quién está autorizado a recoger al niño.' },
+            { title: 'Notas y reportes', desc: 'Planillas por trimestre, boletines y reportes en PDF.' },
+            { title: 'App para familias', desc: 'Asistencia, notas, citaciones y avisos en el celular.' },
         ],
-        accent: '#f6b800',
-        accentInk: '#0a0a0a',
-        ui: {
-            mobile: 'list',
-            appName: 'Biblioverso',
-            nav: ['Dashboard', 'Clientes', 'Libros', 'Préstamos', 'Reservas', 'Reportes'],
-            kpis: [
-                { label: 'Libros en catálogo', value: '12.873' },
-                { label: 'Préstamos activos', value: '342' },
-                { label: 'Reservas del mes', value: '97' },
-            ],
-            bars: [30, 95, 55, 72, 60, 48, 66, 82, 70, 58, 76, 88],
-            chartLabel: 'Reservas mensuales',
-            rows: [
-                { label: 'Cien años de soledad', value: 'Devuelve hoy', tag: 'Préstamo' },
-                { label: 'Raza de bronce', value: '3 en espera', tag: 'Reserva' },
-                { label: 'Juan de la Rosa', value: 'Disponible', tag: 'Stock' },
-                { label: 'El principito', value: 'Vence mañana', tag: 'Préstamo' },
-            ],
-        },
+        accent: '#ccff00',
+        accentInk: '#07090a',
+        ui: { mobile: 'list', appName: 'Sistema escolar', nav: [], kpis: [], bars: [], chartLabel: '', rows: [] },
+        galeria: [
+            { src: escPanel, alt: 'Panel principal con matrícula, docentes, cursos y pendientes' },
+            { src: escHorario, alt: 'Editor semanal de horarios de un curso' },
+            { src: escFicha, alt: 'Ficha de un estudiante en el celular con asistencia y notas', movil: true },
+            { src: escMovil, alt: 'Panel principal en el celular', movil: true },
+            { src: escAlertas, alt: 'Lista de alertas tempranas con prioridad y motivo' },
+        ],
     },
     {
         id: 'pedidobot',

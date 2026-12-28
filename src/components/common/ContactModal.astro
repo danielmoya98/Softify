@@ -31,16 +31,16 @@ const countries = [
         role="dialog"
         aria-modal="true"
         aria-labelledby="quote-title"
-        class="quote-dialog relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden border border-acero bg-ink-2 text-white shadow-[0_40px_120px_-20px_rgba(0,0,0,0.95)]"
+        class="quote-dialog relative flex max-h-[92dvh] w-full max-w-lg flex-col overflow-hidden bg-ink-2 text-paper shadow-[0_40px_120px_-20px_rgba(0,0,0,0.95)]"
     >
         <!-- Header -->
         <div class="flex items-center justify-between gap-4 px-6 pt-6 sm:px-8 sm:pt-7">
             <p id="quote-progress-label" class="text-sm text-muted">Paso 1 de 3</p>
-            <button id="quote-close" type="button" aria-label="Cerrar cotizador" class="-mr-2 flex h-10 w-10 items-center justify-center text-muted transition-colors hover:bg-white/10 hover:text-white cursor-pointer">
+            <button id="quote-close" type="button" aria-label="Cerrar cotizador" class="-mr-2 flex h-10 w-10 items-center justify-center text-muted transition-colors hover:bg-paper/10 hover:text-paper cursor-pointer">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
         </div>
-        <div class="mx-6 mt-3 h-1 overflow-hidden bg-white/10 sm:mx-8" aria-hidden="true">
+        <div class="mx-6 mt-3 h-1 overflow-hidden bg-paper/10 sm:mx-8" aria-hidden="true">
             <div id="quote-progress-bar" class="h-full w-1/3 bg-lime transition-[width] duration-500 ease-out"></div>
         </div>
 
@@ -55,7 +55,7 @@ const countries = [
                         {quoteServices.map((s) => (
                             <label class="quote-option">
                                 <input type="radio" name="service" value={s.key} class="sr-only" />
-                                <span class="block font-semibold text-white">{s.label}</span>
+                                <span class="block font-semibold text-paper">{s.label}</span>
                                 <span class="mt-0.5 block text-sm text-muted">{s.hint}</span>
                             </label>
                         ))}
@@ -71,7 +71,7 @@ const countries = [
                         {stages.map((s) => (
                             <label class="quote-option">
                                 <input type="radio" name="stage" value={s.value} class="sr-only" />
-                                <span class="block font-semibold text-white">{s.label}</span>
+                                <span class="block font-semibold text-paper">{s.label}</span>
                                 <span class="mt-0.5 block text-sm text-muted">{s.hint}</span>
                             </label>
                         ))}
@@ -94,7 +94,7 @@ const countries = [
 
                     <div id="quote-estimate" class="mt-5 border border-lime/25 bg-lime/[0.06] p-4" hidden>
                         <p class="text-sm text-niebla">Proyectos como el tuyo suelen costar</p>
-                        <p id="quote-estimate-value" class="mt-1 text-2xl font-bold text-white tabular-nums"></p>
+                        <p id="quote-estimate-value" class="mt-1 text-2xl font-bold text-paper tabular-nums"></p>
                         <p class="mt-1 text-xs text-muted">Rango orientativo. El precio final depende del alcance.</p>
                     </div>
 
@@ -121,30 +121,30 @@ const countries = [
 
                         <div>
                             <label for="quote-details" class="mb-1.5 block text-sm font-medium text-niebla">En una línea, ¿qué necesitas? <span class="text-muted">(opcional)</span></label>
-                            <textarea id="quote-details" name="details" rows="2" class="quote-input resize-none" placeholder="Ej. que el bot tome pedidos y cobre con QR"></textarea>
+                            <textarea id="quote-details" name="details" rows="2" class="quote-input resize-none" placeholder="Ej. un panel para ver ventas e inventario en un solo lugar"></textarea>
                         </div>
                     </div>
                 </fieldset>
 
                 <!-- Done -->
                 <div class="quote-step" data-step="done" hidden>
-                    <div class="flex h-12 w-12 items-center justify-center bg-lime text-black">
+                    <div class="flex h-12 w-12 items-center justify-center bg-lime text-noche">
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                     </div>
                     <h3 class="mt-5 text-2xl font-bold tracking-tight">Abrimos WhatsApp con tu solicitud</h3>
                     <p class="mt-2 text-muted">Envía el mensaje que preparamos y un ingeniero te responde por ahí.</p>
-                    <a id="quote-wa-fallback" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block text-sm font-semibold text-lime underline underline-offset-4">
+                    <a id="quote-wa-fallback" href="#" target="_blank" rel="noopener noreferrer" class="mt-6 inline-block text-sm font-semibold text-acento underline underline-offset-4">
                         Si no se abrió, toca aquí
                     </a>
                 </div>
             </div>
 
             <!-- Footer actions -->
-            <div id="quote-actions" class="flex items-center justify-between gap-3 border-t border-white/[0.07] px-6 py-4 sm:px-8">
-                <button id="quote-back" type="button" class="px-3 py-3 text-sm font-semibold text-niebla transition-colors hover:text-white cursor-pointer" hidden>Atrás</button>
+            <div id="quote-actions" class="flex items-center justify-between gap-3 border-t border-paper/[0.07] px-6 py-4 sm:px-8">
+                <button id="quote-back" type="button" class="px-3 py-3 text-sm font-semibold text-niebla transition-colors hover:text-paper cursor-pointer" hidden>Atrás</button>
                 <span></span>
-                <button id="quote-next" type="button" class="bg-lime px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-lime-claro disabled:cursor-not-allowed disabled:bg-white/10 disabled:text-white/40 cursor-pointer" disabled>Continuar</button>
-                <button id="quote-submit" type="submit" class="flex items-center gap-2 bg-lime px-6 py-3 text-sm font-bold text-black transition-colors hover:bg-lime-claro cursor-pointer" hidden>
+                <button id="quote-next" type="button" class="bg-lime px-6 py-3 text-sm font-bold text-noche transition-colors hover:bg-lime-claro disabled:cursor-not-allowed disabled:bg-paper/10 disabled:text-paper/40 cursor-pointer" disabled>Continuar</button>
+                <button id="quote-submit" type="submit" class="flex items-center gap-2 bg-lime px-6 py-3 text-sm font-bold text-noche transition-colors hover:bg-lime-claro cursor-pointer" hidden>
                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
                     Enviar y abrir WhatsApp
                 </button>
@@ -154,62 +154,67 @@ const countries = [
 </div>
 
 <style>
+    :global([data-tema="claro"]) .quote-dialog { --elegido: 60%; }
     .quote-backdrop {
         opacity: 0;
         transition: opacity 0.25s ease;
     }
     .quote-backdrop.is-open { opacity: 1; }
     .quote-dialog {
+        clip-path: polygon(26px 0, 100% 0, 100% calc(100% - 26px), calc(100% - 26px) 100%, 0 100%, 0 26px);
         transform: translateY(24px);
         transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .quote-backdrop.is-open .quote-dialog { transform: translateY(0); }
 
+    #quote-next { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+
     .quote-option {
+        clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
         display: block;
         cursor: pointer;
-                border: 1px solid rgba(255, 255, 255, 0.1);
-        background: rgba(255, 255, 255, 0.03);
+                border: 1px solid color-mix(in srgb, var(--color-paper) 10%, transparent);
+        background: color-mix(in srgb, var(--color-paper) 3%, transparent);
         padding: 0.9rem 1.1rem;
         transition: border-color 0.15s, background-color 0.15s;
     }
-    .quote-option:hover { border-color: rgba(255, 255, 255, 0.25); }
+    .quote-option:hover { border-color: color-mix(in srgb, var(--color-paper) 25%, transparent); }
     .quote-option:has(input:checked) {
-        border-color: var(--color-lime);
-        background: rgba(204, 255, 0, 0.07);
+        border-color: var(--color-acento);
+        background: color-mix(in srgb, var(--color-lime) var(--elegido, 7%), transparent);
     }
     .quote-option:has(input:focus-visible),
     .quote-chip:has(input:focus-visible) {
-        outline: 2px solid var(--color-lime);
+        outline: 2px solid var(--color-acento);
         outline-offset: 2px;
     }
 
     .quote-chip {
         cursor: pointer;
-                border: 1px solid rgba(255, 255, 255, 0.12);
+                border: 1px solid color-mix(in srgb, var(--color-paper) 12%, transparent);
         padding: 0.55rem 1rem;
         font-size: 0.875rem;
-        color: #d1d5db;
+        color: var(--color-niebla);
         transition: border-color 0.15s, background-color 0.15s, color 0.15s;
     }
-    .quote-chip:hover { border-color: rgba(255, 255, 255, 0.3); }
+    .quote-chip:hover { border-color: color-mix(in srgb, var(--color-paper) 30%, transparent); }
     .quote-chip:has(input:checked) {
-        border-color: var(--color-lime);
-        background: rgba(204, 255, 0, 0.1);
-        color: #fff;
+        border-color: var(--color-acento);
+        background: color-mix(in srgb, var(--color-lime) var(--elegido, 10%), transparent);
+        color: var(--color-paper);
     }
 
     .quote-input {
         width: 100%;
-                border: 1px solid rgba(255, 255, 255, 0.14);
+                border: 1px solid color-mix(in srgb, var(--color-paper) 14%, transparent);
         background: var(--color-ink);
         padding: 0.75rem 0.9rem;
         font-size: 1rem; /* 16px avoids iOS zoom on focus */
-        color: #fff;
+        color: var(--color-paper);
         transition: border-color 0.15s;
     }
     .quote-input::placeholder { color: var(--color-muted); }
-    .quote-input:focus { outline: none; border-color: var(--color-lime); }
+    .quote-input:focus { outline: none; border-color: var(--color-acento); }
     .quote-input[aria-invalid="true"] { border-color: #f87171; }
 </style>
 
